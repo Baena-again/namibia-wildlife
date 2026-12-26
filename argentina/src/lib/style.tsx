@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export const STYLES = [["nordico", "Nórdico"], ["explorador", "Explorador"], ["atlas", "Atlas"]] as const;
+export const STYLES = [["explorador", "Explorador"], ["nordico", "Nórdico"], ["atlas", "Atlas"]] as const;
 export type StyleId = (typeof STYLES)[number][0];
 const KEY = "argentina-wildlife:style";
 const PAPER: Record<StyleId, string> = { nordico: "#ffffff", explorador: "#fbf4ea", atlas: "#0f1517" };
@@ -11,11 +11,11 @@ export function applyStyle(id: StyleId) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", PAPER[id]);
 }
 
-/** ?estilo=atlas wins, then the saved choice, then Nórdico. */
+/** ?estilo=atlas wins, then the saved choice, then Explorador. */
 export function startStyle() {
   let id = new URLSearchParams(location.search).get("estilo");
   try { if (!valid(id)) id = localStorage.getItem(KEY); } catch { /* storage blocked: default style */ }
-  applyStyle(valid(id) ? id : "nordico");
+  applyStyle(valid(id) ? id : "explorador");
 }
 
 export function StylePicker() {

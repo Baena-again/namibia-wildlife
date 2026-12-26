@@ -8,7 +8,7 @@ Comparte repositorio y herramientas con la app de Namibia, pero es independiente
 
 Cada ficha empieza en gris, coge **color** cuando la reconocéis en una lección o un juego y se marca como **vista** cuando la encontráis de verdad.
 
-Tres estilos, elegibles en Viaje: Nórdico, Explorador (como la app de Namibia) y Atlas. `?estilo=explorador` abre la app con uno concreto. El recorrido por la app está en `docs/ux.md`.
+Tres estilos, elegibles en Viaje: Explorador (por defecto, como la app de Namibia), Nórdico y Atlas. `?estilo=nordico` abre la app con uno concreto. El recorrido por la app está en `docs/ux.md`.
 
 ## Comandos
 
