@@ -55,7 +55,10 @@ for n,q in SPEC.items():
             m=np.zeros((h,w),np.uint8);cv2.fillPoly(m,[tri.astype(np.int32)],1)
             sky=(cv2.morphologyEx((D<9).astype(np.uint8),cv2.MORPH_CLOSE,EL(5))*m)
             k2,l2,s2,_=cv2.connectedComponentsWithStats(sky);sky=(l2==1+s2[1:,4].argmax()).astype(np.float32)
-            sky=cv2.GaussianBlur(sky,(0,0),.8);line=np.clip((lum(B.reshape(1,1,3))-lum(F)-3)/30,0,1)
+            sky=cv2.GaussianBlur(sky,(0,0),.8);dk=lum(B.reshape(1,1,3))-lum(F)
+            # houses on the horizon are not cables: keep them painted
+            solid=cv2.morphologyEx(((dk>9)|(D>7)).astype(np.uint8),cv2.MORPH_OPEN,EL(3));solid[:int(h*.50)]=0
+            solid=cv2.GaussianBlur(cv2.dilate(solid,EL(2)).astype(np.float32),(0,0),.8);sky=sky*(1-solid);line=np.clip((dk-1.5)/20,0,1)
             a=a*(1-sky)+np.minimum(a,1)*0+sky*line;g=np.array([120,118,116],np.float32);sk=sky[...,None];col=col*(1-sk)+g*sk
     x0,y0,x1,y1=q.get('crop',(0,0,1,1));o=np.dstack([col[...,::-1],a*255]).clip(0,255).astype(np.uint8)[int(h*y0):min(foot,int(h*y1)),int(w*x0):int(w*x1)]
     Y=np.flatnonzero((o[...,3]>20).any(1));X=np.flatnonzero((o[...,3]>20).any(0));o=o[Y[0]:Y[-1]+1,X[0]:X[-1]+1]
