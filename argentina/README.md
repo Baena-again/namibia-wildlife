@@ -16,5 +16,8 @@ Todavía no forma parte de la app de Namibia ni de su build.
 | Los Glaciares | huemul, puma, zorro colorado, cóndor, águila mora, pato de los torrentes | https://www.argentina.gob.ar/node/153361 (vía búsqueda; falta leerla) |
 | Buenos Aires (Costanera Sur) | lagarto overo, tres tortugas, cuis, gallaretas | https://buenosaires.gob.ar/vicejefatura/ambiente/reservas-ecologicas/fauna |
 
-Pendiente de confirmar: carpincho en Buenos Aires (sin fuente para la reserva), choique y
-carpintero gigante en El Calafate, y la estacionalidad en marzo de cada especie.
+| El Chaltén / El Calafate | carpintero gigante, choique | https://ebird.org/region/L1088137 (vía búsqueda) |
+| Buenos Aires | cotorra, benteveo, cardenal común | https://buenosaires.gob.ar/educacion/escuelas-verdes/aves-de-la-ciudad (vía búsqueda) |
+| Buenos Aires (Nordelta, Tigre; ocasional en Costanera) | carpincho | https://buenosaires.gob.ar/vicejefatura/ambiente/ecoparque/carpincho (vía búsqueda) |
+
+Pendiente: leer las fuentes marcadas "vía búsqueda" y confirmar la estacionalidad en marzo.
