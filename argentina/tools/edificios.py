@@ -4,11 +4,11 @@ import cv2,sys,os,numpy as np
 from PIL import Image
 # foot: where the ground line is cut · walls: at the foot, left and right limits (drops the ground shadow) · crop: x0,y0,x1,y1 kept
 SPEC={
-'obelisco':dict(foot=.893,walls=(.28,.70),xs=.62),'casa-rosada':dict(foot=.910,walls=(.049,.957)),'teatro-colon':dict(foot=.915,walls=(.064,.925)),
-'palacio-barolo':dict(foot=.966,walls=(.193,.822)),'congreso':dict(foot=.938,walls=(.04,.962)),'cementerio-recoleta':dict(foot=.915,crop=(.035,0,.965,1),holes=1,leaves=1),
+'obelisco':dict(foot=.893,walls=(.28,.70),xs=.62),'casa-rosada':dict(foot=0.979,walls=(0.0308,0.9700)),'teatro-colon':dict(foot=0.978,walls=(0.0424,0.9545)),
+'palacio-barolo':dict(foot=0.9812,walls=(0.0626,0.9287)),'congreso':dict(foot=.938,walls=(.04,.962)),'cementerio-recoleta':dict(foot=0.961,walls=(0.0393,0.9607)),
 'ateneo-grand-splendid':dict(solid=1,crop=(.07,.075,.93,.885)),'floralis-generica':dict(foot=.925,crop=(.05,0,.95,1),holes=1,leaves=1),
 'planetario':dict(foot=.912,crop=(.04,0,.955,1),holes=1,leaves=1),'puente-de-la-mujer':dict(foot=.90,crop=(.04,0,.96,1),cables=1,deck=.655),
-'malba':dict(foot=.922,walls=(.026,.976)),'caminito':dict(foot=.925,crop=(.032,0,.935,1))}
+'malba':dict(foot=.922,walls=(.026,.976)),'caminito':dict()}
 src,dst=sys.argv[1:3];os.makedirs(dst,exist_ok=True)
 EL=lambda r:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1))
 for n,q in SPEC.items():

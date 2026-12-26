@@ -131,7 +131,7 @@ export function PlacePage({ id }: { id: string }) {
   return (
     <main className="page animal" data-zone="buenos-aires">
       <header className="bar"><button className="round" onClick={() => history.length > 1 ? history.back() : go("album")} aria-label="Volver"><Icon name="back" /></button><span className="spacer" /><span className="tag">{p.barrio}</span></header>
-      <div className="plate"><img src={art[id]} alt={`Dibujo: ${p.name}`} /></div>
+      <div className="plate fit"><img src={art[id]} alt={`Dibujo: ${p.name}`} /></div>
       <div className="body">
         <h1>{p.name}</h1>
         <p className="latin">{p.year}, {p.author}</p>

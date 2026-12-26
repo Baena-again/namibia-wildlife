@@ -10,6 +10,9 @@ lab=lambda x:cv2.cvtColor((x/255).astype(np.float32),cv2.COLOR_BGR2LAB)
 WHITE={'black-necked-swan','upland-goose','andean-condor','black-chested-buzzard-eagle'}
 # pale feet: no ground shadow removal by colour
 PALE={'guanaco','jaguar','ocelot','culpeo-fox','south-american-grey-fox','puma','lesser-rhea','southern-lapwing','lowland-tapir'}
+# sixth plate: painted without ground shadow
+CLEAN={'torrent-duck','black-horned-capuchin','hilaires-turtle','red-brocket','south-andean-huemul','plush-crested-jay'}
+SPECKS={'plush-crested-jay':[(300,695,370,730)],'torrent-duck':[(335,745,395,775)],'black-horned-capuchin':[(190,390,280,500),(480,520,530,680),(560,380,680,520)]}
 def go(f):
     n=os.path.basename(f)[2:-4];F=cv2.imread(f).astype(np.float32);h,w=F.shape[:2]
     r=cv2.imread(f'{rough}/{n}.webp',-1)[...,3];g=np.zeros((h,w),np.uint8);g[32:32+2*r.shape[0],32:32+2*r.shape[1]]=cv2.resize(r,None,fx=2,fy=2)
@@ -29,6 +32,9 @@ def go(f):
             # only small gaps between legs, never white plumage or a belly
             if n=='red-crested-cardinal' or n=='magellanic-woodpecker' and ce[i][1]<h*.85: continue
             if n=='ingrams-squirrel' and ce[i][0]<w*.6: continue
+            if n in CLEAN:
+                if st[i,4]>12 and ce[i][1]>h*.5 and not(n=='plush-crested-jay' and ce[i][0]>w*.6) and (Ds[l==i]<5).mean()>.2: s[cv2.dilate((l==i).astype(np.uint8),EL(2))>0]=0
+                continue
             if st[i,4]>60 and ce[i][1]>h*(.1 if n=='ingrams-squirrel' and ce[i][0]>w*.6 else .5) and (Ds[l==i]<5).mean()>.35: s[cv2.dilate((l==i).astype(np.uint8),EL(1))>0]=0
     # soft ground shadow: pale, colourless, below the animal
     L=lab(F);s_op=cv2.morphologyEx(s,cv2.MORPH_OPEN,EL(3));k,l,st,_=cv2.connectedComponentsWithStats(s_op)
@@ -41,6 +47,12 @@ def go(f):
         sh=low&(D<34)&(L[...,0]>66)&(sat<42)&(tex<2.2);shade=cv2.morphologyEx(sh.astype(np.uint8),cv2.MORPH_OPEN,EL(2))>0;s[low&(Ds<7)]=0
     elif 1:
         flat=low&(D<30)&(L[...,0]>70)&(abs(L[...,1])<8)&(L[...,2]<16);shade|=cv2.morphologyEx(flat.astype(np.uint8),cv2.MORPH_OPEN,EL(4))>0
+    if n in CLEAN: shade[:]=0
+    if n=='hilaires-turtle':                                    # white tips of the barbels
+        b=np.zeros((h,w),np.uint8)
+        for p in ([(125,750),(164,755),(152,800),(149,842),(134,885),(119,904),(104,895),(104,858),(107,810)],[(197,755),(238,758),(235,810),(232,870),(228,903),(215,920),(201,910),(195,870),(196,810)]):
+            cv2.fillPoly(b,[((np.array(p)-(0,460))/2.2+32).astype(np.int32)],1)
+        s|=b
     s[shade]=0
     if n in('black-necked-swan','upland-goose'): s=cv2.erode(cv2.morphologyEx(s,cv2.MORPH_OPEN,EL(3)),EL(2))
     s=cv2.morphologyEx(s,cv2.MORPH_OPEN,EL(1));k,l,st,_=cv2.connectedComponentsWithStats(s);s=(l==1+st[1:,4].argmax()).astype(np.uint8)
@@ -53,9 +65,14 @@ def go(f):
     v=C-B;vv=(v*v).sum(2);a=np.clip(((F-B)*v).sum(2)/np.maximum(vv,1)*1.18-.06,0,1)
     geo=np.clip(cv2.GaussianBlur(cv2.erode(s,EL(1)).astype(np.float32),(0,0),1.1)*1.25-.1,0,1)
     t=np.clip((np.sqrt(vv)-55)/60,0,1);t=t*(n not in ('black-necked-swan','upland-goose'));t=cv2.GaussianBlur(t.astype(np.float32),(0,0),4)   # pale coats: trust the outline instead
+    if n=='hilaires-turtle': t[cv2.GaussianBlur(b.astype(np.float32),(0,0),2)>.3]=0
     band=(core==0);reach=cv2.dilate(s,EL(3))
     al=np.where(band,(t*a+(1-t)*geo)*reach,1.);al=np.minimum(al,np.clip(cv2.GaussianBlur(reach.astype(np.float32),(0,0),1.2)*1.3-.1,0,1))
     q=np.maximum(al,.05)[...,None];col=np.where((band*t>.02)[...,None],np.clip((F-B*(1-q))/q,0,255),F);col=np.where((al<.35)[...,None]&(t[...,None]>.5),C,col)
+    if n in SPECKS:                                             # last crumbs of paper between toes and in the armpits
+        m=np.zeros((h,w),np.float32)
+        for x0,y0,x1,y1 in SPECKS[n]: m[32+y0:32+y1,32+x0:32+x1]=1
+        al=al*(1-m*cv2.GaussianBlur(cv2.dilate(((L[...,0]>80)&(D<20)).astype(np.uint8),EL(1)).astype(np.float32),(0,0),.7))
     al[al<.04]=0;k,l,st,_=cv2.connectedComponentsWithStats((al>.1).astype(np.uint8));m=1+st[1:,4].argmax();al[(l!=m)&(cv2.dilate((l==m).astype(np.uint8),EL(3))==0)]=0
     Y=np.flatnonzero((al>.1).any(1));X=np.flatnonzero((al>.1).any(0));o=np.dstack([col[...,::-1],al*255]).clip(0,255).astype(np.uint8)[Y[0]:Y[-1]+1,X[0]:X[-1]+1]
     Image.fromarray(o).save(f'{dst}/{n}.webp',quality=84,method=6);return n,o.shape,(o.shape[0]/2-r.shape[0],o.shape[1]/2-r.shape[1])
