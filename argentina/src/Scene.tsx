@@ -1,5 +1,6 @@
 import type { ZoneId } from "./data/types";
 import { art } from "./data/art";
+import { placeById } from "./data/places";
 import iguazu from "./assets/scenes/iguazu.svg?raw";
 import baires from "./assets/scenes/buenos-aires.svg?raw";
 import patagonia from "./assets/scenes/patagonia.svg?raw";
@@ -14,7 +15,7 @@ export function Scene({ zone, animals = true, lead }: { zone: ZoneId; animals?: 
   return (
     <div className="scene" data-zone={zone} aria-hidden="true">
       <div className="land" dangerouslySetInnerHTML={{ __html: LAND[zone] }} />
-      {animals && <div className={art[id].endsWith(".svg") || art[id].startsWith("data:image/svg") ? "lead-animal tall" : "lead-animal"}><img src={art[id]} alt="" /></div>}
+      {animals && <div className={`lead-animal${placeById[id] ? " tall" : ""}${/\.svg|^data:image\/svg/.test(art[id]) ? " drawn" : ""}`}><img src={art[id]} alt="" /></div>}
     </div>
   );
 }
