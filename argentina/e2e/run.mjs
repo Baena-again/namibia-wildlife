@@ -456,7 +456,7 @@ test("works with no connection once opened, every picture included", async (open
   });
   assert.equal(broken, 0);
   await visit(page, "viaje");
-  assert.ok(await page.locator(".map img").evaluate((i) => i.naturalWidth > 0));
+  assert.ok(await page.locator(".map-art svg").evaluate((i) => i.getBoundingClientRect().width > 0));
 });
 
 test("Namibia still works, and does not swallow the Argentina link", async (open) => {

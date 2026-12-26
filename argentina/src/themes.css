@@ -6,9 +6,6 @@
 }
 [data-style="explorador"] :is([data-zone], .page) { --deep: #92422d; --soft: #f1e5d2; --mid: #b0543b; }
 [data-style="explorador"] [data-zone="iguazu"] { --soft: #e9e6cd; } [data-style="explorador"] [data-zone="patagonia"] { --soft: #e6e4da; }
-[data-style="explorador"] [data-zone="iguazu"] { --relief: url(./assets/explorer-iguazu.webp); }
-[data-style="explorador"] [data-zone="buenos-aires"] { --relief: url(./assets/explorer-buenos-aires.webp); }
-[data-style="explorador"] [data-zone="patagonia"] { --relief: url(./assets/explorer-patagonia.webp); }
 [data-style="explorador"] body { font-size: 19px; line-height: 1.45; }
 [data-style="explorador"] :is(.hero, .plate, .learn-art, .star, .sheet .scene, .game, .poster, .field-tip, .zone-card) { box-shadow: inset 0 0 0 1px #6f5c4355, inset 0 0 0 5px var(--soft), inset 0 0 0 6px #6f5c4355; }
 [data-style="explorador"] .sticker .art { box-shadow: inset 0 0 0 1px #6f5c4355; } [data-style="explorador"] .sticker.new img { filter: grayscale(1) sepia(.6) contrast(.85); opacity: .55; }
@@ -16,7 +13,7 @@
 [data-style="explorador"] :is(.row b, .pill summary, .sticker .name, .twin b, .words dt, .pick, .game b, .verdict, .duel b, .pack-cta b, .star b) { font-family: "EB Garamond", serif; font-weight: 600; } [data-style="explorador"] .sticker .name { font-size: 19px; } [data-style="explorador"] :is(.row b, .pill summary) { font-size: 24px; }
 [data-style="explorador"] :is(.tabs a, small, .note, .by, .when, .row span, .latin, .task small, .chips button, .seg button) { font-size: 16.5px; } [data-style="explorador"] .tabs a { font-size: 15px; } [data-style="explorador"] :is(.latin i, .words i) { font-family: "EB Garamond", serif; font-style: italic; font-size: 20px; }
 
-/* Atlas: night relief, white serif, long shadows. */
+/* Atlas: dusk, white serif, deep colour. */
 [data-style="atlas"] {
   color-scheme: dark;
   --ink: #f1efe8; --paper: #0f1517; --card: #1b2326; --line: #ffffff24; --muted: #aab3b4; --note: #40351c; --edge: #ffffff40; --on: #0f1517;
@@ -24,14 +21,21 @@
   --round: 4px; --frame: 4px; --veil: #000b; --veil0: #0000; --ok: #2f6b4f; --no: #8d3a35; --p1: #47202a; --p2: #10304a;
 }
 [data-style="atlas"] :is([data-zone], .page) { --deep: #e0c08a; --soft: #1a2426; --mid: #e0c08a; }
-[data-style="atlas"] [data-zone="iguazu"] { --soft: #14302a; --relief: url(./assets/atlas-iguazu.webp); }
-[data-style="atlas"] [data-zone="buenos-aires"] { --soft: #35202a; --relief: url(./assets/atlas-buenos-aires.webp); }
-[data-style="atlas"] [data-zone="patagonia"] { --soft: #15293a; --relief: url(./assets/atlas-patagonia.webp); }
+[data-style="atlas"] [data-zone="iguazu"] { --soft: #14302a; }
+[data-style="atlas"] [data-zone="buenos-aires"] { --soft: #35202a; }
+[data-style="atlas"] [data-zone="patagonia"] { --soft: #15293a; }
 [data-style="atlas"] :is(.hero-text h1, .slide-name) { color: #fff; } 
 [data-style="atlas"] .hero:not(.carousel) .hero-text h1 { font-size: clamp(42px, 12.4vw, 66px); line-height: .95; } [data-style="atlas"] .slide-name { font-size: clamp(50px, 15vw, 76px); }
 [data-style="atlas"] .animal h1 { font-size: 50px; line-height: .95; } [data-style="atlas"] h2 { font-size: 30px; } [data-style="atlas"] :is(.row b, .pill summary) { font-size: 25px; } [data-style="atlas"] .sticker .name { font-size: 20px; } [data-style="atlas"] .bar h1 { font-size: 32px; }
-[data-style="atlas"] .lead-animal { filter: drop-shadow(0 14px 16px #0009); }
 [data-style="atlas"] .shadow { filter: brightness(0) invert(.92); } [data-style="atlas"] .pack .trio img { filter: brightness(0) invert(.95); } @media (prefers-reduced-motion: no-preference) { [data-style="atlas"] .reveal { animation-name: dawn; } } @keyframes dawn { from { filter: brightness(3) grayscale(1); } }
 [data-style="atlas"] .sticker.new img { opacity: .42; } [data-style="atlas"] .scale { color: var(--mid); }
 [data-style="atlas"] .poster > .icon { background: #fff; fill: #0f1517; } [data-style="atlas"] :is(.field input, .field textarea, .names input) { background: var(--card); border-color: #ffffff59; }
-[data-style="atlas"] .map img { filter: brightness(.86) sepia(.15); } [data-style="atlas"] .pin { color: #0f1517; } [data-style="atlas"] .swatches button { box-shadow: inset 0 0 0 1px #ffffff80; } [data-style="atlas"] .update-toast { background: #f1efe8; color: #0f1517; }
+[data-style="atlas"] .pin { color: #0f1517; } [data-style="atlas"] .swatches button { box-shadow: inset 0 0 0 1px #ffffff80; } [data-style="atlas"] .update-toast { background: #f1efe8; color: #0f1517; }
+[data-style="explorador"] .scene[data-zone="patagonia"] { --sky: #efe0c0; --sky2: #fbf4e4; --far: #d9c9a6; --rockl: #c9ae88; --rockd: #8f6f52; --snow: #fdf6e8; --snowd: #e8d7b6; --m1: #a7a06f; --m2: #6f7048; --water: #b9c4b0; --g1: #cfae74; --g2: #b58d55; }
+[data-style="explorador"] .scene[data-zone="iguazu"] { --sky: #efe2c2; --sky2: #fbf4e4; --far: #cfc9a0; --rockl: #a87a58; --rockd: #7c5139; --snow: #fdf6e8; --snowd: #e6d8ba; --m1: #9b9c66; --m2: #666b41; --water: #b9c4a8; --g1: #b9694a; --g2: #92422d; }
+[data-style="explorador"] .scene[data-zone="buenos-aires"] { --sky: #f0dfc2; --sky2: #fcf3e3; --far: #dccbac; --rockl: #e9d3ae; --rockd: #c49f7a; --snow: #fff8ea; --snowd: #a98c6c; --m1: #a3a06c; --m2: #74764a; --water: #b9c4b0; --g1: #dcc7a0; --g2: #c7ab7e; }
+[data-style="atlas"] .scene[data-zone="patagonia"] { --sky: #0b1c2b; --sky2: #3f5a73; --far: #22394d; --rockl: #c98a6a; --rockd: #3a4a63; --snow: #eef3f5; --snowd: #8fa8bd; --m1: #1d3a40; --m2: #12282d; --water: #2c536c; --g1: #4a4534; --g2: #2c2b22; }
+[data-style="atlas"] .scene[data-zone="iguazu"] { --sky: #061a18; --sky2: #2c5a50; --far: #17403a; --rockl: #4a3a34; --rockd: #2a2222; --snow: #e6efe9; --snowd: #86aaa2; --m1: #1c5140; --m2: #0f3529; --water: #21524f; --g1: #5a3025; --g2: #351d18; }
+[data-style="atlas"] .scene[data-zone="buenos-aires"] { --sky: #1b1420; --sky2: #7a4650; --far: #3b2a3a; --rockl: #5a4149; --rockd: #3a2a35; --snow: #f3cf8e; --snowd: #e2ae66; --m1: #2c3b36; --m2: #1a2826; --water: #33485a; --g1: #4a3a40; --g2: #33282e; }
+[data-style="explorador"] .map { --rockl: #c9a983; --rockd: #7d5a3c; --snow: #fdf6e8; --m1: #9b9c66; --m2: #74764a; --water: #d3d8c4; --far: #f1e7d3; --g1: #e3c793; }
+[data-style="atlas"] .map { --rockl: #8c8f98; --rockd: #4a5260; --snow: #eef3f5; --m1: #7fa58f; --m2: #8fb59d; --water: #10222c; --far: #3a4a4e; --g1: #55705f; }

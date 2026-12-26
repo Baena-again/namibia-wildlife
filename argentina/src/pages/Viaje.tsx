@@ -8,7 +8,7 @@ import { art } from "../data/art";
 import { videos, type Video } from "../data/videos";
 import { zones } from "../data/zones";
 import type { ZoneId } from "../data/types";
-import map from "../assets/map.webp";
+import map from "../assets/scenes/mapa.svg?raw";
 import { localDay } from "../lib/engine";
 import { go, today } from "../lib/route";
 import { useStore } from "../lib/store";
@@ -18,6 +18,8 @@ import { StylePicker } from "../lib/style";
 import { DayFacts, PillCard, Seg, Todo } from "./Hoy";
 
 const zoneNow = (): ZoneId => days.find((d) => d.id === today())?.zone ?? "iguazu";
+
+const MAP_ART = { iguazu: "toco-toucan", "buenos-aires": "obelisco", patagonia: "guanaco" };
 
 export function Viaje() {
   const [open, setOpen] = useState<ZoneId | null>(null);
@@ -36,7 +38,7 @@ export function Viaje() {
     <main className="page trip">
       <header className="bar"><h1>Viaje</h1></header>
       <div className="map">
-        <img src={map} alt="Mapa ilustrado de Argentina" width="1024" height="1536" />
+        <div className="map-art" role="img" aria-label="Mapa de Argentina" dangerouslySetInnerHTML={{ __html: map }} />
         <svg viewBox="0 0 100 100" preserveAspectRatio="none">
           {zones.map((x) => (
             <polygon key={x.id} className="area" data-on={open === x.id} points={x.polygon.map((p) => p.join(",")).join(" ")} vectorEffect="non-scaling-stroke" role="button" tabIndex={0} aria-label={x.name}
@@ -44,8 +46,9 @@ export function Viaje() {
           ))}
         </svg>
         {/* Same proportions as the picture, so the line keeps its length while it draws itself. */}
-        <svg viewBox="0 0 100 150" aria-hidden="true" className="over"><path className="route" pathLength="1" d="M80.5 25.5C96 36 88 50 72.5 56.2 62 92 40 108 17.5 106.5" /></svg>
+        <svg viewBox="0 0 100 150" aria-hidden="true" className="over"><path className="route" pathLength="1" d="M76.5 24.4Q83.5 42.0 64.5 59.6Q60.5 98.0 21.6 120.4" /></svg>
         {zones.map((x, i) => <span key={x.id} className="pin" data-zone={x.id} style={{ left: `${x.pin[0]}%`, top: `${x.pin[1]}%` }}>{i + 1}</span>)}
+        {zones.map((x) => <span key={x.id} className={`map-label at-${x.id}`} aria-hidden="true"><img src={art[MAP_ART[x.id]]} alt="" />{x.name}</span>)}
       </div>
       {z && (
         <section className="zone-card" data-zone={z.id} aria-live="polite">
@@ -59,7 +62,6 @@ export function Viaje() {
         <h2>Estilo</h2>
         <p className="note">El mismo contenido, con tres aspectos.</p>
         <StylePicker />
-        <p className="note">Relieves dibujados con datos públicos de elevación: Terrain Tiles de Mapzen, con SRTM y GMTED2010 (USGS) y ETOPO1 (NOAA).</p>
       </div>
     </main>
   );

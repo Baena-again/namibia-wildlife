@@ -29,10 +29,11 @@ Añadid `?hoy=2027-03-23` antes de `#` para ver la app como se verá ese día. `
 | Consejos, Plan B, bingo, maleta, diccionario | `src/data/trip.ts` |
 | Pendientes antes de salir | `src/data/todos.ts` |
 | Lugares de Buenos Aires | `src/data/places.ts` y su dibujo en `src/assets/places/` |
-| Colores, letra y relieve de cada estilo | `src/styles.css` (base y Nórdico), `src/themes.css` |
+| Colores y letra de cada estilo | `src/styles.css` (base y Nórdico), `src/themes.css` |
 | Animales, píldoras, vídeos | `src/data/animals.ts`, `pills.ts`, `videos.ts` |
 | Reglas de los juegos | `src/lib/engine.ts` |
 | Fuentes y dudas | `docs/fuentes-animales.md`, `docs/fuentes-lugares.md`, `docs/fuentes-viaje.md` |
-| Láminas originales | `art/` |
+| Paisajes de cada etapa y mapa | `src/assets/scenes/` (los paisajes se generan con `tools/paisajes.py`; el mapa usa contornos de Natural Earth, de dominio público) |
+| Láminas originales (en la app van a tintas planas) | `art/` |
 
 El repositorio es público: no guardéis localizadores, PIN, direcciones exactas ni teléfonos de particulares.

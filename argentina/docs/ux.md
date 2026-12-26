@@ -25,5 +25,5 @@ La pantalla **Hoy** cambia sola según la fecha. Es la respuesta a «¿qué hago
 ## Reglas
 
 - Lo importante, antes del primer desplazamiento.
-- Objetivos táctiles de 44 px, texto de 13 px o más y contraste mínimo de 4,5:1 en los tres estilos (lo comprueba `npm run e2e:argentina`; el texto sobre relieve se revisa a ojo).
+- Objetivos táctiles de 44 px, texto de 13 px o más y contraste mínimo de 4,5:1 en los tres estilos (lo comprueba `npm run e2e:argentina`; el texto sobre paisaje se revisa a ojo).
 - Todo funciona sin conexión, salvo vídeos y Maps.
