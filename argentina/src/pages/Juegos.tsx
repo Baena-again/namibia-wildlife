@@ -177,7 +177,7 @@ export function ManoAMano() {
 
   if (!on)
     return (
-      <Page title="Mano a mano" back="juegos" zone="buenos-aires" intro="Dejad el móvil plano entre los dos, uno en cada extremo. Sale una silueta: quien toque antes su nombre se lleva el punto. Si fallas, esperas a la siguiente.">
+      <Page title="Mano a mano" back="juegos" zone="buenos-aires" intro="Dejad el móvil plano entre los dos, uno en cada extremo. Sale una silueta: quien toque antes el nombre correcto se lleva el punto. Si fallas, esperas a la siguiente.">
         <Names />
         <button className="big" onClick={() => setOn(true)}>Empezar</button>
       </Page>

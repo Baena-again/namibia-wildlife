@@ -17,6 +17,8 @@ export type Day = {
   sunrise?: string;
   sunset?: string;
   moon?: number;
+  /** Who stands on the opening landscape, when it is not the first of the day. */
+  lead?: string;
   /** Landmarks, in Buenos Aires. */
   placeIds?: string[];
   animalIds: string[];
@@ -71,6 +73,7 @@ export const days: Day[] = [
     plan: [{ time: "Mañana", text: "Trabajo." }, { time: "16:30", text: "Lagos y Rosedal, de martes a domingo. Las webs municipales dan dos cierres, 18:00 y 19:30: id antes de las 17:00. Cierra con lluvia." }, { time: "18:30", text: "Floralis Genérica, con la última luz." }],
     lodging: { name: "Apartamento en Palermo Soho" },
     sunrise: "06:54", sunset: "19:11", moon: 64,
+    lead: "rufous-hornero",
     placeIds: ["planetario", "floralis-generica"],
     animalIds: ["rufous-hornero", "monk-parakeet", "southern-lapwing", "great-kiskadee"],
   },
@@ -80,6 +83,7 @@ export const days: Day[] = [
     plan: [{ time: "08:00", text: "Abre la reserva, de martes a domingo. Llevad agua y repelente." }, { time: "11:00", text: "Puente de la Mujer y Museo Casa Rosada, que abre a esa hora." }, { time: "Tarde", text: "Trabajo." }, { time: "18:30", text: "MALBA: los miércoles cuesta la mitad y cierra a las 20:00." }],
     lodging: { name: "Apartamento en Palermo Soho" },
     sunrise: "06:54", sunset: "19:09", moon: 75,
+    lead: "black-and-white-tegu",
     placeIds: ["puente-de-la-mujer", "casa-rosada", "malba"],
     animalIds: ["black-and-white-tegu", "hilaires-turtle", "brazilian-guinea-pig", "red-crested-cardinal", "coypu", "anhinga", "black-necked-swan"],
   },

@@ -80,8 +80,10 @@ def frond(x,y,l,a,c):
         px,py=x+dx*t,y+dy*t+18*t*t;s=l*.26*(1-t*.75)
         for k in (-1,1): o.append(f'M{px:.0f} {py:.0f}q{math.cos(a+k*.9)*s*.6:.0f} {math.sin(a+k*.9)*s*.5:.0f} {math.cos(a+k*.7)*s:.0f} {math.sin(a+k*.7)*s+5:.0f}q{-math.cos(a+k*.4)*s*.5:.0f} {-math.sin(a+k*.4)*s*.5-6:.0f} {-math.cos(a+k*.7)*s:.0f} {-math.sin(a+k*.7)*s-5:.0f}Z')
     return f'<path class="{c}" d="{"".join(o)}"/>'
-for cx,cy,l in [(398,560,120),(816,566,104),(200,560,120),(1010,560,120)]:
-    for i,a in enumerate([-2.5,-2.0,-1.55,-1.1,-.65]): b.append(frond(cx,cy,l*(1-.12*abs(i-2)),a,'m2' if i%2 else 'leaf'))
+r=random.Random(5)
+for i in range(30):
+    x,y=r.uniform(0,W),r.uniform(500,550);h=r.uniform(14,24)
+    b.append(f'<path class="{"tuft" if i%3 else "m1"}" d="M{x-7:.0f} {y:.0f}q-9-{h*.5:.0f}-12-{h*.6:.0f}q10 {h*.05:.0f} 13 {h*.4:.0f}q-1-{h*.7:.0f} 3-{h:.0f}q5 {h*.4:.0f} 3 {h*.7:.0f}q5-{h*.5:.0f} 14-{h*.5:.0f}q-8 {h*.3:.0f}-9 {h*.9:.0f}Z"/>')
 wrap('iguazu',b)
 # ---------------- Buenos Aires
 def tower(x,w,y,c,win=None,base=440,seed=0):

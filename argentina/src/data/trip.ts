@@ -32,10 +32,10 @@ const IG = "https://iguazuargentina.com/planifica-tu-visita/";
 const PN = "https://www.argentina.gob.ar/parquesnacionales/losglaciares/";
 const EX = "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/paginas/detalle-recomendaciones-de-viaje.aspx?trc=argentina";
 
-export const advice: { title: string; zone?: ZoneId; items: Item[] }[] = [
-  { title: "Emergencias", items: [
-    { text: "911, central de emergencias. Si no responde fuera de Buenos Aires, 101 para la policía. 107 emergencias médicas, 100 bomberos. En Brasil, 190 policía y 192 ambulancia.", url: "https://www.argentina.gob.ar/tema/emergencias" },
-    { text: "Emergencia consular española: con un móvil español, +54 9 11 4069 2414. Desde un teléfono argentino, 15 4069 2414. Solo para casos graves.", url: EX },
+export const advice: { title: string; zone?: ZoneId; phones?: [string, string][]; items: Item[] }[] = [
+  { title: "Emergencias", phones: [["911", "Emergencias en Argentina"], ["107", "Emergencias médicas"], ["100", "Bomberos"], ["101", "Policía, si el 911 no responde fuera de Buenos Aires"], ["+54 9 11 4069 2414", "Emergencia consular, desde un móvil español"], ["190", "Policía en Brasil"], ["192", "Ambulancia en Brasil"]], items: [
+    { text: "El 911 es la central nacional de emergencias.", url: "https://www.argentina.gob.ar/tema/emergencias" },
+    { text: "La emergencia consular es solo para casos graves. Desde un teléfono argentino, 15 4069 2414.", url: EX },
   ] },
   { title: "Antes de salir de casa", items: [
     { text: "Pasaporte con al menos 3 meses de validez para Argentina.", url: EX },

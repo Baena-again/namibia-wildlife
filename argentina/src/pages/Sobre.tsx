@@ -90,7 +90,7 @@ export function Sobre() {
   return (
     <Page title="Lección terminada" back="" zone="iguazu">
       <h2 ref={focus} tabIndex={-1} className="score">{hits} de 4</h2>
-      <p className="center">{hits === 4 ? "Pleno. Las tres ya están a color en la guía." : "Las que has acertado ya están a color. Las demás volverán en otra lección."}</p>
+      <p className="center">{hits === 4 ? "Pleno. Las tres ya están a color en la guía." : hits === 0 ? "Volverán en la próxima lección." : "Las que has acertado cogen color. Las demás volverán en otra lección."}</p>
       <div className="stickers">{pack.pack.map((a) => <Sticker key={a.id} a={a} />)}</div>
       <div className="two">
         <button className="big" onClick={() => { setPack(make()); setStep(0); setHits(0); setOpen(false); }}>Otra lección</button>
@@ -108,7 +108,7 @@ export function Answers({ opts, good, picked, onPick }: { opts: string[]; good: 
           <button key={o} onClick={() => onPick(i)} aria-disabled={picked !== null} data-r={picked === null ? undefined : i === good ? "ok" : i === picked ? "no" : "off"}>{o}</button>
         ))}
       </div>
-      <p className="verdict" role="status">{picked === null ? "" : picked === good ? "Correcto." : `Era ${opts[good]}.`}</p>
+      <p className="verdict" role="status">{picked === null ? "" : picked === good ? "Correcto." : `La respuesta: ${opts[good]}.`}</p>
     </>
   );
 }

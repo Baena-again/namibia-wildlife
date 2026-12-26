@@ -34,6 +34,6 @@ Añadid `?hoy=2027-03-23` antes de `#` para ver la app como se verá ese día. `
 | Reglas de los juegos | `src/lib/engine.ts` |
 | Fuentes y dudas | `docs/fuentes-animales.md`, `docs/fuentes-lugares.md`, `docs/fuentes-viaje.md` |
 | Paisajes de cada etapa y mapa | `src/assets/scenes/` (los paisajes se generan con `tools/paisajes.py`; el mapa usa contornos de Natural Earth, de dominio público) |
-| Láminas originales (en la app van a tintas planas) | `art/` |
+| Láminas originales y recortes, que en la app van ampliados al doble | `art/` |
 
 El repositorio es público: no guardéis localizadores, PIN, direcciones exactas ni teléfonos de particulares.

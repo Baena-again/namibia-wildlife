@@ -12,7 +12,7 @@ import map from "../assets/scenes/mapa.svg?raw";
 import { localDay } from "../lib/engine";
 import { go, today } from "../lib/route";
 import { useStore } from "../lib/store";
-import { Icon, Page, Sticker } from "../ui";
+import { Icon, Page, Sticker, Search } from "../ui";
 import { Scene } from "../Scene";
 import { StylePicker } from "../lib/style";
 import { DayFacts, PillCard, Seg, Todo } from "./Hoy";
@@ -47,7 +47,7 @@ export function Viaje() {
         </svg>
         {/* Same proportions as the picture, so the line keeps its length while it draws itself. */}
         <svg viewBox="0 0 100 150" aria-hidden="true" className="over"><path className="route" pathLength="1" d="M76.5 24.4Q83.5 42.0 64.5 59.6Q60.5 98.0 21.6 120.4" /></svg>
-        {zones.map((x, i) => <span key={x.id} className="pin" data-zone={x.id} style={{ left: `${x.pin[0]}%`, top: `${x.pin[1]}%` }}>{i + 1}</span>)}
+        {zones.map((x, i) => <span key={x.id} className="pin" data-zone={x.id} data-on={open === x.id} style={{ left: `${x.pin[0]}%`, top: `${x.pin[1]}%` }}>{i + 1}</span>)}
         {zones.map((x) => <span key={x.id} className={`map-label at-${x.id}`} aria-hidden="true"><img src={art[MAP_ART[x.id]]} alt="" />{x.name}</span>)}
       </div>
       {z && (
@@ -78,7 +78,7 @@ export function Cuaderno({ focus }: { focus?: string }) {
         {days.map((d) => (
           <li key={d.id}>
             <article className="day" data-zone={d.zone} ref={d.id === target ? at : undefined}>
-              <header><span className="daynum">{d.label}</span><h2>{d.title}</h2></header>
+              <header><span className="daynum cap">{d.label}</span><h2>{d.title}</h2></header>
               <p>{d.summary}</p>
               {d.warn && <p className="alert">{d.warn}</p>}
               <ul className="plan">{d.plan.map((p) => <li key={p.text}><b>{p.time}</b><span>{p.text}</span></li>)}</ul>
@@ -138,8 +138,9 @@ export function Consejos() {
   return (
     <Page title="Consejos" back="viaje" intro="Datos consultados en diciembre de 2026. Confirmad horarios y precios antes de ir.">
       {advice.map((g) => (
-        <details key={g.title} className="pill" data-zone={g.zone}>
+        <details key={g.title} className="pill" data-zone={g.zone} open={!!g.phones}>
           <summary>{g.title}</summary>
+          {g.phones && <div className="phones">{g.phones.map(([n, what]) => <a key={what} href={`tel:${n.replace(/ /g, "")}`}><Icon name="phone" /><b>{n}</b><span>{what}</span></a>)}</div>}
           <ul>{g.items.map((i) => <li key={i.text}>{i.text} {i.url && <a href={i.url} target="_blank" rel="noreferrer">Fuente</a>}</li>)}</ul>
         </details>
       ))}
@@ -170,7 +171,7 @@ export function Diccionario() {
   const list = dictionary.filter((d) => `${d.word} ${d.means}`.toLowerCase().includes(q.trim().toLowerCase()));
   return (
     <Page title="Diccionario" back="viaje">
-      <label className="search"><Icon name="search" /><span className="sr">Buscar palabra</span><input id="dq" type="search" placeholder="Buscar palabra" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+      <Search id="dq" label="Buscar palabra" value={q} onChange={setQ} />
       <dl className="words">{list.map((d) => <div key={d.word}><dt>{d.word}</dt><dd>{d.means}{d.eg && <i>«{d.eg}»</i>}</dd></div>)}</dl>
       {list.length === 0 && <p>Esa no está. Preguntad y apuntadla en vuestras notas.</p>}
     </Page>

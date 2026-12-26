@@ -7,8 +7,10 @@
 [data-style="explorador"] :is([data-zone], .page) { --deep: #92422d; --soft: #f1e5d2; --mid: #b0543b; }
 [data-style="explorador"] [data-zone="iguazu"] { --soft: #e9e6cd; } [data-style="explorador"] [data-zone="patagonia"] { --soft: #e6e4da; }
 [data-style="explorador"] body { font-size: 19px; line-height: 1.45; }
-[data-style="explorador"] :is(.hero, .plate, .learn-art, .star, .sheet .scene, .game, .poster, .field-tip, .zone-card) { box-shadow: inset 0 0 0 1px #6f5c4355, inset 0 0 0 5px var(--soft), inset 0 0 0 6px #6f5c4355; }
-[data-style="explorador"] .sticker .art { box-shadow: inset 0 0 0 1px #6f5c4355; } [data-style="explorador"] .sticker.new img { filter: grayscale(1) sepia(.6) contrast(.85); opacity: .55; }
+[data-style="explorador"] :is(.plate, .learn-art, .star, .game, .field-tip, .sheet .scene::after, .poster::after) { box-shadow: inset 0 0 0 1px #6f5c4355, inset 0 0 0 5px var(--soft), inset 0 0 0 6px #6f5c4355; }
+[data-style="explorador"] :is(.sheet .scene, .poster)::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+[data-style="explorador"] .sticker .art { box-shadow: inset 0 0 0 1px #6f5c4355; } [data-style="explorador"] .sticker.new img { filter: grayscale(1) sepia(.6) contrast(1.15); opacity: .72; }
+[data-style] .home .sticker.new img { filter: none; opacity: 1; }
 [data-style="explorador"] :is(h1, h2, .slide-name) { font-size-adjust: .47; } [data-style="explorador"] .slide-name small { font: 500 18px/1.35 var(--text); }
 [data-style="explorador"] :is(.row b, .pill summary, .sticker .name, .twin b, .words dt, .pick, .game b, .verdict, .duel b, .pack-cta b, .star b) { font-family: "EB Garamond", serif; font-weight: 600; } [data-style="explorador"] .sticker .name { font-size: 19px; } [data-style="explorador"] :is(.row b, .pill summary) { font-size: 24px; }
 [data-style="explorador"] :is(.tabs a, small, .note, .by, .when, .row span, .latin, .task small, .chips button, .seg button) { font-size: 16.5px; } [data-style="explorador"] .tabs a { font-size: 15px; } [data-style="explorador"] :is(.latin i, .words i) { font-family: "EB Garamond", serif; font-style: italic; font-size: 20px; }
@@ -28,7 +30,7 @@
 [data-style="atlas"] .hero:not(.carousel) .hero-text h1 { font-size: clamp(42px, 12.4vw, 66px); line-height: .95; } [data-style="atlas"] .slide-name { font-size: clamp(50px, 15vw, 76px); }
 [data-style="atlas"] .animal h1 { font-size: 50px; line-height: .95; } [data-style="atlas"] h2 { font-size: 30px; } [data-style="atlas"] :is(.row b, .pill summary) { font-size: 25px; } [data-style="atlas"] .sticker .name { font-size: 20px; } [data-style="atlas"] .bar h1 { font-size: 32px; }
 [data-style="atlas"] .shadow { filter: brightness(0) invert(.92); } [data-style="atlas"] .pack .trio img { filter: brightness(0) invert(.95); } @media (prefers-reduced-motion: no-preference) { [data-style="atlas"] .reveal { animation-name: dawn; } } @keyframes dawn { from { filter: brightness(3) grayscale(1); } }
-[data-style="atlas"] .sticker.new img { opacity: .42; } [data-style="atlas"] .scale { color: var(--mid); }
+[data-style="atlas"] .sticker.new img { opacity: .6; } [data-style="atlas"] .scale { color: var(--mid); }
 [data-style="atlas"] .poster > .icon { background: #fff; fill: #0f1517; } [data-style="atlas"] :is(.field input, .field textarea, .names input) { background: var(--card); border-color: #ffffff59; }
 [data-style="atlas"] .pin { color: #0f1517; } [data-style="atlas"] .swatches button { box-shadow: inset 0 0 0 1px #ffffff80; } [data-style="atlas"] .update-toast { background: #f1efe8; color: #0f1517; }
 [data-style="explorador"] .scene[data-zone="patagonia"] { --sky: #efe0c0; --sky2: #fbf4e4; --far: #d9c9a6; --rockl: #c9ae88; --rockd: #8f6f52; --snow: #fdf6e8; --snowd: #e8d7b6; --m1: #a7a06f; --m2: #6f7048; --water: #b9c4b0; --g1: #cfae74; --g2: #b58d55; }

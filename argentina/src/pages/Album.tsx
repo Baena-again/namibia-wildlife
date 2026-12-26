@@ -13,7 +13,7 @@ import { go, today } from "../lib/route";
 import { useStore } from "../lib/store";
 import { sharePostal } from "../lib/postal";
 import { Scene } from "../Scene";
-import { Bar, Icon, Page, Sticker, stateOf } from "../ui";
+import { Bar, Icon, Page, Sticker, stateOf, Search } from "../ui";
 import { VideoCard } from "./Viaje";
 
 export function Album() {
@@ -24,9 +24,9 @@ export function Album() {
   const list = useMemo(() => search(cards, q), [q]).filter((a) => only === "todas" || st(a.id) === only);
   return (
     <main className="page album">
-      <header className="bar"><h1>Guía de campo</h1><button className="round" onClick={() => go("identificar")} aria-label="¿Qué estoy viendo?"><Icon name="eye" /></button></header>
+      <header className="bar"><h1>Guía de campo</h1><span className="spacer" /><button className="what" onClick={() => go("identificar")}><Icon name="eye" />¿Qué es?</button></header>
       <div className="tools">
-        <label className="search"><Icon name="search" /><span className="sr">Buscar</span><input id="q" type="search" placeholder="Buscar animal o lugar" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+        <Search id="q" label="Buscar animal o lugar" value={q} onChange={setQ} />
         <div className="chips" role="group" aria-label="Mostrar">
           {([["todas", "Todas"], ["new", "Nuevas"], ["learned", "Reconocidas"], ["seen", "Vistas"]] as const).map(([k, l]) => <button key={k} aria-pressed={only === k} onClick={() => setOnly(k)}>{l}</button>)}
         </div>

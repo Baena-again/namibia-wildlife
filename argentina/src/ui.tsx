@@ -15,6 +15,10 @@ const PATHS = {
   check: "M5 12.5l4.5 4.5L19 7.5",
   share: "M12 15V4m0 0L8 8m4-4 4 4M5 13v6h14v-6",
   play: "M8 5.5v13l11-6.5Z",
+  umbrella: "M12 3v1.5M3 13a9 9 0 0 1 18 0c-1.5-1.6-3.6-1.6-4.5 0-1.2-1.6-3.3-1.6-4.5 0-1.2-1.6-3.3-1.6-4.5 0-.9-1.6-3-1.6-4.5 0ZM12 13v5.5a2 2 0 0 1-4 0",
+  bed: "M3 19V6m0 9h18v4m0-4v-2.500a3 3 0 0 0-3-3h-7V15M9 11a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",
+  close: "M6 6l12 12M18 6 6 18",
+  phone: "M7 4h3l1.500 4-2 1.500a11 11 0 0 0 5 5l1.500-2 4 1.500v3a2 2 0 0 1-2 2A15 15 0 0 1 5 6a2 2 0 0 1 2-2Z",
   eye: "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
 };
 export type IconName = keyof typeof PATHS;
@@ -54,6 +58,16 @@ export const Bar = ({ value, max, label }: { value: number; max: number; label: 
     <i style={{ width: `${max ? (value / max) * 100 : 0}%` }} />
   </div>
 );
+
+/** Search box with its own clear button, the same in every browser. */
+export function Search({ id, label, value, onChange }: { id: string; label: string; value: string; onChange: (v: string) => void }) {
+  return (
+    <div className="search"><Icon name="search" /><label className="sr" htmlFor={id}>{label}</label>
+      <input id={id} type="search" placeholder={label} value={value} onChange={(e) => onChange(e.target.value)} />
+      {value && <button className="round" aria-label="Borrar búsqueda" onClick={() => { onChange(""); document.getElementById(id)?.focus(); }}><Icon name="close" /></button>}
+    </div>
+  );
+}
 
 /** Moves focus to a result or question when it changes, for keyboard and screen readers. */
 export function useFocusOn<T extends HTMLElement>(dep: unknown) {

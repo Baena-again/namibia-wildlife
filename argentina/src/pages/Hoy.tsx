@@ -44,20 +44,20 @@ export function Hoy() {
     return (
       <main className="page home" data-zone={day.zone}>
         <section className="hero">
-          <Scene zone={day.zone} lead={(day.placeIds ?? day.animalIds)[0]} />
-          <div className="hero-text"><p>{day.label}, día {day.dayNumber} de {days.length}</p><h1>{day.title}</h1></div>
+          <Scene zone={day.zone} lead={day.lead ?? (day.placeIds ?? day.animalIds)[0]} />
+          <div className="hero-text"><p className="cap">{day.label}, día {day.dayNumber} de {days.length}</p><h1>{day.title}</h1></div>
         </section>
         <div className="body">
           <p className="lead">{day.summary}</p>
-          {day.warn && <p className="alert">{day.warn}</p>}
-          <ul className="next">{day.plan.map((p) => <li key={p.text}><b>{p.time}</b><span>{p.text}</span></li>)}</ul>
           <div className="quick">
-            <button onClick={() => go("identificar")}><Icon name="search" />¿Qué estoy viendo?</button>
-            <button onClick={() => go("planb")}><Icon name="hoy" />Plan B</button>
+            <button onClick={() => go("identificar")}><Icon name="eye" />¿Qué estoy viendo?</button>
+            <button onClick={() => go("planb")}><Icon name="umbrella" />Plan B</button>
             {day.lodging?.query
-              ? <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(day.lodging.query)}`} target="_blank" rel="noreferrer"><Icon name="viaje" />Volver al hotel</a>
+              ? <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(day.lodging.query)}`} target="_blank" rel="noreferrer"><Icon name="bed" />Volver al hotel</a>
               : <button onClick={() => go(`viaje/cuaderno/${day.id}`)}><Icon name="viaje" />Itinerario</button>}
           </div>
+          {day.warn && <p className="alert">{day.warn}</p>}
+          <ul className="next">{day.plan.map((p) => <li key={p.text}><b>{p.time}</b><span>{p.text}</span></li>)}</ul>
           <DayFacts id={day.id} />
           <h2>{day.placeIds ? "Qué ver hoy" : "Qué buscar hoy"}</h2>
           <div className="stickers">{cast.map((a) => <Sticker key={a.id} a={a} />)}</div>
@@ -75,11 +75,11 @@ export function Hoy() {
         <div className="slides" tabIndex={0} role="group" aria-label="Desliza para recorrer el viaje">
           {zones.map((z) => (
             <button key={z.id} className="slide" data-zone={z.id} onClick={() => go("album")} aria-label={`${z.name}: abrir la guía`}>
-              <Scene zone={z.id} /><span className="slide-name">{z.name}<small>{z.dates}. {z.blurb}</small></span>
+              <Scene zone={z.id} /><span className="slide-name"><small className="when-left" aria-hidden="true">{over ? "Argentina, de vuelta" : left === 1 ? "Argentina, mañana" : `Argentina, en ${left} días`}</small>{z.name}<small>{z.dates}. {z.blurb}</small></span>
             </button>
           ))}
         </div>
-        <div className="hero-text">
+        <div className="sr">
           {over ? <h1>Argentina, de vuelta</h1> : <h1>Argentina, {left === 1 ? "mañana" : <>en <b className="count">{left}</b> días</>}</h1>}
         </div>
       </section>
@@ -207,7 +207,7 @@ export function Apuesta() {
   }
   const pts = picks.map((p) => betScore(p, seenToday, animals));
   return (
-    <Page title="La apuesta de hoy" back="" zone={day.zone} intro={`${day.label}. Fácil vale 1 punto, medio 3 y difícil 5. Cuenta lo que marquéis como visto hoy. Quien pierda, ceba el mate.`}>
+    <Page title="La apuesta de hoy" back="" zone={day.zone} intro={`${day.label[0].toUpperCase()}${day.label.slice(1)}. Fácil vale 1 punto, medio 3 y difícil 5. Cuenta lo que marquéis como visto hoy. Quien pierda, ceba el mate.`}>
       <Names />
       {[0, 1].map((n) => (
         <section key={n} className="bet">

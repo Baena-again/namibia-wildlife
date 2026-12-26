@@ -1,12 +1,13 @@
 import type { ZoneId } from "./types";
 
+/** Titles are ours, short and in Spanish; the channel is credited under each one. */
 export type Video = { id: string; title: string; channel: string; seconds: number; zone: ZoneId; why: string; animalIds: string[] };
 
 /** Short YouTube videos. They need a connection; everything else in the app does not. */
 export const videos: Video[] = [
   {
     "id": "7o-F-_yoKNc",
-    "title": "Cataratas de Iguazú dron 4K 60fps",
+    "title": "Las cataratas desde un dron",
     "channel": "Hornero - Servicios con Drones",
     "seconds": 100,
     "zone": "iguazu",
@@ -15,7 +16,7 @@ export const videos: Video[] = [
   },
   {
     "id": "YJZnoQLCEXs",
-    "title": "Los coatí en las Cataratas del Iguazú",
+    "title": "Coatíes en las pasarelas",
     "channel": "Sir Chandler",
     "seconds": 103,
     "zone": "iguazu",
@@ -26,7 +27,7 @@ export const videos: Video[] = [
   },
   {
     "id": "iIBD1LXhXPg",
-    "title": "Yaguareté en la Selva Paranaense",
+    "title": "El yaguareté de la selva misionera",
     "channel": "Proyecto Yaguarete",
     "seconds": 172,
     "zone": "iguazu",
@@ -37,7 +38,7 @@ export const videos: Video[] = [
   },
   {
     "id": "elubUV0EAMc",
-    "title": "Tucán toco (mini documental)",
+    "title": "El tucán grande",
     "channel": "Animales Asombrosos REM",
     "seconds": 160,
     "zone": "iguazu",
@@ -48,7 +49,7 @@ export const videos: Video[] = [
   },
   {
     "id": "Nfj6-OqXtag",
-    "title": "Vencejo de cascada ( Cypseloides senex)",
+    "title": "Los vencejos de la cascada",
     "channel": "iati88",
     "seconds": 238,
     "zone": "iguazu",
@@ -59,7 +60,7 @@ export const videos: Video[] = [
   },
   {
     "id": "7msIVAOfvYs",
-    "title": "Hornero (Furnarius rufus) construyendo nido. NEST CONSTRUCTION",
+    "title": "El hornero construye su nido",
     "channel": "iati88",
     "seconds": 219,
     "zone": "buenos-aires",
@@ -70,7 +71,7 @@ export const videos: Video[] = [
   },
   {
     "id": "tJioexdJDpc",
-    "title": "Avistaje de Aves en la Reserva Ecológica",
+    "title": "Aves en la reserva de la ciudad",
     "channel": "Radio Nacional Argentina AM870",
     "seconds": 130,
     "zone": "buenos-aires",
@@ -79,7 +80,7 @@ export const videos: Video[] = [
   },
   {
     "id": "u6Ryhqe2MoI",
-    "title": "Visión 7 - Fileteado porteño, Patrimonio de la Humanidad",
+    "title": "El fileteado porteño",
     "channel": "Canal Siete",
     "seconds": 129,
     "zone": "buenos-aires",
@@ -88,7 +89,7 @@ export const videos: Video[] = [
   },
   {
     "id": "sl2VpopUhsA",
-    "title": "Este puente de hielo de la Patagonia se derrumba continuamente | National Geographic en Español",
+    "title": "El puente de hielo que se derrumba",
     "channel": "National Geographic España",
     "seconds": 135,
     "zone": "patagonia",
@@ -97,7 +98,7 @@ export const videos: Video[] = [
   },
   {
     "id": "X2lJu8oEw2k",
-    "title": "Laguna de los Tres en 4 minutos | El Chaltén - Patagonia Argentina 2021",
+    "title": "La subida a la Laguna de los Tres",
     "channel": "Dalmichurri",
     "seconds": 241,
     "zone": "patagonia",
@@ -106,7 +107,7 @@ export const videos: Video[] = [
   },
   {
     "id": "U55mh_Cxrc8",
-    "title": "El Vigia de los Andes - El Cóndor en Parque Patagonia, Santa Cruz. Patagonia Argentina",
+    "title": "El cóndor, vigía de los Andes",
     "channel": "Parque Patagonia Argentina",
     "seconds": 60,
     "zone": "patagonia",
@@ -117,7 +118,7 @@ export const videos: Video[] = [
   },
   {
     "id": "P85G66B3inA",
-    "title": "EL ROL DEL PUMA Y EL EFECTO EN LAS AVES",
+    "title": "El puma y su efecto en las aves",
     "channel": "Fundación Rewilding Argentina",
     "seconds": 168,
     "zone": "patagonia",
@@ -128,7 +129,7 @@ export const videos: Video[] = [
   },
   {
     "id": "aQcNtOmv7mo",
-    "title": "Huemul - El fantasma de los Andes",
+    "title": "El huemul, fantasma de los Andes",
     "channel": "Fundación Temaikèn",
     "seconds": 127,
     "zone": "patagonia",
@@ -139,7 +140,7 @@ export const videos: Video[] = [
   },
   {
     "id": "O3fT0dyEj7c",
-    "title": "CARPINTERO NEGRO - Serie Nuestras Aves",
+    "title": "El carpintero gigante",
     "channel": "Multicosmos Audiovisual",
     "seconds": 156,
     "zone": "patagonia",
