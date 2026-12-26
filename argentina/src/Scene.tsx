@@ -15,7 +15,7 @@ export function Scene({ zone, animals = true, lead }: { zone: ZoneId; animals?: 
   return (
     <div className="scene" data-zone={zone} aria-hidden="true">
       <div className="land" dangerouslySetInnerHTML={{ __html: LAND[zone] }} />
-      {animals && <div className={`lead-animal${placeById[id] ? " tall" : ""}${/\.svg|^data:image\/svg/.test(art[id]) ? " drawn" : ""}`}><img src={art[id]} alt="" /></div>}
+      {animals && <div className={`lead-animal${placeById[id] ? " tall" : ""}`}><img src={art[id]} alt="" /></div>}
     </div>
   );
 }

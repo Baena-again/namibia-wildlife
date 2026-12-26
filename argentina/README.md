@@ -28,7 +28,7 @@ Añadid `?hoy=2027-03-23` antes de `#` para ver la app como se verá ese día. `
 | Plan de cada día y alojamientos | `src/data/itinerary.ts` |
 | Consejos, Plan B, bingo, maleta, diccionario | `src/data/trip.ts` |
 | Pendientes antes de salir | `src/data/todos.ts` |
-| Lugares de Buenos Aires | `src/data/places.ts` y su dibujo en `src/assets/places/` |
+| Lugares de Buenos Aires | `src/data/places.ts` y su dibujo en `src/assets/places/` (se recortan de `art/plates/edificios-*.webp` con `tools/edificios.py`) |
 | Colores y letra de cada estilo | `src/styles.css` (base y Nórdico), `src/themes.css` |
 | Animales, píldoras, vídeos | `src/data/animals.ts`, `pills.ts`, `videos.ts` |
 | Reglas de los juegos | `src/lib/engine.ts` |
