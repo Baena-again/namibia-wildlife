@@ -1,31 +1,32 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { animals, animalById } from "../data/animals";
+import { outlines } from "../data/cards";
 import { art } from "../data/art";
 import { confusables } from "../data/confusables";
 import { pills } from "../data/pills";
 import { bingo } from "../data/trip";
 import { days } from "../data/itinerary";
-import type { Animal, ZoneId } from "../data/types";
+import type { Card, ZoneId } from "../data/types";
 import { bingoLines, isLearned, options, shuffle, weightPair } from "../lib/engine";
 import { useStore } from "../lib/store";
 import { go, today } from "../lib/route";
-import { Confetti, Icon, Page, useFocusOn } from "../ui";
+import { Icon, Page, useFocusOn } from "../ui";
 import { Names, Seg } from "./Hoy";
 import { Answers } from "./Sobre";
 
 const GAMES = [
-  { to: "siluetas", name: "Siluetas", text: "Diez sombras. ¿A cuántas les pones nombre?", img: "south-american-coati", z: "iguazu", best: "de 10" },
+  { to: "siluetas", name: "Siluetas", text: "Diez perfiles a contraluz, de animales y edificios.", img: "south-american-coati", z: "iguazu", best: "de 10" },
   { to: "mano-a-mano", name: "Mano a mano", text: "Dos personas, un móvil en la mesa. Gana quien llegue a 5.", img: "monk-parakeet", z: "buenos-aires" },
-  { to: "parecidos", name: "Parecidos", text: "Tres zorros y otros líos. Aprende el truco para distinguirlos.", img: "culpeo-fox", z: "patagonia", best: "de 8" },
+  { to: "parecidos", name: "Parecidos", text: "Los rasgos que separan a las especies que se confunden.", img: "culpeo-fox", z: "patagonia", best: "de 8" },
   { to: "peso", name: "¿Quién pesa más?", text: "Sigue la racha hasta que falles.", img: "lowland-tapir", z: "iguazu", best: "seguidas" },
-  { to: "trivia", name: "Trivia de viaje", text: "Historia y rarezas de las tres etapas.", img: "rufous-hornero", z: "buenos-aires", best: "de 8" },
-  { to: "bingo", name: "Bingo", text: "Un cartón por etapa. Este se juega allí.", img: "guanaco", z: "patagonia" },
+  { to: "trivia", name: "Historia", text: "Ocho preguntas de historia sobre las tres etapas.", img: "obelisco", z: "buenos-aires", best: "de 8" },
+  { to: "bingo", name: "Bingo", text: "Un cartón por etapa, para jugar allí.", img: "guanaco", z: "patagonia" },
 ];
 
 export function Juegos() {
   const s = useStore();
   return (
-    <Page title="Juegos">
+    <Page title="Práctica">
       <div className="games">
         {GAMES.map((g) => (
           <button key={g.to} className="game" data-zone={g.z} onClick={() => go(`juegos/${g.to}`)}>
@@ -46,10 +47,9 @@ function End({ game, hits, total, again }: { game: string; hits: number; total?:
   const record = hits > before;
   return (
     <div className="end">
-      {(record || hits === total) && hits > 0 && <Confetti />}
       <h2 className="score" ref={ref} tabIndex={-1}>{total ? `${hits} de ${total}` : hits}</h2>
       <p className="center">{hits === total ? "Impecable. Ni un guardaparques." : record && before > 0 ? `Nuevo récord. Antes: ${before}.` : before ? `Tu récord es ${Math.max(before, hits)}.` : "Primera marca puesta. Ahora, a superarla."}</p>
-      <div className="two"><button className="big" onClick={again}>Otra vez</button><button className="big alt" onClick={() => go("juegos")}>Otros juegos</button></div>
+      <div className="two"><button className="big" onClick={again}>Otra vez</button><button className="big alt" onClick={() => go("juegos")}>Otra práctica</button></div>
     </div>
   );
 }
@@ -57,12 +57,12 @@ function End({ game, hits, total, again }: { game: string; hits: number; total?:
 const Count = ({ i, n }: { i: number; n: number }) => <div className="dots" role="img" aria-label={`Ronda ${i + 1} de ${n}`}>{Array.from({ length: n }, (_, k) => <i key={k} data-on={k <= i} />)}</div>;
 
 /** What you know least comes first, so the game always teaches something. */
-const deal = (learned: Record<string, number>, n: number): Animal[] =>
-  [...shuffle(animals.filter((a) => !isLearned(learned, a.id))).slice(0, Math.ceil(n * 0.6)), ...shuffle(animals)].filter((a, i, l) => l.indexOf(a) === i).slice(0, n);
+const deal = (learned: Record<string, number>, n: number): Card[] =>
+  [...shuffle(outlines.filter((a) => !isLearned(learned, a.id))).slice(0, Math.ceil(n * 0.6)), ...shuffle(outlines)].filter((a, i, l) => l.indexOf(a) === i).slice(0, n);
 
 export function Siluetas() {
   const s = useStore();
-  const make = () => shuffle(deal(s.learned, 10)).map((a) => ({ a, opts: options(a, animals, 4) }));
+  const make = () => shuffle(deal(s.learned, 10)).map((a) => ({ a, opts: options(a, outlines, 4) }));
   const [qs, setQs] = useState(make);
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -73,7 +73,7 @@ export function Siluetas() {
   return (
     <Page title="Siluetas" back="juegos" zone={picked === null ? "iguazu" : q.a.home}>
       <Count i={i} n={10} />
-      <div className="learn-art"><img key={q.a.id} className={picked === null ? "shadow" : "reveal"} src={art[q.a.id]} alt={picked === null ? "Silueta de un animal" : q.a.commonName} /></div>
+      <div className="learn-art"><img key={q.a.id} className={picked === null ? "shadow" : "reveal"} src={art[q.a.id]} alt={picked === null ? "Silueta por reconocer" : q.a.commonName} /></div>
       <Answers opts={q.opts.map((o) => o.commonName)} good={good} picked={picked} onPick={(k) => { if (picked !== null) return; setPicked(k); s.answer(q.a.id, k === good); if (k === good) setHits(hits + 1); }} />
       {picked !== null && <><p>{q.a.funFacts[0]}</p><button className="big sticky" onClick={() => { setI(i + 1); setPicked(null); }}>{i < 9 ? "Siguiente" : "Ver resultado"}</button></>}
     </Page>
@@ -103,7 +103,7 @@ export function Parecidos() {
           </button>
         ))}
       </div>
-      <p className="verdict" role="status">{picked && (picked === q.ask ? "¡Bien visto!" : "Era el otro.")}</p>
+      <p className="verdict" role="status">{picked && (picked === q.ask ? "Bien visto." : "Era el otro.")}</p>
       {picked && <><p className="lead">{q.diff}</p><button className="big sticky" onClick={() => { setI(i + 1); setPicked(null); }}>{i < N - 1 ? "Siguiente" : "Ver resultado"}</button></>}
     </Page>
   );
@@ -127,7 +127,7 @@ export function Peso() {
           </button>
         ))}
       </div>
-      <p className="verdict" role="status">{picked && (picked === heavy.id ? "¡Correcto!" : `Pesa más: ${heavy.commonName}.`)}</p>
+      <p className="verdict" role="status">{picked && (picked === heavy.id ? "Correcto." : `Pesa más: ${heavy.commonName}.`)}</p>
       {picked && <button className="big sticky" onClick={() => { if (picked === heavy.id) { setPair(weightPair(animals, Math.random, pair[1])); setPicked(null); } else setOver(true); }}>{picked === heavy.id ? "Seguir" : "Ver resultado"}</button>}
     </Page>
   );
@@ -141,9 +141,9 @@ export function Trivia() {
   const [hits, setHits] = useState(0);
   const ref = useFocusOn<HTMLHeadingElement>(i);
   const p = qs[i];
-  if (!p) return <Page title="Trivia de viaje" back="juegos" zone="buenos-aires"><End game="trivia" hits={hits} total={8} again={() => { setQs(make()); setI(0); setHits(0); }} /></Page>;
+  if (!p) return <Page title="Historia" back="juegos" zone="buenos-aires"><End game="trivia" hits={hits} total={8} again={() => { setQs(make()); setI(0); setHits(0); }} /></Page>;
   return (
-    <Page title="Trivia de viaje" back="juegos" zone={p.zone}>
+    <Page title="Historia" back="juegos" zone={p.zone}>
       <Count i={i} n={8} />
       <h2 ref={ref} tabIndex={-1} className="question">{p.quiz.q}</h2>
       <Answers opts={p.quiz.options} good={p.quiz.answer} picked={picked} onPick={(k) => { if (picked !== null) return; setPicked(k); if (k === p.quiz.answer) setHits(hits + 1); }} />
@@ -157,7 +157,7 @@ const GOAL = 5;
 export function ManoAMano() {
   const s = useStore();
   const [on, setOn] = useState(false);
-  const make = () => { const a = shuffle(animals)[0]; return { a, opts: options(a, animals, 3) }; };
+  const make = () => { const a = shuffle(outlines)[0]; return { a, opts: options(a, outlines, 3) }; };
   const [q, setQ] = useState(make);
   const [pts, setPts] = useState([0, 0]);
   const [missed, setMissed] = useState<(string | null)[]>([null, null]);
@@ -183,7 +183,7 @@ export function ManoAMano() {
       </Page>
     );
 
-  const tap = (n: number, o: Animal) => {
+  const tap = (n: number, o: Card) => {
     if (settled || missed[n] || over) return;
     if (o.id === q.a.id) { setWon(n); setPts(pts.map((p, k) => (k === n ? p + 1 : p))); }
     else setMissed(missed.map((m, k) => (k === n ? o.id : m)));
@@ -221,20 +221,13 @@ export function Bingo() {
   const marks = cells.map((_, i) => s.bingo[`${zone}:${i}`] ?? false);
   const lines = useMemo(() => bingoLines(marks), [marks.join()]);
   const full = marks.every(Boolean);
-  const [party, setParty] = useState(0);
-  const was = useRef({ zone, n: lines.length });
-  useEffect(() => {
-    if (was.current.zone === zone && lines.length > was.current.n) setParty((p) => p + 1);
-    was.current = { zone, n: lines.length };
-  }, [zone, lines.length]);
   return (
     <Page title="Bingo" back="juegos" zone={zone} intro="Tocad la casilla cuando ocurra. Tres en raya es línea.">
-      {party > 0 && <Confetti key={party} />}
       <Seg value={zone} onChange={setZone} />
       <div className="bingo">
         {cells.map((c, i) => <button key={c} aria-pressed={marks[i]} data-line={lines.some((l) => l.includes(i))} onClick={() => s.tick("bingo", `${zone}:${i}`)}>{c}</button>)}
       </div>
-      <p className="verdict" role="status">{full ? "¡Bingo! Cartón lleno." : lines.length ? `¡${lines.length === 1 ? "Línea" : `${lines.length} líneas`}! Seguid a por el bingo.` : `${marks.filter(Boolean).length} de 9`}</p>
+      <p className="verdict" role="status">{full ? "Bingo. Cartón lleno." : lines.length ? `${lines.length === 1 ? "Línea" : `${lines.length} líneas`}. Seguid a por el cartón.` : `${marks.filter(Boolean).length} de 9`}</p>
     </Page>
   );
 }

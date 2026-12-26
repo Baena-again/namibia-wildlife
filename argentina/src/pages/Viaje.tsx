@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { animals, animalById } from "../data/animals";
+import { animals } from "../data/animals";
+import { cardById, cards } from "../data/cards";
 import { days } from "../data/itinerary";
 import { pills } from "../data/pills";
 import { advice, dictionary, packing } from "../data/trip";
@@ -13,20 +14,22 @@ import { go, today } from "../lib/route";
 import { useStore } from "../lib/store";
 import { Icon, Page, Sticker } from "../ui";
 import { Scene } from "../Scene";
-import { DayFacts, PillCard, Seg } from "./Hoy";
+import { StylePicker } from "../lib/style";
+import { DayFacts, PillCard, Seg, Todo } from "./Hoy";
 
 const zoneNow = (): ZoneId => days.find((d) => d.id === today())?.zone ?? "iguazu";
 
 export function Viaje() {
   const [open, setOpen] = useState<ZoneId | null>(null);
   const LINKS = [
-    ["cuaderno", "Cuaderno", "Día a día, con reservas y vuestro diario"],
-    ["pildoras", "Píldoras", "Historia y rarezas en veinte segundos"],
+    ["pendientes", "Pendientes", "Lo que hay que cerrar antes de volar"],
+    ["cuaderno", "Itinerario", "Día a día, con reservas y vuestro diario"],
+    ["pildoras", "Historias", "Breves, para leer donde ocurrieron"],
     ["videos", "Vídeos", "De uno a cuatro minutos. Necesitan conexión"],
     ["consejos", "Consejos", "Horarios, entradas, dinero y emergencias"],
     ["maleta", "Maleta", "Selva, boda y glaciar en un solo equipaje"],
-    ["diccionario", "Diccionario", "Para entender y para no meter la pata"],
-    ["copia", "Pasar al otro móvil", "Copia y une los dos álbumes"],
+    ["diccionario", "Diccionario", "Argentino para españoles"],
+    ["copia", "Pasar al otro móvil", "Copia y une las dos guías"],
   ];
   const z = zones.find((x) => x.id === open);
   return (
@@ -47,12 +50,16 @@ export function Viaje() {
       {z && (
         <section className="zone-card" data-zone={z.id} aria-live="polite">
           <h2>{z.name}</h2><p>{z.dates}. {z.blurb}</p><p>{z.climate}</p>
-          <div className="strip">{animals.filter((a) => a.zones.includes(z.id) && a.see >= 4).map((a) => <Sticker key={a.id} a={a} />)}</div>
+          <div className="strip">{[...cards.filter((c) => c.home === z.id && c.kind === "lugar"), ...animals.filter((a) => a.zones.includes(z.id) && a.see >= 4)].map((a) => <Sticker key={a.id} a={a} />)}</div>
         </section>
       )}
       <div className="body">
         {!z && <p className="center">Tocad una etapa del mapa</p>}
         <div className="links">{LINKS.map(([to, n, t]) => <button key={to} className="row" onClick={() => go(`viaje/${to}`)}><b>{n}</b><span>{t}</span></button>)}</div>
+        <h2>Estilo</h2>
+        <p className="note">El mismo contenido, con tres aspectos.</p>
+        <StylePicker />
+        <p className="note">Relieves dibujados con datos públicos de elevación: Terrain Tiles de Mapzen, con SRTM y GMTED2010 (USGS) y ETOPO1 (NOAA).</p>
       </div>
     </main>
   );
@@ -64,7 +71,7 @@ export function Cuaderno({ focus }: { focus?: string }) {
   const target = focus ?? today();
   useEffect(() => { if (at.current) at.current.scrollIntoView({ block: "start" }); else window.scrollTo(0, 0); }, [target]);
   return (
-    <Page title="Cuaderno" back="viaje" intro="Lo que pone «por confirmar» aún está sin cerrar.">
+    <Page title="Itinerario" back="viaje" intro="Lo que pone «por confirmar» aún está sin cerrar.">
       <ol className="days">
         {days.map((d) => (
           <li key={d.id}>
@@ -75,7 +82,7 @@ export function Cuaderno({ focus }: { focus?: string }) {
               <ul className="plan">{d.plan.map((p) => <li key={p.text}><b>{p.time}</b><span>{p.text}</span></li>)}</ul>
               <p className="bed"><b>Dormir</b> {d.lodging ? <>{d.lodging.name}{d.lodging.phone && <> · <a href={`tel:${d.lodging.phone.replace(/[^+\d]/g, "")}`}>{d.lodging.phone}</a></>}{d.lodging.query && <> · <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.lodging.query)}`} target="_blank" rel="noreferrer">Abrir en Maps</a></>}</> : "Por confirmar"}</p>
               <DayFacts id={d.id} />
-              <div className="strip">{d.animalIds.map((id) => <Sticker key={id} a={animalById[id]} />)}</div>
+              <div className="strip">{[...(d.placeIds ?? []), ...d.animalIds].map((id) => <Sticker key={id} a={cardById[id]} />)}</div>
               <label className="field">Nuestra nota<textarea id={`note-${d.id}`} rows={3} value={s.journal[d.id] ?? ""} placeholder="Lo mejor de hoy…" onChange={(e) => s.note(d.id, e.target.value)} /></label>
             </article>
           </li>
@@ -117,10 +124,10 @@ export function Videos() {
 export function Pildoras() {
   const [z, setZ] = useState<ZoneId>(zoneNow);
   return (
-    <Page title="Píldoras" back="viaje" zone={z}>
+    <Page title="Historias" back="viaje" zone={z}>
       <Seg value={z} onChange={setZ} />
       {pills.filter((p) => p.zone === z).map((p, i) => <PillCard key={p.id} id={p.id} open={i === 0} />)}
-      <button className="big" onClick={() => go("juegos/trivia")}>Jugar a la trivia</button>
+      <button className="big" onClick={() => go("juegos/trivia")}>Ponerse a prueba</button>
     </Page>
   );
 }
@@ -136,6 +143,10 @@ export function Consejos() {
       ))}
     </Page>
   );
+}
+
+export function Pendientes() {
+  return <Page title="Pendientes" back="viaje"><Todo /></Page>;
 }
 
 export function Maleta() {
@@ -159,7 +170,7 @@ export function Diccionario() {
     <Page title="Diccionario" back="viaje">
       <label className="search"><Icon name="search" /><span className="sr">Buscar palabra</span><input id="dq" type="search" placeholder="Buscar palabra" value={q} onChange={(e) => setQ(e.target.value)} /></label>
       <dl className="words">{list.map((d) => <div key={d.word}><dt>{d.word}</dt><dd>{d.means}{d.eg && <i>«{d.eg}»</i>}</dd></div>)}</dl>
-      {list.length === 0 && <p>Esa no está. Preguntad y apuntadla en el cuaderno.</p>}
+      {list.length === 0 && <p>Esa no está. Preguntad y apuntadla en vuestras notas.</p>}
     </Page>
   );
 }
@@ -171,7 +182,7 @@ export function Copia() {
   async function send() {
     const f = new File([s.exportText()], `album-argentina-${localDay(new Date())}.json`, { type: "application/json" });
     if (navigator.canShare?.({ files: [f] })) {
-      try { await navigator.share({ files: [f], title: "Álbum Argentina" }); setMsg("Copia enviada."); return; }
+      try { await navigator.share({ files: [f], title: "Guía de Argentina" }); setMsg("Copia enviada."); return; }
       catch (e) { if ((e as Error).name === "AbortError") return; }
     }
     const url = URL.createObjectURL(f);
@@ -180,7 +191,7 @@ export function Copia() {
     setMsg("Copia descargada.");
   }
   return (
-    <Page title="Pasar al otro móvil" back="viaje" intro="Cada móvil guarda su propio álbum. Enviad la copia de uno al otro y abridla aquí: se suman, no se borra nada.">
+    <Page title="Pasar al otro móvil" back="viaje" intro="Cada móvil guarda su propia guía. Enviad la copia de uno al otro y abridla aquí: se suman, no se borra nada.">
       <div className="two">
         <button className="big" onClick={send}><Icon name="share" />Enviar mi copia</button>
         <button className="big alt" onClick={() => file.current?.click()}>Unir una copia</button>
@@ -188,10 +199,10 @@ export function Copia() {
       <input ref={file} type="file" accept="application/json,.json" hidden data-testid="import" onChange={async (e) => {
         const f = e.target.files?.[0]; e.target.value = "";
         if (!f) return;
-        try { s.importText(await f.text()); setMsg("Álbumes unidos."); } catch (err) { setMsg((err as Error).message); }
+        try { s.importText(await f.text()); setMsg("Guías unidas."); } catch (err) { setMsg((err as Error).message); }
       }} />
       <p role="status">{msg}</p>
-      <p className="note">Hacedlo de vez en cuando también como copia de seguridad: si se borran los datos del navegador, se pierde el álbum.</p>
+      <p className="note">Hacedlo de vez en cuando también como copia de seguridad: si se borran los datos del navegador, se pierde el progreso.</p>
     </Page>
   );
 }

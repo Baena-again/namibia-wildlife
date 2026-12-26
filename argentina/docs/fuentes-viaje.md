@@ -184,3 +184,46 @@ Título, canal y duración comprobados en YouTube; no se han visto enteros.
 - EL ROL DEL PUMA Y EL EFECTO EN LAS AVES (https://www.youtube.com/watch?v=P85G66B3inA)
 - Huemul - El fantasma de los Andes (https://www.youtube.com/watch?v=aQcNtOmv7mo)
 - CARPINTERO NEGRO - Serie Nuestras Aves (https://www.youtube.com/watch?v=O3fT0dyEj7c)
+
+## Revisión independiente: Historias y diccionario
+
+26 de diciembre de 2026. 75 comprobaciones: 58 confirmadas, 9 imprecisas, 7 sin fuente fiable, 1 erróneas. Lo no confirmado se corrigió, se suavizó o se quitó:
+
+- **cabeza-de-vaca-canoas**, text (impreciso): En enero de 1542, <https://www.biblioteca-antologica.org/es/wp-content/uploads/2017/10/CABEZA-DE-VACA-Comentarios.pdf>
+- **leyenda-naipi-taroba**, text (impreciso): Cuenta la leyenda guaraní <https://pleiade.uniamerica.br/index.php/pleiade/article/download/940/1166>
+- **yerba-mate-secreto**, text (impreciso): algo que hoy se considera un mito <https://fcyt.uader.edu.ar/wp-content/uploads/2023/12/Berjman.pdf>
+- **exodo-san-ignacio**, text (impreciso): cuyas ruinas de piedra roja siguen en pie en Misiones <https://billiken.lat/interesante/las-ruinas-de-san-ignacio-una-joya-no-tan-escondida/>
+- **moreno-nunca-lo-vio**, text (sin fuente fiable): El teniente Iglesias le puso su nombre en 1899, como homenaje. <https://www.swoop-patagonia.com/blog/perito-moreno-the-father-of-modern-patagonia>
+- **la-anita-1921**, text (sin fuente fiable): Las cifras van de 120 a más de 200, según la fuente. <https://www.laizquierdadiario.com/Santa-Cruz-a-96-anos-de-la-masacre-de-La-Estancia-Anita>
+- **darwin-media-vuelta**, text (sin fuente fiable): No supieron que les faltaban unas decenas de kilómetros para llegar a un lago inmenso: el Argentino. <https://adventure.com/a-dam-disaster-life-and-death-on-the-rio-santa-cruz/>
+- **fitz-roy-1952**, text (sin fuente fiable): el 2 de febrero de 1952 <https://www.montagna.tv/195025/settantanni-fa-la-vittoria-di-guido-magnone-e-lionel-terray-sul-fitz-roy/>
+- **cerro-torre-compresor**, text (erróneo): Casi nadie le creyó. <https://publications.americanalpineclub.org/articles/12200413800>
+- **Cebar**, means (impreciso): Servir el mate. Lo hace siempre la misma persona, por turnos. <https://www.asale.org/damer/cebar>
+- **Medialuna**, means (sin fuente fiable): Cruasán, más pequeño. De manteca (dulce) o de grasa (salada). <https://dle.rae.es/medialuna>
+- **Campera**, means (impreciso): Chaqueta o abrigo. <https://www.asale.org/damer/campera>
+- **Ripio**, means (impreciso): Pista de grava. Despacio. <https://www.asale.org/damer/ripio>
+- **Baño**, means (sin fuente fiable): Aseo. Preguntad por «el baño», nadie dice servicio. <https://dle.rae.es/baño>
+- **Posta**, means (impreciso): De verdad, en serio. <https://www.asale.org/damer/posta>
+- **Ni en pedo**, means (impreciso): Ni de broma. Coloquial, entre amigos. <https://www.asale.org/damer/pedo>
+- **Figurita difícil**, means (sin fuente fiable): El cromo que falta. También, alguien o algo raro de encontrar. <https://www.lanacion.com.ar/lifestyle/nostalgia-breve-historia-figuritas-futbol-nid2315930>
+
+## Revisión independiente: Itinerario y consejos
+
+26 de diciembre de 2026. 66 comprobaciones: 50 confirmadas, 15 imprecisas, 1 sin fuente fiable, 0 erróneas. Lo no confirmado se corrigió, se suavizó o se quitó:
+
+- **2027-03-13**, warn (impreciso): Para entrar en Brasil el pasaporte debe tener al menos 6 meses de validez. <https://www.exteriores.gob.es/es/ServiciosAlCiudadano/paginas/detalle-recomendaciones-de-viaje.aspx?trc=brasil>
+- **2027-03-13**, summary (impreciso): Lado brasileño como forma de acercarse a la Garganta mientras la pasarela argentina siga cerrada. <https://www.melhoresdestinos.com.br/reabre-passarela-cataratas-do-iguacu-setembro2026.html>
+- **2027-03-14**, plan 15:00 (impreciso): Último acceso al Macuco a las 15:00: 7,6 km, unas 3 horas. <https://iguazuargentina.com/area-cataratas/sendero-macuco/>
+- **2027-03-16**, plan 17:30 (impreciso): Rosedal: de martes a domingo, hasta las 19:30. <https://buenosaires.gob.ar/gcaba_historico/parque-3-de-febrero>
+- **2027-03-22**, plan 08:00 (impreciso): El parque abre a las 08:00, a 80 km de El Calafate. <https://argentina.gob.ar/parquesnacionales/losglaciares/como-llegar>
+- **2027-03-24**, plan Tarde (impreciso): Mirador de los Cóndores: 45 minutos desde el inicio de la senda. <https://argentina.gob.ar/sites/default/files/2019/06/folleto_senderos_zona_norte_pnlg_espanol.pdf>
+- **2027-03-25**, warn / plan 14:30 (impreciso): Salir antes de las 13:00 y estar en Laguna Nimez a las 14:30. <https://argentina.gob.ar/parquesnacionales/losglaciares/como-llegar>
+- **planB iguazu**, Solo hay 2 horas (impreciso): Un único circuito, el Inferior; es el que más cerca pasa del agua. <https://iguazuargentina.com/area-cataratas/circuito-inferior/>
+- **planB buenos-aires**, Llueve (impreciso): La reserva y el Ecoparque pueden cerrar con mal tiempo. <https://buenosaires.gob.ar/gcaba_historico/parque-3-de-febrero>
+- **planB patagonia**, Hay mucho viento (impreciso): Chorrillo del Salto: 3 km de ida, sin desnivel y entre árboles. <https://argentina.gob.ar/sites/default/files/2019/06/folleto_senderos_zona_norte_pnlg_espanol.pdf>
+- **Emergencias**, item 1 (impreciso): 911 para policía y ambulancia; 107, 100 y 103. <https://www.exteriores.gob.es/es/ServiciosAlCiudadano/paginas/detalle-recomendaciones-de-viaje.aspx?trc=argentina>
+- **Emergencias**, item 2 (impreciso): Emergencia consular: 15 4069 2414 / +54 9 11 4069 2414. <https://www.exteriores.gob.es/es/ServiciosAlCiudadano/paginas/detalle-recomendaciones-de-viaje.aspx?trc=argentina>
+- **Antes de salir de casa**, pasaporte Brasil (impreciso): 6 meses de validez para el lado brasileño. <https://www.exteriores.gob.es/es/ServiciosAlCiudadano/paginas/detalle-recomendaciones-de-viaje.aspx?trc=brasil>
+- **Antes de salir de casa**, puente (impreciso): Del 24 al 26 de marzo es puente. <https://www.argentina.travel/novedades/feriados-en-argentina-2027-calendario-para-planificar-tu-viaje>
+- **Glaciar y El Chaltén**, Flexipass (impreciso): 50.000 pesos al día; Flexipass de 3 días, 100.000: mirad si compensa. <https://www.argentina.gob.ar/parquesnacionales/tarifas>
+- **Glaciar y El Chaltén**, conducir / puerta (sin fuente fiable): Evitad conducir de noche y sujetad la puerta: viento muy fuerte. <https://www.exteriores.gob.es/es/ServiciosAlCiudadano/paginas/detalle-recomendaciones-de-viaje.aspx?trc=argentina>

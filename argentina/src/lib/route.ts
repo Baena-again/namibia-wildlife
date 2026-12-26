@@ -19,7 +19,7 @@ export function useRoute(): string[] {
       const next = read();
       here = next.join("/");
       flushSync(() => setPath(next));
-      const back = from.startsWith("animal/") && !here.startsWith("animal/");
+      const back = /^(animal|lugar)\//.test(from) && !/^(animal|lugar)\//.test(here);
       // A screen that scrolls itself on arrival (the diary) keeps its own position.
       if (back || !here.startsWith("viaje/cuaderno")) window.scrollTo(0, back ? scrolled[here] ?? 0 : 0);
     };

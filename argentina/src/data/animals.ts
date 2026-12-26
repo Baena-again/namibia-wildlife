@@ -60,8 +60,8 @@ const cards: Omit<Animal, "image">[] = [
     "difficulty": "facil",
     "see": 4,
     "size": {
-      "measure": "Longitud 55–63 cm (pico de 16–21 cm)",
-      "weight": "592–760 g",
+      "measure": "Longitud 55–63 cm (pico de 14–23 cm)",
+      "weight": "500–800 g",
       "compare": "El mayor de los tucanes"
     },
     "description": "El mayor de los tucanes: cuerpo negro brillante, garganta y pecho blancos y un enorme pico anaranjado con una gran mancha negra en la punta. Come sobre todo fruta, que completa con insectos, huevos y pollos de otras aves.",
@@ -84,7 +84,7 @@ const cards: Omit<Animal, "image">[] = [
       "amarillo"
     ],
     "imgCm": 58,
-    "kg": 0.68
+    "kg": 0.65
   },
   {
     "id": "plush-crested-jay",
@@ -107,14 +107,14 @@ const cards: Omit<Animal, "image">[] = [
     "description": "Córvido social y ruidoso, de cabeza y pecho negros, dorso azul violáceo oscuro, vientre crema amarillento y ojos amarillos con manchas azules alrededor. Lleva un copete corto y aterciopelado.",
     "distinguish": "La urraca azul, también citada en Misiones, es algo mayor (38–40 cm), azul por todo el cuerpo salvo cabeza y pecho negros, y de ojos oscuros. La urraca común tiene el vientre y la punta de la cola claros y el ojo amarillo.",
     "spottingTips": "Buscadla en grupo en las zonas concurridas del Parque Nacional Iguazú, a menudo comiendo en el suelo. Está muy acostumbrada a la gente y se acerca mucho: no le deis comida ni dejéis la vuestra a su alcance.",
-    "march": "No migra, y en otoño e invierno forma grupos algo mayores (de 8 a 15 aves).",
+    "march": "Está todo el año, y suele buscar comida en grupos de hasta 10 o 12 aves.",
     "whereToSee": [
       "Parque Nacional Iguazú (área Cataratas)",
       "Lado brasileño de las cataratas"
     ],
     "funFacts": [
-      "Cría en equipo: varios miembros del grupo ayudan a alimentar a los pollos y a defender el nido.",
-      "Se la ha visto seguir a las hormigas hasta el hormiguero, para comérselas a ellas o a otros insectos cercanos."
+      "Es muy inquieta: busca comida a todas las alturas del bosque, saltando de rama en rama en grupos de hasta 10 o 12 aves.",
+      "Su nombre en inglés, «plush-crested», viene del copete corto y tieso, que parece de felpa."
     ],
     "kind": "pluma",
     "sizeClass": 1,
@@ -193,7 +193,7 @@ const cards: Omit<Animal, "image">[] = [
       "Parque Nacional do Iguaçu (lado brasileño)"
     ],
     "funFacts": [
-      "Usa herramientas para abrir frutos secos y llegar a las larvas, y los jóvenes aprenden mirando a los adultos.",
+      "Es muy hábil con las manos: puede usar herramientas para llegar a la comida, y en un experimento de campo en Argentina también lo hicieron monos en libertad.",
       "Pasa alrededor del 70 % del día buscando comida."
     ],
     "kind": "pelo",
@@ -220,7 +220,7 @@ const cards: Omit<Animal, "image">[] = [
     "see": 3,
     "size": {
       "measure": "Longitud 2–2,5 m (excepcional 3,5 m)",
-      "weight": "23–65 kg en cautividad; un macho grande, unos 80 kg",
+      "weight": "Muy variable; se citan 23–65 kg en cautividad",
       "compare": "Los adultos suelen ser más largos que la altura de una persona"
     },
     "description": "Caimán robusto de color verde oliva claro, con el hocico corto y muy ancho que le da su otro nombre, yacaré ñato. Prefiere aguas dulces tranquilas y come desde caracoles hasta peces, aves y pequeños mamíferos.",
@@ -232,7 +232,7 @@ const cards: Omit<Animal, "image">[] = [
     ],
     "funFacts": [
       "La temperatura del nido decide el sexo de las crías: los huevos más cálidos dan machos y los más frescos, hembras.",
-      "También come fruta, y se cree que ayuda a dispersar semillas."
+      "Su hocico ancho le viene muy bien para triturar las conchas de los caracoles que come."
     ],
     "kind": "escama",
     "sizeClass": 4,
@@ -543,7 +543,7 @@ const cards: Omit<Animal, "image">[] = [
       "Parque Nacional do Iguaçu (lado brasileño)"
     ],
     "funFacts": [
-      "El censo de 2024 estimó una media de 84 yaguaretés en el Corredor Verde de Misiones y Brasil, frente a unos 40 al inicio del programa.",
+      "El censo de 2024 calculó entre 64 y 110 yaguaretés (media de 84) en el Corredor Verde de Misiones y Brasil: el doble de los 40 que quedaban en 2005, aunque algo menos que en el censo anterior.",
       "El dibujo de sus manchas es único, y así los científicos reconocen a cada ejemplar en las fotos de las cámaras trampa."
     ],
     "kind": "pelo",
@@ -570,8 +570,8 @@ const cards: Omit<Animal, "image">[] = [
     "difficulty": "facil",
     "see": 5,
     "size": {
-      "measure": "Longitud 18–20 cm",
-      "weight": "31–58 g",
+      "measure": "Longitud 18–22 cm",
+      "weight": "40–70 g",
       "compare": "Tan largo como el vencejo de cascada"
     },
     "description": "El ave nacional de Argentina: parda rojiza por encima, más clara por debajo, con la garganta blanquecina y la cola corta. Camina por el suelo buscando insectos y construye un nido de barro con forma de horno.",
@@ -584,7 +584,7 @@ const cards: Omit<Animal, "image">[] = [
       "Puerto Iguazú (casco urbano)"
     ],
     "funFacts": [
-      "La entrada del nido queda siempre a la izquierda o a la derecha, y un estudio con más de 12.000 fotos de ciudadanos apunta a una causa genética.",
+      "La entrada del nido queda siempre a la izquierda o a la derecha. Con más de 12.000 fotos de ciudadanos se vio que influye el sitio: si el nido se apoya en algo por un lado, la puerta suele quedar en ese mismo lado.",
       "Las parejas cantan a dúo batiendo las alas, y el trino del macho es más rápido que el de la hembra."
     ],
     "kind": "pluma",
@@ -594,7 +594,7 @@ const cards: Omit<Animal, "image">[] = [
       "rojizo"
     ],
     "imgCm": 19,
-    "kg": 0.045
+    "kg": 0.055
   },
   {
     "id": "monk-parakeet",
@@ -612,7 +612,7 @@ const cards: Omit<Animal, "image">[] = [
     "see": 5,
     "size": {
       "measure": "Longitud 28–33 cm",
-      "weight": "95–120 g",
+      "weight": "Unos 80–120 g, según la fuente",
       "compare": "La misma cotorra argentina que vive en Madrid y Barcelona"
     },
     "description": "Loro verde brillante con la frente y el pecho grises, el pico anaranjado y la cola larga y puntiaguda. Vive siempre en grupo y arma mucho ruido.",
@@ -625,7 +625,7 @@ const cards: Omit<Animal, "image">[] = [
       "Puerto Iguazú (menos citada)"
     ],
     "funFacts": [
-      "Es el único loro que construye su nido con ramitas; algunos nidos comunales llegan a pesar 200 kg.",
+      "Es uno de los dos únicos loros que no crían en huecos, sino en nidos de ramitas hechos por ellos; algunos nidos comunales llegan a pesar 200 kg.",
       "Cada pareja tiene su propia «habitación», con entrada independiente, dentro del nido colectivo."
     ],
     "kind": "pluma",
@@ -635,7 +635,7 @@ const cards: Omit<Animal, "image">[] = [
       "gris"
     ],
     "imgCm": 30,
-    "kg": 0.107
+    "kg": 0.1
   },
   {
     "id": "great-kiskadee",
@@ -697,7 +697,7 @@ const cards: Omit<Animal, "image">[] = [
     "see": 5,
     "size": {
       "measure": "Longitud 32–38 cm",
-      "weight": "250–425 g",
+      "weight": "Unos 260 g de media",
       "compare": "Más largo que una cotorra y sobre patas altas"
     },
     "description": "Ave gris parduzca de patas largas, con pecho y frente negros, vientre blanco y copete en la nuca. Es ruidosa y vigilante, y anda por céspedes, pastizales y orillas.",
@@ -712,7 +712,7 @@ const cards: Omit<Animal, "image">[] = [
     ],
     "funFacts": [
       "Esconde bajo las alas unos espolones óseos rojos, que usa para intimidar a rivales y enfrentarse a rapaces.",
-      "A veces se pasea por los campos de fútbol iluminados durante partidos televisados."
+      "Casi todos los teros viven todo el año en la misma zona, pero los del extremo sur se van a lugares más cálidos en invierno."
     ],
     "kind": "pluma",
     "sizeClass": 2,
@@ -722,7 +722,7 @@ const cards: Omit<Animal, "image">[] = [
       "blanco"
     ],
     "imgCm": 33,
-    "kg": 0.34
+    "kg": 0.26
   },
   {
     "id": "red-crested-cardinal",
@@ -816,7 +816,7 @@ const cards: Omit<Animal, "image">[] = [
     "see": 4,
     "size": {
       "measure": "Caparazón de hasta 40 cm",
-      "weight": "Unos 5 kg",
+      "weight": "Sin dato fiable; se citan unos 5 kg",
       "compare": "Un caparazón del tamaño de una bandeja de horno pequeña"
     },
     "description": "Tortuga de agua dulce grande y aplanada, de caparazón oscuro con borde amarillo. Tiene la cabeza ancha, el hocico puntiagudo y dos barbillas bicolores bajo el mentón.",
@@ -857,7 +857,7 @@ const cards: Omit<Animal, "image">[] = [
     "see": 4,
     "size": {
       "measure": "Longitud total hasta 1,2–1,4 m, cola incluida (hembras hasta 1 m)",
-      "weight": "Hembras 2,5–7 kg; hasta 8 kg",
+      "weight": "Unos 5 kg de media; se citan hasta 8 kg",
       "compare": "Un lagarto que, estirado, supera el metro"
     },
     "description": "El mayor de los tegus: un lagarto corpulento, negruzco, con bandas transversales de manchas amarillentas y blancas hasta la cola. Es diurno y come de todo: insectos, huevos, caracoles, peces, roedores y fruta.",
@@ -988,7 +988,7 @@ const cards: Omit<Animal, "image">[] = [
       "Reserva Ecológica Costanera Sur (muy ocasional)"
     ],
     "funFacts": [
-      "Puede bucear hasta 10 minutos.",
+      "Puede aguantar unos 5 minutos bajo el agua para esconderse; alguna fuente llega a citar 10.",
       "Ante una amenaza da un grito parecido a un ladrido ronco y se zambulle en el agua."
     ],
     "kind": "pelo",
@@ -1095,7 +1095,7 @@ const cards: Omit<Animal, "image">[] = [
     "see": 5,
     "size": {
       "measure": "Longitud 60–75 cm",
-      "weight": "2,7–3,6 kg",
+      "weight": "Unos 3 kg",
       "compare": "Algo menor que un ganso doméstico"
     },
     "description": "Ganso patagónico que pasta en grupo sobre la hierba. Macho y hembra parecen especies distintas: él tiene cabeza y cuello blancos; ella es parda, con la cabeza marrón rojiza.",
@@ -1118,7 +1118,7 @@ const cards: Omit<Animal, "image">[] = [
       "negro"
     ],
     "imgCm": 62,
-    "kg": 3.15
+    "kg": 3
   },
   {
     "id": "chilean-flamingo",
@@ -1252,7 +1252,7 @@ const cards: Omit<Animal, "image">[] = [
     "see": 4,
     "size": {
       "measure": "Altura 90–100 cm",
-      "weight": "15–28,6 kg",
+      "weight": "15–25 kg",
       "compare": "Pesa como un perro mediano o grande"
     },
     "description": "Gran ave corredora que no vuela, de plumaje pardo moteado de blanco, cuello largo y patas potentes. También se la llama ñandú petiso.",
@@ -1266,7 +1266,7 @@ const cards: Omit<Animal, "image">[] = [
     ],
     "funFacts": [
       "El macho incuba los huevos y cría solo a los pollos.",
-      "Darwin buscó sin éxito esta ave en 1833, hasta que descubrió que la tripulación acababa de comerse una y salvó los restos."
+      "Darwin había oído hablar de esta ave rara, pero cuando cazaron una la tomó por un ñandú joven: ya la habían cocinado y comido cuando cayó en la cuenta, y solo pudo salvar los restos."
     ],
     "kind": "pluma",
     "sizeClass": 3,
@@ -1275,7 +1275,7 @@ const cards: Omit<Animal, "image">[] = [
       "marron"
     ],
     "imgCm": 95,
-    "kg": 21.8
+    "kg": 20
   },
   {
     "id": "culpeo-fox",
@@ -1370,8 +1370,8 @@ const cards: Omit<Animal, "image">[] = [
     "difficulty": "media",
     "see": 3,
     "size": {
-      "measure": "Longitud 62–76 cm; envergadura 1,5–2 m",
-      "weight": "2,1 kg (macho) – 2,75 kg (hembra)",
+      "measure": "Longitud 62–70 cm; envergadura 1,5–2 m",
+      "weight": "1,7–3,2 kg",
       "compare": "Su envergadura puede superar la altura de una persona"
     },
     "description": "Rapaz robusta de dorso gris oscuro, pecho negruzco y vientre claro. Caza sobre todo mamíferos medianos, y el conejo europeo introducido se ha vuelto una presa clave.",
@@ -1385,7 +1385,7 @@ const cards: Omit<Animal, "image">[] = [
     ],
     "funFacts": [
       "Posada parece no tener cola, porque las alas cerradas la tapan casi por completo.",
-      "Tarda unos cuatro o cinco años en lucir el plumaje adulto completo."
+      "En un estudio, el conejo europeo, que no es de aquí, supuso el 44 % de sus presas."
     ],
     "kind": "pluma",
     "sizeClass": 2,
@@ -1426,7 +1426,7 @@ const cards: Omit<Animal, "image">[] = [
     ],
     "funFacts": [
       "Vive en grupos estables de 2 a 4 aves, y los jóvenes se quedan con sus padres dos o tres años.",
-      "Su cráneo grueso tiene almohadillas que amortiguan los impactos del pico."
+      "El cráneo de los pájaros carpinteros no amortigua los golpes, como se creía: un estudio de 2022 con otras especies vio que funciona como un martillo rígido."
     ],
     "kind": "pluma",
     "sizeClass": 2,
@@ -1498,7 +1498,7 @@ const cards: Omit<Animal, "image">[] = [
     },
     "description": "Ciervo robusto de patas cortas y pelaje pardo, en peligro de extinción y exclusivo de los Andes del sur de Argentina y Chile. Solo el macho tiene astas, en forma de Y, y una máscara negra en la cara.",
     "distinguish": "Es el ciervo nativo de estos bosques y laderas. El guanaco tiene cuello y patas larguísimos, no lleva astas y prefiere la estepa abierta.",
-    "spottingTips": "Las mejores opciones están en los senderos de El Chaltén y la ruta a Lago del Desierto, sobre todo al amanecer y al anochecer. Si aparece uno, quedaos quietos y en silencio, guardad distancia, no lo sigáis y avisad al guardaparque.",
+    "spottingTips": "Las mejores opciones están en los senderos de El Chaltén y la ruta a Lago del Desierto; es de hábitos diurnos, así que id atentos durante toda la caminata. Si aparece uno, quedaos quietos y en silencio, guardad distancia, no lo sigáis y avisad al guardaparque.",
     "march": "Marzo cae en plena época de celo, que va de febrero a mayo.",
     "whereToSee": [
       "Senderos de la Zona Norte de Los Glaciares (El Chaltén)",

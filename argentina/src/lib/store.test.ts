@@ -21,7 +21,7 @@ describe("copia de seguridad", () => {
   });
   it("rejects other files, including the Namibia backup", () => {
     expect(() => importJson(EMPTY, "hola")).toThrow(/válida/);
-    expect(() => importJson(EMPTY, '{"app":"namibia-wildlife","seen":{}}')).toThrow(/Álbum Argentina/);
+    expect(() => importJson(EMPTY, '{"app":"namibia-wildlife","seen":{}}')).toThrow(/guía de Argentina/);
     expect(() => importJson(EMPTY, "null")).toThrow();
   });
   it("drops malformed entries instead of crashing", () => {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { animals, animalById } from "../data/animals";
+import { animalCards, cards } from "../data/cards";
 import { animalOfDay, betScore, bingoLines, daysBetween, identify, isLearned, localDay, nextPack, options, score, search, shuffle, weightPair, type Learned } from "./engine";
 
 /** Small deterministic generator, so failures can be repeated. */
@@ -23,6 +24,16 @@ describe("aprender", () => {
     for (let i = 0; i < 13; i++) for (const a of nextPack(animals, l)) { got.push(a.id); l = score(l, a.id, true, 2); }
     expect(new Set(got).size).toBe(animals.length);
     expect(nextPack(animals, l)).toHaveLength(3);
+  });
+
+  it("Buenos Aires teaches its landmarks before its birds", () => {
+    const pack = nextPack(cards, {});
+    expect(pack.find((c) => c.home === "buenos-aires")!.kind).toBe("lugar");
+  });
+
+  it("a landmark is always asked among landmarks", () => {
+    const p = cards.find((c) => c.kind === "lugar")!;
+    expect(options(p, cards, 4).every((c) => c.kind === "lugar")).toBe(true);
   });
 
   it("the first pack visits the three stages", () => {
@@ -77,12 +88,13 @@ describe("¿qué estoy viendo?", () => {
 
 describe("buscar", () => {
   it("ignores accents and accepts English and Latin", () => {
-    expect(search(animals, "condor").map((a) => a.id)).toEqual(["andean-condor"]);
-    expect(search(animals, "CÓNDOR")).toHaveLength(1);
-    expect(search(animals, "guanicoe")[0].id).toBe("guanaco");
-    expect(search(animals, "toco toucan")[0].id).toBe("toco-toucan");
-    expect(search(animals, "")).toHaveLength(animals.length);
-    expect(search(animals, "elefante")).toHaveLength(0);
+    expect(search(animalCards, "condor").map((a) => a.id)).toEqual(["andean-condor"]);
+    expect(search(animalCards, "CÓNDOR")).toHaveLength(1);
+    expect(search(animalCards, "guanicoe")[0].id).toBe("guanaco");
+    expect(search(animalCards, "toco toucan")[0].id).toBe("toco-toucan");
+    expect(search(animalCards, "")).toHaveLength(animals.length);
+    expect(search(cards, "recoleta")[0].id).toBe("cementerio-recoleta");
+    expect(search(animalCards, "elefante")).toHaveLength(0);
   });
 });
 

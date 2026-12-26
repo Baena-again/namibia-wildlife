@@ -1,7 +1,7 @@
-import type { Animal } from "../data/types";
+import type { Card } from "../data/types";
 import { art } from "../data/art";
 
-const COLOURS = { iguazu: ["#0d6b45", "#d6e8be"], "buenos-aires": ["#b3202c", "#ffdf8c"], patagonia: ["#17578c", "#cfe6f2"] };
+const COLOURS = { iguazu: ["#0c3326", "#e4ece0"], "buenos-aires": ["#4a1f27", "#f3e8e0"], patagonia: ["#10304a", "#e0eaf0"] };
 
 const picture = (src: string) =>
   new Promise<HTMLImageElement>((ok, no) => {
@@ -12,7 +12,7 @@ const picture = (src: string) =>
   });
 
 /** Draws a 1080×1350 postcard: one animal, or the whole trip when given many. */
-export async function drawPostal(list: Animal[]): Promise<Blob> {
+export async function drawPostal(list: Card[]): Promise<Blob> {
   await document.fonts.ready;
   const c = document.createElement("canvas");
   c.width = 1080;
@@ -22,10 +22,10 @@ export async function drawPostal(list: Animal[]): Promise<Blob> {
   const [dark, soft] = COLOURS[one?.home ?? "buenos-aires"];
   g.fillStyle = dark;
   g.fillRect(0, 0, 1080, 1350);
-  g.fillStyle = "#fffdf8";
-  g.beginPath(); g.roundRect(50, 50, 980, 1250, 44); g.fill();
+  g.fillStyle = "#ffffff";
+  g.beginPath(); g.roundRect(50, 50, 980, 1250, 6); g.fill();
   g.fillStyle = soft;
-  g.beginPath(); g.roundRect(84, 84, 912, 900, 28); g.fill();
+  g.beginPath(); g.roundRect(84, 84, 912, 900, 2); g.fill();
   if (one) {
     const i = await picture(art[one.id]);
     const k = Math.min(780 / i.width, 780 / i.height);
@@ -45,15 +45,15 @@ export async function drawPostal(list: Animal[]): Promise<Blob> {
   g.textAlign = "center";
   const title = one ? one.commonName : "Argentina 2027";
   let size = 104;
-  do g.font = `800 ${size}px "Sansita Swashed Variable", serif`; while (g.measureText(title).width > 900 && (size -= 4) > 40);
+  do g.font = `650 ${size}px "Schibsted Grotesk Variable", sans-serif`; while (g.measureText(title).width > 900 && (size -= 4) > 40);
   g.fillText(title, 540, 1110);
   g.fillStyle = "#14213a";
-  g.font = '500 40px "Chivo Variable", sans-serif';
-  g.fillText(one ? "¡Lo hemos visto en Argentina!" : `${list.length} animales, de la selva al glaciar`, 540, 1190);
+  g.font = '500 40px "Schibsted Grotesk Variable", sans-serif';
+  g.fillText(one ? "Avistado en Argentina" : `${list.length} hallazgos, de la selva al glaciar`, 540, 1190);
   return new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error("No se pudo crear la postal."))), "image/png"));
 }
 
-export async function sharePostal(list: Animal[]): Promise<string> {
+export async function sharePostal(list: Card[]): Promise<string> {
   try {
     const f = new File([await drawPostal(list)], "postal-argentina.png", { type: "image/png" });
     if (navigator.canShare?.({ files: [f] })) {

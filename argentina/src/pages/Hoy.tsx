@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { animals } from "../data/animals";
+import { cardById, cards } from "../data/cards";
 import { art } from "../data/art";
 import { days, TRIP_END, TRIP_START } from "../data/itinerary";
+import { todos } from "../data/todos";
 import { planB } from "../data/trip";
 import { pills } from "../data/pills";
 import { zones, zoneById } from "../data/zones";
 import type { ZoneId } from "../data/types";
-import { animalOfDay, betScore, daysBetween, isLearned, localDay, POINTS } from "../lib/engine";
+import { animalOfDay, betScore, daysBetween, isLearned, localDay, nextPack, POINTS } from "../lib/engine";
 import { go, today } from "../lib/route";
 import { useStore } from "../lib/store";
 import { sharePostal } from "../lib/postal";
@@ -31,32 +33,36 @@ export function Hoy() {
   const left = daysBetween(t, TRIP_START);
   const day = days.find((d) => d.id === t);
   const over = t > TRIP_END;
-  const learned = animals.filter((a) => isLearned(s.learned, a.id)).length;
-  const seen = animals.filter((a) => s.seen[a.id]?.seen).length;
+  const learned = cards.filter((a) => isLearned(s.learned, a.id)).length;
+  const seen = cards.filter((a) => s.seen[a.id]?.seen).length;
   const star = animalOfDay(animals, t);
   const pill = pills[(((daysBetween("2026-01-01", t) * 5) % pills.length) + pills.length) % pills.length];
   const [msg, setMsg] = useState("");
 
   if (day) {
-    const cast = day.animalIds.map((id) => animals.find((a) => a.id === id)!);
+    const cast = [...(day.placeIds ?? []), ...day.animalIds].map((id) => cardById[id]);
     return (
       <main className="page home" data-zone={day.zone}>
         <section className="hero">
-          <Scene zone={day.zone} />
-          <div className="hero-text"><h1>{day.title}</h1><p>{day.label} · día {day.dayNumber}</p></div>
+          <Scene zone={day.zone} lead={(day.placeIds ?? day.animalIds)[0]} />
+          <div className="hero-text"><p>{day.label}, día {day.dayNumber} de {days.length}</p><h1>{day.title}</h1></div>
         </section>
         <div className="body">
           <p className="lead">{day.summary}</p>
           {day.warn && <p className="alert">{day.warn}</p>}
-          <DayFacts id={day.id} />
-          <div className="two">
-            <button className="big" onClick={() => go("identificar")}><Icon name="search" />¿Qué estoy viendo?</button>
-            <button className="big alt" onClick={() => go("planb")}>Plan B</button>
+          <ul className="next">{day.plan.map((p) => <li key={p.text}><b>{p.time}</b><span>{p.text}</span></li>)}</ul>
+          <div className="quick">
+            <button onClick={() => go("identificar")}><Icon name="search" />¿Qué estoy viendo?</button>
+            <button onClick={() => go("planb")}><Icon name="hoy" />Plan B</button>
+            {day.lodging?.query
+              ? <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(day.lodging.query)}`} target="_blank" rel="noreferrer"><Icon name="viaje" />Volver al hotel</a>
+              : <button onClick={() => go(`viaje/cuaderno/${day.id}`)}><Icon name="viaje" />Itinerario</button>}
           </div>
-          <h2>Hoy podéis pegar</h2>
+          <DayFacts id={day.id} />
+          <h2>{day.placeIds ? "Qué ver hoy" : "Qué buscar hoy"}</h2>
           <div className="stickers">{cast.map((a) => <Sticker key={a.id} a={a} />)}</div>
           <button className="row" onClick={() => go("apuesta")}><b>La apuesta de hoy</b><span>Tres animales cada uno. Quien pierda, ceba el mate.</span></button>
-          <button className="row" onClick={() => go(`viaje/cuaderno/${day.id}`)}><b>Cuaderno del día</b><span>Horarios, alojamiento y vuestra nota.</span></button>
+          <button className="row" onClick={() => go(`viaje/cuaderno/${day.id}`)}><b>Itinerario completo</b><span>Alojamiento, los demás días y vuestra nota.</span></button>
           <PillCard id={(pills.filter((p) => p.zone === day.zone)[day.dayNumber % 9] ?? pill).id} />
         </div>
       </main>
@@ -68,35 +74,36 @@ export function Hoy() {
       <section className="hero carousel" aria-label="Las tres etapas">
         <div className="slides" tabIndex={0} role="group" aria-label="Desliza para recorrer el viaje">
           {zones.map((z) => (
-            <button key={z.id} className="slide" data-zone={z.id} onClick={() => go("album")} aria-label={`${z.name}: ver su página del álbum`}>
-              <Scene zone={z.id} /><span className="slide-name">{z.name}<small>{z.dates}</small></span>
+            <button key={z.id} className="slide" data-zone={z.id} onClick={() => go("album")} aria-label={`${z.name}: abrir la guía`}>
+              <Scene zone={z.id} /><span className="slide-name">{z.name}<small>{z.dates}. {z.blurb}</small></span>
             </button>
           ))}
         </div>
         <div className="hero-text">
-          {over ? <h1>¡Qué viaje!</h1> : <h1><b className="count">{left}</b> {left === 1 ? "día para Argentina" : "días para Argentina"}</h1>}
+          {over ? <h1>Argentina, de vuelta</h1> : <h1>Argentina, {left === 1 ? "mañana" : <>en <b className="count">{left}</b> días</>}</h1>}
         </div>
       </section>
       <div className="body">
         {over ? (
           <>
-            <p className="lead">Pegasteis {seen} de {animals.length} figuritas. Queda una por compartir: la vuestra.</p>
-            <button className="big" onClick={async () => setMsg(await sharePostal(animals.filter((a) => s.seen[a.id]?.seen)))}><Icon name="share" />Crear la última figurita</button>
+            <p className="lead">Habéis visto {seen} de los {cards.length} animales y lugares de la guía.</p>
+            <button className="big" onClick={async () => setMsg(await sharePostal(cards.filter((a) => s.seen[a.id]?.seen)))}><Icon name="share" />Crear la lámina del viaje</button>
             <p role="status">{msg}</p>
           </>
         ) : (
           <button className="pack-cta" onClick={() => go("sobre")}>
-            <span className="mini-pack" aria-hidden="true"><img src={art["toco-toucan"]} alt="" /></span>
-            <span><b>Abre un sobre</b>Tres animales, una historia y cuatro preguntas. Dos minutos.</span>
+            <span><b>Lección de hoy</b>Tres fichas, una historia y cuatro preguntas. Dos minutos.</span>
+            <span className="trio" aria-hidden="true">{nextPack(cards, s.learned).map((a) => <img key={a.id} src={art[a.id]} alt="" />)}</span>
           </button>
         )}
+        {!over && <Todo limit={3} />}
         <section className="tally">
-          <div><strong>{learned}</strong> aprendidas <Bar value={learned} max={animals.length} label="Figuritas aprendidas" /></div>
-          <div><strong>{seen}</strong> vistas <Bar value={seen} max={animals.length} label="Figuritas vistas" /></div>
+          <div><strong>{learned}</strong> reconocidas <Bar value={learned} max={cards.length} label="Fichas reconocidas" /></div>
+          <div><strong>{seen}</strong> vistas <Bar value={seen} max={cards.length} label="Fichas vistas" /></div>
         </section>
         <button className="star" data-zone={star.home} onClick={() => go(`animal/${star.id}`)}>
           <img src={art[star.id]} alt="" />
-          <span><small>El animal de hoy</small><b>{star.commonName}</b>{star.funFacts[0]}</span>
+          <span><small>La especie del día</small><b>{star.commonName}</b>{star.funFacts[0]}</span>
         </button>
         <PillCard id={pill.id} />
         <button className="row" onClick={() => go("capsula")}><b>Cápsula del tiempo</b><span>{t <= TRIP_START ? "Vuestras predicciones, selladas hasta el 25 de marzo." : "Ya se puede abrir."}</span></button>
@@ -105,11 +112,28 @@ export function Hoy() {
   );
 }
 
+export function Todo({ limit }: { limit?: number }) {
+  const s = useStore();
+  const [frozen] = useState(() => todos.filter((t) => !s.packing[`todo:${t.id}`]).slice(0, limit));
+  const list = limit ? frozen : todos;
+  if (list.length === 0) return null;
+  return (
+    <section className="todo">
+      {limit && <h2>Por hacer</h2>}
+      {list.map((t) => (
+        <label key={t.id} className="task"><input type="checkbox" checked={s.packing[`todo:${t.id}`] ?? false} onChange={() => s.tick("packing", `todo:${t.id}`)} />
+          <span><b>{t.text}</b><small>{t.by}. {t.why}</small></span></label>
+      ))}
+      {limit && <button className="link" onClick={() => go("viaje/pendientes")}>Ver los {todos.length} pendientes</button>}
+    </section>
+  );
+}
+
 export function PillCard({ id, open = false }: { id: string; open?: boolean }) {
   const p = pills.find((x) => x.id === id)!;
   return (
     <details className="pill" data-zone={p.zone} open={open}>
-      <summary><small>Píldora · {zoneById[p.zone].short}</small>{p.title}</summary>
+      <summary><small>Historia, {zoneById[p.zone].short}</small>{p.title}</summary>
       <p>{p.text}</p><p className="where">{p.where}</p>
     </details>
   );

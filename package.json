@@ -14,10 +14,10 @@
     "e2e:argentina": "node argentina/e2e/run.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/chivo": "^6.0.0",
-    "@fontsource-variable/sansita-swashed": "^6.0.0",
+    "@fontsource-variable/schibsted-grotesk": "^6.0.0",
     "@fontsource/cinzel": "^5.1.0",
     "@fontsource/eb-garamond": "^5.1.0",
+    "@fontsource/unna": "^6.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

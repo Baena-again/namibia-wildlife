@@ -13,5 +13,5 @@ export const confusables: Confusable[] = [
   { a: "red-brocket", b: "south-andean-huemul", diff: "La corzuela es rojiza, pequeña, con dos astas cortas sin ramificar, y vive en la selva. El huemul es robusto, pardo grisáceo y patagónico." },
   { a: "jaguar", b: "puma", diff: "El yaguareté es moteado. El puma adulto es liso, con una cola larguísima de punta negra." },
   { a: "south-american-coati", b: "black-horned-capuchin", diff: "Los dos trepan. El coatí tiene el hocico largo y la cola anillada; el mono caí, dos «cuernitos» negros y la cara bordeada de blanco." },
-  { a: "upland-goose", b: "black-necked-swan", diff: "El cisne lleva el cuello negro y nada en aguas abiertas. El cauquén es menor, con el pecho barrado, y casi siempre está pastando en tierra." },
+  { a: "upland-goose", b: "black-necked-swan", diff: "El cisne lleva el cuello negro y nada en aguas abiertas. El cauquén es menor, casi siempre está pastando en tierra y no tiene el cuello negro: el macho lo tiene blanco, y la hembra, marrón." },
 ];

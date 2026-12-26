@@ -1,6 +1,6 @@
-const files = import.meta.glob<string>("../assets/animals/*.webp", { eager: true, import: "default" });
+const files = import.meta.glob<string>(["../assets/animals/*.webp", "../assets/places/*.svg"], { eager: true, import: "default" });
 
-/** Cut-out illustration URL by animal id. */
+/** Illustration URL by animal or place id. */
 export const art: Record<string, string> = Object.fromEntries(
-  Object.entries(files).map(([path, url]) => [path.split("/").pop()!.replace(".webp", ""), url]),
+  Object.entries(files).map(([path, url]) => [path.split("/").pop()!.replace(/\.\w+$/, ""), url]),
 );

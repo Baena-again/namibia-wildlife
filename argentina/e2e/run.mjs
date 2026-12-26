@@ -62,11 +62,12 @@ async function worker() {
   }
 }
 
-const ROUTES = ["", "sobre", "album", "animal/jaguar", "animal/rufous-hornero", "animal/black-faced-ibis", "identificar", "juegos", "juegos/siluetas", "juegos/parecidos", "juegos/peso", "juegos/trivia", "juegos/mano-a-mano", "juegos/bingo", "viaje", "viaje/cuaderno", "viaje/pildoras", "viaje/videos", "viaje/consejos", "viaje/maleta", "viaje/diccionario", "viaje/copia", "capsula", "planb", "apuesta"];
+const ROUTES = ["", "sobre", "album", "animal/jaguar", "animal/rufous-hornero", "lugar/obelisco", "lugar/teatro-colon", "lugar/nada", "animal/black-faced-ibis", "identificar", "juegos", "juegos/siluetas", "juegos/parecidos", "juegos/peso", "juegos/trivia", "juegos/mano-a-mano", "juegos/bingo", "viaje", "viaje/cuaderno", "viaje/pildoras", "viaje/videos", "viaje/consejos", "viaje/maleta", "viaje/pendientes", "viaje/diccionario", "viaje/copia", "capsula", "planb", "apuesta"];
 
-for (const width of [360, 390, 1280])
-  test(`every screen fits and is usable at ${width}px`, async (open) => {
+for (const [width, style] of [[360, "explorador"], [390, "nordico"], [390, "explorador"], [390, "atlas"], [1280, "nordico"]])
+  test(`every screen fits and is usable at ${width}px in ${style}`, async (open) => {
     const page = await open({ viewport: { width, height: width === 1280 ? 800 : 780 }, isMobile: width < 1000 });
+    await page.addInitScript((s) => localStorage.setItem("argentina-wildlife:style", s), style);
     const bad = [];
     for (const [r, hoy] of [...ROUTES.map((r) => [r]), ["", "2027-03-14"], ["", "2027-03-17"], ["", "2027-03-23"], ["", "2027-04-02"]]) {
       await visit(page, r, hoy);
@@ -79,6 +80,7 @@ for (const width of [360, 390, 1280])
         for (const b of document.querySelectorAll("button, input, textarea, .tabs a, summary, label.check")) {
           if (b.closest("label.check") && b.tagName === "INPUT") continue;
           const q = b.getBoundingClientRect();
+          if (b.closest(".task") !== null && b.matches("input")) continue; // its whole row is the target
           if (q.width && (q.height < 43.5 || q.width < 43.5)) out.push(`small target ${Math.round(q.width)}x${Math.round(q.height)}: ${b.className} ${b.textContent.slice(0, 25)}`);
           if (b.tagName === "BUTTON" && !(b.getAttribute("aria-label") || b.textContent.trim())) out.push(`unnamed button ${b.className}`);
           if (q.width && b.scrollWidth > b.clientWidth + 2 && !b.matches(".slide, .pack, input")) out.push(`text cut: ${b.className} ${b.textContent.slice(0, 30)}`);
@@ -88,6 +90,16 @@ for (const width of [360, 390, 1280])
           const e = walk.currentNode.parentElement;
           if (walk.currentNode.textContent.trim() && e.getClientRects().length && parseFloat(getComputedStyle(e).fontSize) < 13) out.push(`tiny text: ${walk.currentNode.textContent.slice(0, 30)}`);
         }
+        // WCAG contrast of plain text on the nearest solid background.
+        const rgb = (c) => { const m = c.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0, 0]; return c.startsWith("color(srgb") ? [m[0] * 255, m[1] * 255, m[2] * 255, m[3] ?? 1] : [m[0], m[1], m[2], m[3] ?? 1]; };
+        const lum = (c) => { const [r, g, b] = c.map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+        for (const e of document.querySelectorAll("p, li, h1, h2, h3, b, small, span, dt, dd, button, a, summary, label")) {
+          if (![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || !e.getClientRects().length || e.closest(".hero, .sr, .pack, .poster, :disabled, [data-r=off], .update-toast")) continue;
+          let b = e, bg; while (b && (bg = rgb(getComputedStyle(b).backgroundColor))[3] < 1) b = b.parentElement;
+          const [x1, x2] = [lum(rgb(getComputedStyle(e).color).slice(0, 3)), lum((b ? bg : [255, 255, 255]).slice(0, 3))].sort((p, q) => q - p);
+          const ratio = (x1 + 0.05) / (x2 + 0.05);
+          if (ratio < 4.5) out.push(`low contrast ${ratio.toFixed(1)}: ${e.className} ${e.textContent.slice(0, 25)}`);
+        }
         for (const i of document.querySelectorAll(".learn-art img, .plate img, .mid > img, .duel img, .pick img, .art img, .poster img")) {
           const a = i.getBoundingClientRect(), b = i.parentElement.getBoundingClientRect();
           if (a.height && (a.bottom > b.bottom + 1 || a.top < b.top - 1 || a.right > b.right + 1)) out.push(`picture spills out of its frame: ${i.src.split("/").pop()}`);
@@ -96,7 +108,7 @@ for (const width of [360, 390, 1280])
         return [...new Set(out)];
       });
       bad.push(...found.map((f) => `#/${r} ${hoy ?? ""} ${f}`));
-      if (width === 390) await shot(page, `${(r || "hoy").replaceAll("/", "-")}${hoy ? `-${hoy}` : ""}`);
+      if (width === 390) await shot(page, `${style === "nordico" ? "" : `${style}-`}${(r || "hoy").replaceAll("/", "-")}${hoy ? `-${hoy}` : ""}`);
     }
     assert.deepEqual(bad, []);
   });
@@ -118,7 +130,7 @@ test("a pack: learn three animals, answer, and the album gains colour", async (o
     const name = known[await page.locator(".learn-art img").getAttribute("src")];
     assert.ok(name, "asks only about the animals just shown");
     await page.getByRole("button", { name, exact: true }).click();
-    assert.equal(await page.locator(".verdict").innerText(), "¡Eso es!");
+    assert.equal(await page.locator(".verdict").innerText(), "Correcto.");
     if (!i) await shot(page, "flow-pack-question");
     await page.click(".sticky");
   }
@@ -137,12 +149,12 @@ test("a wrong answer is corrected and does not colour the sticker", async (open)
   await page.locator(".pack").click({ force: true }); // it sways, so it is never "stable"
   for (let i = 0; i < 4; i++) await page.click(".sticky");
   const right = await page.locator(".learn-art img").getAttribute("src");
-  const id = right.match(/([a-z-]+)-[\w-]{8}\.webp/)[1];
+  const id = right.match(/([a-z-]+)-[\w-]{8}\.(?:webp|svg)/)[1];
   for (const b of await page.locator(".answers button").all()) {
     await b.click();
     break;
   }
-  const ok = (await page.locator(".verdict").innerText()) === "¡Eso es!";
+  const ok = (await page.locator(".verdict").innerText()) === "Correcto.";
   const learned = await saved(page, "learned");
   assert.equal(learned[id] ?? 0, ok ? 2 : 0);
 });
@@ -155,12 +167,12 @@ test("marking an animal as seen sticks it, survives reload, and can be undone", 
   await page.waitForTimeout(700);
   await shot(page, "flow-seen");
   await page.reload();
-  assert.match(await page.locator(".stick").innerText(), /Pegada/);
+  assert.match(await page.locator(".stick").innerText(), /Avistado/);
   await visit(page, "album");
   assert.equal(await page.locator('.sticker.seen[data-id="guanaco"]').count(), 1);
   await visit(page, "animal/guanaco");
   await page.click(".stick");
-  assert.match(await page.locator(".stick").innerText(), /visto/);
+  assert.match(await page.locator(".stick").innerText(), /Marcar/);
 });
 
 test("the postcard downloads as a picture", async (open) => {
@@ -168,7 +180,7 @@ test("the postcard downloads as a picture", async (open) => {
   await visit(page, "animal/toco-toucan");
   await page.evaluate(() => { navigator.canShare = undefined; });
   await page.click(".stick");
-  const [d] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Enviar postal" }).click()]);
+  const [d] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Compartir lámina" }).click()]);
   assert.match(d.suggestedFilename(), /\.(png|jpe?g)$/);
   assert.ok(statSync(await d.path()).size > 20000);
   if (SHOTS) await d.saveAs(join(SHOTS, "postal.png"));
@@ -177,7 +189,7 @@ test("the postcard downloads as a picture", async (open) => {
 test("album: search, filters, and coming back to the same place", async (open) => {
   const page = await open();
   await visit(page, "album");
-  assert.equal(await page.locator(".sticker").count(), 39);
+  assert.equal(await page.locator(".sticker").count(), 51);
   await page.fill("#q", "condor");
   assert.equal(await page.locator(".sticker").count(), 1);
   await page.fill("#q", "elefante");
@@ -199,6 +211,39 @@ test("album: search, filters, and coming back to the same place", async (open) =
   assert.ok(Math.abs((await page.evaluate(() => scrollY)) - y) < 60);
 });
 
+test("a landmark can be opened from the guide and marked as visited", async (open) => {
+  const page = await open();
+  await visit(page, "album");
+  await page.fill("#q", "obelisco");
+  await page.click(".sticker");
+  await page.click(".stick");
+  assert.equal(await page.locator(".stick").innerText(), "Visitado");
+  await page.reload();
+  assert.equal(await page.locator(".stick").getAttribute("aria-pressed"), "true");
+  await visit(page, "", "2027-03-18");
+  assert.equal(await page.locator('.sticker.seen[data-id="obelisco"]').count(), 1);
+});
+
+test("the chosen style is remembered", async (open) => {
+  const page = await open();
+  await visit(page, "viaje");
+  await page.getByRole("button", { name: "Atlas" }).click();
+  await page.reload();
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.style), "atlas");
+});
+
+test("pending tasks: ticking one on the home screen lasts, and the next one moves up", async (open) => {
+  const page = await open();
+  await visit(page, "");
+  const first = await page.locator(".task b").first().innerText();
+  await page.locator(".task").first().click();
+  await page.reload();
+  assert.equal(await page.locator(".task").count(), 3);
+  assert.notEqual(await page.locator(".task b").first().innerText(), first);
+  await visit(page, "viaje/pendientes");
+  assert.equal(await page.locator(".task input:checked").count(), 1);
+});
+
 test("identifier: place, kind and colour lead to the flamingo", async (open) => {
   const page = await open();
   await visit(page, "identificar", "2027-03-25");
@@ -214,7 +259,7 @@ test("silhouettes: ten rounds and a record", async (open) => {
   const page = await open();
   await visit(page, "juegos/siluetas");
   for (let i = 0; i < 10; i++) {
-    assert.equal(await page.locator(".learn-art img").getAttribute("alt"), "Silueta de un animal");
+    assert.equal(await page.locator(".learn-art img").getAttribute("alt"), "Silueta por reconocer");
     await page.locator(".answers button").first().click();
     if (i === 1) { await page.waitForTimeout(600); await shot(page, "flow-silhouette"); }
     await page.click(".sticky");
@@ -241,7 +286,7 @@ test("weights: a streak runs until the first miss", async (open) => {
   await visit(page, "juegos/peso");
   for (let i = 0; i < 60; i++) {
     await page.locator(".duel button").first().click();
-    const ok = (await page.locator(".verdict").innerText()) === "¡Correcto!";
+    const ok = (await page.locator(".verdict").innerText()) === "Correcto.";
     if (!i) await shot(page, "flow-weight");
     await page.click(".sticky");
     if (!ok) break;
@@ -268,7 +313,7 @@ test("two players: names, a miss blocks, first to five wins", async (open) => {
   await page.getByRole("button", { name: "Empezar" }).click();
   await shot(page, "flow-versus");
   const src = () => page.locator(".mid > img").getAttribute("src");
-  const answer = async () => (await src()).match(/([a-z-]+)-[\w-]{8}\.webp/)[1];
+  const answer = async () => (await src()).match(/([a-z-]+)-[\w-]{8}\.(?:webp|svg)/)[1];
   const settle = (old) => page.waitForFunction((o) => document.querySelector(".mid > img")?.getAttribute("src") !== o, old);
   // Blue misses, then cannot correct; red takes the point.
   let id = await answer(), old = await src();
@@ -294,7 +339,7 @@ test("bingo: a line, a full card, and each stage keeps its own", async (open) =>
   assert.match(await page.locator(".verdict").innerText(), /Línea/);
   await shot(page, "flow-bingo");
   for (const i of [3, 4, 5, 6, 7, 8]) await page.locator(".bingo button").nth(i).click();
-  assert.match(await page.locator(".verdict").innerText(), /¡Bingo!/);
+  assert.match(await page.locator(".verdict").innerText(), /^Bingo/);
   await page.locator(".seg button").nth(2).click();
   assert.match(await page.locator(".verdict").innerText(), /0 de 9/);
 });
@@ -368,10 +413,10 @@ test("moving the album to another phone adds both together", async (open) => {
   await visit(b, "animal/jaguar"); await b.click(".stick");
   await visit(b, "viaje/copia");
   await b.getByTestId("import").setInputFiles(await d.path());
-  await b.getByText("Álbumes unidos.").waitFor();
+  await b.getByText("Guías unidas.").waitFor();
   assert.deepEqual(Object.keys(await saved(b, "seen")).sort(), ["jaguar", "puma"]);
   await b.getByTestId("import").setInputFiles({ name: "x.json", mimeType: "application/json", buffer: Buffer.from("{}") });
-  await b.getByText(/Álbum Argentina/).last().waitFor();
+  await b.getByText(/guía de Argentina/).last().waitFor();
   assert.equal(Object.keys(await saved(b, "seen")).length, 2);
 });
 
@@ -392,7 +437,7 @@ test("a broken link or corrupt storage never leaves a blank screen", async (open
   assert.match(await page.locator("h1").innerText(), /No está/);
   await page.evaluate(() => { for (const k of ["seen", "learned", "notes", "best"]) localStorage.setItem(`argentina-wildlife:${k}`, "{roto"); });
   await visit(page, "album"); await page.reload();
-  assert.equal(await page.locator(".sticker").count(), 39);
+  assert.equal(await page.locator(".sticker").count(), 51);
 });
 
 test("works with no connection once opened, every picture included", async (open) => {

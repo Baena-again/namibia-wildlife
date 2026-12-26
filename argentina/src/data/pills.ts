@@ -8,7 +8,7 @@ export const pills: Pill[] = [
     "id": "cabeza-de-vaca-canoas",
     "zone": "iguazu",
     "title": "Un conquistador con canoas a cuestas",
-    "text": "En enero de 1542, Álvar Núñez Cabeza de Vaca bajaba el Iguazú, «agua grande» en guaraní, en canoas compradas a los indígenas. De pronto oyó las cataratas. Su escribano anotó que el golpe del agua «de muy lejos se oye»; tuvieron que sacar las canoas y cargarlas más de media legua a pulso.",
+    "text": "En 1542, Álvar Núñez Cabeza de Vaca bajaba el Iguazú, «agua grande» en guaraní, en canoas compradas a los indígenas. De pronto oyó las cataratas. Su escribano anotó que el golpe del agua «de muy lejos se oye»; tuvieron que sacar las canoas y cargarlas más de media legua a pulso.",
     "where": "Desde cualquier pasarela, cuando empecéis a oír el estruendo.",
     "quiz": {
       "q": "¿Cómo salvaron las cataratas Cabeza de Vaca y los suyos?",
@@ -24,7 +24,7 @@ export const pills: Pill[] = [
     "id": "leyenda-naipi-taroba",
     "zone": "iguazu",
     "title": "Naipí, Tarobá y la serpiente celosa",
-    "text": "Cuenta la leyenda guaraní que Naipí, prometida a la serpiente M'Boi, huyó en canoa con Tarobá. Furioso, M'Boi partió el río en dos y creó las cataratas. A ella la convirtió en roca; a él, en árbol o palmera, según quién lo cuente: siempre a la vista, nunca juntos.",
+    "text": "Cuenta una leyenda local que Naipí, prometida a la serpiente M'Boi, huyó en canoa con Tarobá. Furioso, M'Boi partió el río en dos y creó las cataratas. A ella la convirtió en roca; a él, en árbol o palmera, según quién lo cuente: siempre a la vista, nunca juntos.",
     "where": "Desde el lado brasileño, mirando rocas y palmeras.",
     "quiz": {
       "q": "Según la leyenda, ¿en qué se convirtió Naipí?",
@@ -104,7 +104,7 @@ export const pills: Pill[] = [
     "id": "yerba-mate-secreto",
     "zone": "iguazu",
     "title": "El secreto perdido de la yerba",
-    "text": "Los guaraníes ya tomaban yerba mate antes de la llegada de los jesuitas, que la cultivaron a gran escala. Tras su expulsión se decía que se habían llevado el secreto para germinarla, algo que hoy se considera un mito. A finales del XIX, Carlos Thays logró que brotaran las semillas remojándolas en agua muy caliente.",
+    "text": "Los guaraníes ya tomaban yerba mate antes de la llegada de los jesuitas, que la cultivaron a gran escala. Tras su expulsión se decía que se habían llevado el secreto para germinarla, un mito, según una historiadora. A finales del XIX, Carlos Thays logró que brotaran las semillas remojándolas en agua muy caliente.",
     "where": "Con el primer mate; Thays experimentó en el Botánico porteño.",
     "quiz": {
       "q": "¿Cómo hizo Thays germinar las semillas?",
@@ -120,7 +120,7 @@ export const pills: Pill[] = [
     "id": "exodo-san-ignacio",
     "zone": "iguazu",
     "title": "Doce mil personas huyendo río abajo",
-    "text": "En 1631, unos 12.000 guaraníes abandonaron las misiones del Guairá, hoy Brasil, con el jesuita Ruiz de Montoya. Huían de los bandeirantes, cazadores de esclavos de São Paulo que habían capturado a miles. Los supervivientes de aquel éxodo refundaron San Ignacio Miní, cuyas ruinas de piedra roja siguen en pie en Misiones.",
+    "text": "En 1631, unos 12.000 guaraníes abandonaron las misiones del Guairá, hoy Brasil, con el jesuita Ruiz de Montoya. Huían de los bandeirantes, cazadores de esclavos de São Paulo que habían capturado a miles. Los supervivientes de aquel éxodo refundaron San Ignacio Miní, que en 1696 pasó al lugar de sus ruinas actuales.",
     "where": "Ruinas de San Ignacio, si bajáis por la provincia.",
     "quiz": {
       "q": "¿De quién huían los guaraníes?",
@@ -296,7 +296,7 @@ export const pills: Pill[] = [
     "id": "moreno-nunca-lo-vio",
     "zone": "patagonia",
     "title": "Moreno nunca vio el Perito Moreno",
-    "text": "Francisco Moreno, perito en los límites con Chile, exploró la zona en 1877 y bautizó el lago Argentino. Supo que había un gran glaciar, pero no llegó hasta él. El teniente Iglesias le puso su nombre en 1899, como homenaje. Vosotros sí vais a verlo: le lleváis ventaja.",
+    "text": "Francisco Moreno, perito en los límites con Chile, exploró la zona en 1877 y bautizó el lago Argentino. Supo que había un gran glaciar, pero no llegó hasta él. El glaciar recibió su nombre en 1899, como homenaje. Vosotros sí vais a verlo: le lleváis ventaja.",
     "where": "En las pasarelas, con el glaciar delante.",
     "quiz": {
       "q": "¿Qué relación tuvo Moreno con el glaciar?",
@@ -344,7 +344,7 @@ export const pills: Pill[] = [
     "id": "la-anita-1921",
     "zone": "patagonia",
     "title": "La matanza de la estancia Anita",
-    "text": "En diciembre de 1921, peones rurales en huelga por mejores condiciones se rindieron al Ejército en la estancia Anita. Muchos fueron fusilados y enterrados en fosas comunes. Las cifras van de 120 a más de 200, según la fuente. Un cenotafio junto a la carretera los recuerda; es sitio de memoria desde 2010.",
+    "text": "En diciembre de 1921, peones rurales en huelga por mejores condiciones se rindieron al Ejército en la estancia Anita. Muchos fueron fusilados y enterrados en fosas comunes. Las cifras varían: 120 o 150, según la fuente. Un cenotafio junto a la carretera los recuerda; es sitio de memoria desde 2010.",
     "where": "Ruta 15, a unos 40 kilómetros de El Calafate.",
     "quiz": {
       "q": "¿Quiénes fueron fusilados en la estancia Anita?",
@@ -360,7 +360,7 @@ export const pills: Pill[] = [
     "id": "darwin-media-vuelta",
     "zone": "patagonia",
     "title": "Darwin se volvió demasiado pronto",
-    "text": "En 1834, Darwin y el capitán FitzRoy remontaron el río Santa Cruz arrastrando las barcas con cuerdas. Avistaron los Andes nevados, pero tras más de dos semanas escaseaban las provisiones y regresaron. No supieron que les faltaban unas decenas de kilómetros para llegar a un lago inmenso: el Argentino.",
+    "text": "En 1834, Darwin y el capitán FitzRoy remontaron el río Santa Cruz arrastrando las barcas con cuerdas. Avistaron los Andes nevados, pero tras más de dos semanas escaseaban las provisiones y regresaron. No supieron lo cerca que estaban de un lago inmenso: el Argentino.",
     "where": "Lago Argentino, desde El Calafate: de él nace el río.",
     "quiz": {
       "q": "¿Por qué dieron media vuelta?",
@@ -408,7 +408,7 @@ export const pills: Pill[] = [
     "id": "fitz-roy-1952",
     "zone": "patagonia",
     "title": "El compañero que no llegó",
-    "text": "Los franceses Lionel Terray y Guido Magnone pisaron por primera vez la cumbre del Fitz Roy el 2 de febrero de 1952. Su compañero Jacques Poincenot no llegó a tocar la montaña: se ahogó semanas antes cruzando el río Fitz Roy. La aguja vecina, y un campamento del sendero, llevan su nombre.",
+    "text": "Los franceses Lionel Terray y Guido Magnone pisaron por primera vez la cumbre del Fitz Roy en febrero de 1952. Su compañero Jacques Poincenot no llegó a tocar la montaña: se ahogó semanas antes cruzando el río Fitz Roy. La aguja vecina, y un campamento del sendero, llevan su nombre.",
     "where": "Campamento Poincenot, camino de la laguna de los Tres.",
     "quiz": {
       "q": "¿Cómo murió Jacques Poincenot?",
@@ -424,7 +424,7 @@ export const pills: Pill[] = [
     "id": "cerro-torre-compresor",
     "zone": "patagonia",
     "title": "El compresor colgado del Cerro Torre",
-    "text": "Cesare Maestri aseguró haber subido el Cerro Torre en 1959; su compañero Toni Egger murió bajando, con la única cámara. Casi nadie le creyó. Volvió en 1970 con un compresor, clavó unos 400 anclajes, se quedó sin pisar la cumbre y dejó allí la máquina. La primera cima indiscutida llegó en 1974.",
+    "text": "Cesare Maestri aseguró haber subido el Cerro Torre en 1959; su compañero Toni Egger murió bajando, con la única cámara. Luego dudaron de él. Volvió en 1970 con un compresor, clavó unos 400 anclajes, se quedó sin pisar la cumbre y dejó allí la máquina. La primera cima indiscutida llegó en 1974.",
     "where": "Laguna Torre, si las nubes dejan ver la aguja.",
     "quiz": {
       "q": "¿Qué abandonó Maestri en la pared?",

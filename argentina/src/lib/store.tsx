@@ -86,7 +86,7 @@ export function importJson(mine: Data, text: string): Data {
   } catch {
     throw new Error("Ese archivo no es una copia válida.");
   }
-  if (!isObj(raw) || raw.app !== APP_ID) throw new Error("Ese archivo no es una copia del Álbum Argentina.");
+  if (!isObj(raw) || raw.app !== APP_ID) throw new Error("Ese archivo no es una copia de la guía de Argentina.");
   return merge(mine, clean(raw));
 }
 

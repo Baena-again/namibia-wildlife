@@ -11,7 +11,7 @@ export default defineConfig({
   root: fileURLToPath(new URL("./argentina", import.meta.url)),
   base: BASE,
   css: { postcss: {} },
-  build: {
+  build: { assetsInlineLimit: 0,
     outDir: fileURLToPath(new URL("./dist/argentina", import.meta.url)),
     emptyOutDir: true,
   },
@@ -21,15 +21,15 @@ export default defineConfig({
       registerType: "prompt",
       manifest: {
         id: BASE,
-        name: "Álbum Argentina",
+        name: "Guía de Argentina",
         short_name: "Argentina",
-        description: "Álbum de figuritas y cuaderno de viaje: Iguazú, Buenos Aires y Patagonia",
+        description: "Guía de campo e itinerario: Iguazú, Buenos Aires y Patagonia",
         lang: "es",
         start_url: BASE,
         scope: BASE,
         display: "standalone",
-        background_color: "#fffdf8",
-        theme_color: "#0d6b45",
+        background_color: "#ffffff",
+        theme_color: "#ffffff",
         icons: [
           { src: "icon-192.png", sizes: "192x192", type: "image/png" },
           { src: "icon-512.png", sizes: "512x512", type: "image/png" },

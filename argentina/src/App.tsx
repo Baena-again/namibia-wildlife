@@ -1,16 +1,17 @@
 import { useRoute } from "./lib/route";
+import { StylePicker } from "./lib/style";
 import { useStore } from "./lib/store";
 import { Icon, type IconName } from "./ui";
 import { Hoy, Capsula, PlanB, Apuesta } from "./pages/Hoy";
-import { Album, AnimalPage, Identificar } from "./pages/Album";
+import { Album, AnimalPage, PlacePage, Identificar } from "./pages/Album";
 import { Juegos, Siluetas, Parecidos, ManoAMano, Peso, Trivia, Bingo } from "./pages/Juegos";
 import { Sobre } from "./pages/Sobre";
-import { Viaje, Cuaderno, Videos, Pildoras, Consejos, Maleta, Diccionario, Copia } from "./pages/Viaje";
+import { Viaje, Cuaderno, Videos, Pildoras, Consejos, Maleta, Pendientes, Diccionario, Copia } from "./pages/Viaje";
 
 const TABS: { to: string; label: string; icon: IconName; owns: string[] }[] = [
   { to: "", label: "Hoy", icon: "hoy", owns: ["", "sobre", "capsula", "planb", "apuesta"] },
-  { to: "album", label: "Álbum", icon: "album", owns: ["album", "animal", "identificar"] },
-  { to: "juegos", label: "Juegos", icon: "juegos", owns: ["juegos"] },
+  { to: "album", label: "Guía", icon: "album", owns: ["album", "animal", "lugar", "identificar"] },
+  { to: "juegos", label: "Práctica", icon: "juegos", owns: ["juegos"] },
   { to: "viaje", label: "Viaje", icon: "viaje", owns: ["viaje"] },
 ];
 
@@ -18,6 +19,7 @@ function View({ path }: { path: string[] }) {
   const [a = "", b] = path;
   if (a === "album") return <Album />;
   if (a === "animal") return <AnimalPage key={b} id={b} />;
+  if (a === "lugar") return <PlacePage key={b} id={b} />;
   if (a === "identificar") return <Identificar />;
   if (a === "sobre") return <Sobre />;
   if (a === "capsula") return <Capsula />;
@@ -37,6 +39,7 @@ function View({ path }: { path: string[] }) {
     if (b === "videos") return <Videos />;
     if (b === "pildoras") return <Pildoras />;
     if (b === "consejos") return <Consejos />;
+    if (b === "pendientes") return <Pendientes />;
     if (b === "maleta") return <Maleta />;
     if (b === "diccionario") return <Diccionario />;
     if (b === "copia") return <Copia />;
@@ -54,6 +57,7 @@ export default function App() {
   return (
     <>
       {!saved && <p className="warn" role="alert">Este navegador no está guardando nada. Instala la app en la pantalla de inicio o usa otro navegador.</p>}
+      {import.meta.env.VITE_PREVIEW && !full && <StylePicker />}
       <View path={path} />
       {!full && (
         <nav className="tabs" aria-label="Principal">

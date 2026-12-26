@@ -1,5 +1,5 @@
 /** Pure game / album logic. No React, no storage: everything here is unit-tested. */
-import type { Animal, Colour, Kind, SizeClass, ZoneId } from "../data/types";
+import type { Animal, Card, Colour, Kind, SizeClass, ZoneId } from "../data/types";
 
 export type Rng = () => number;
 /** Correct answers needed before a sticker turns to colour. */
@@ -24,7 +24,7 @@ export function score(l: Learned, id: string, ok: boolean, step = 1): Learned {
 }
 
 /** `n` answers including the right one; wrong ones come from its own kind first. */
-export function options(target: Animal, pool: readonly Animal[], n: number, rng: Rng = Math.random): Animal[] {
+export function options<T extends Pick<Card, "id" | "kind" | "sizeClass">>(target: T, pool: readonly T[], n: number, rng: Rng = Math.random): T[] {
   const rest = shuffle(pool.filter((a) => a.id !== target.id), rng);
   const close = rest.filter((a) => a.kind === target.kind && a.sizeClass === target.sizeClass);
   const kin = rest.filter((a) => a.kind === target.kind && !close.includes(a));
@@ -33,12 +33,12 @@ export function options(target: Animal, pool: readonly Animal[], n: number, rng:
 }
 
 /** The next sticker pack: unlearned animals first, the ones you will really see leading. */
-export function nextPack(all: readonly Animal[], learned: Learned, size = 3): Animal[] {
+export function nextPack<T extends Pick<Card, "id" | "home" | "see" | "num">>(all: readonly T[], learned: Learned, size = 3): T[] {
   const pending = all.filter((a) => !isLearned(learned, a.id));
   const source = pending.length ? pending : all;
   const ranked = [...source].sort((a, b) => b.see - a.see || a.num - b.num);
   // One from each album page when possible, so every pack feels like the whole trip.
-  const pack: Animal[] = [];
+  const pack: T[] = [];
   for (const z of ["iguazu", "buenos-aires", "patagonia"] as ZoneId[]) {
     const hit = ranked.find((a) => a.home === z);
     if (hit && pack.length < size) pack.push(hit);
@@ -80,12 +80,12 @@ export function betScore(picks: readonly string[], seenToday: ReadonlySet<string
 
 const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-export function search(all: readonly Animal[], q: string): Animal[] {
+export function search<T extends Pick<Card, "commonName" | "also">>(all: readonly T[], q: string): T[] {
   const words = fold(q).split(/\s+/).filter(Boolean);
-  return all.filter((a) => {
-    const hay = fold(`${a.commonName} ${a.commonNameEn} ${a.scientificName}`);
-    return words.every((w) => hay.includes(w));
-  });
+  const hits = (text: string) => { const t = fold(text); return words.every((w) => t.includes(w)); };
+  const found = all.filter((a) => hits(`${a.commonName} ${a.also}`));
+  // A match in the name goes before one in the district, author or Latin name.
+  return [...found.filter((a) => hits(a.commonName)), ...found.filter((a) => !hits(a.commonName))];
 }
 
 /** Completed lines (rows, columns, diagonals) of a square bingo card. */

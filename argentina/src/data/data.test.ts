@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { daysBetween } from "../lib/engine";
 import { animals, animalById } from "./animals";
+import { cards } from "./cards";
+import { places } from "./places";
 import { art } from "./art";
 import { confusables } from "./confusables";
 import { days, TRIP_END, TRIP_START } from "./itinerary";
@@ -14,7 +16,7 @@ const unique = (l: unknown[]) => new Set(l).size === l.length;
 describe("álbum", () => {
   it("has 39 stickers numbered in order, each with its own picture", () => {
     expect(animals.map((a) => a.num)).toEqual(Array.from({ length: 39 }, (_, i) => i + 1));
-    expect(Object.keys(art).sort()).toEqual(animals.map((a) => a.id).sort());
+    expect(Object.keys(art).sort()).toEqual(cards.map((c) => c.id).sort());
     expect(unique(animals.map((a) => a.commonName))).toBe(true);
   });
   it("every card is complete", () => {
@@ -33,6 +35,21 @@ describe("álbum", () => {
   });
   it("look-alikes exist", () => {
     for (const c of confusables) { expect(animalById[c.a], c.a).toBeDefined(); expect(animalById[c.b], c.b).toBeDefined(); expect(c.a).not.toBe(c.b); }
+  });
+});
+
+describe("lugares", () => {
+  it("twelve complete landmarks, all inside the city", () => {
+    expect(places).toHaveLength(12);
+    for (const p of places) {
+      for (const k of ["name", "barrio", "year", "author", "description", "look", "measure", "visit", "when"] as const) expect(p[k], `${p.id}.${k}`).toBeTruthy();
+      expect(p.facts.length, p.id).toBeGreaterThanOrEqual(2);
+      expect(p.lat).toBeGreaterThan(-34.71); expect(p.lat).toBeLessThan(-34.52);
+      expect(p.lon).toBeGreaterThan(-58.54); expect(p.lon).toBeLessThan(-58.33);
+    }
+  });
+  it("every landmark is planned on exactly one day", () => {
+    expect(days.flatMap((d) => d.placeIds ?? []).sort()).toEqual(places.map((p) => p.id).sort());
   });
 });
 

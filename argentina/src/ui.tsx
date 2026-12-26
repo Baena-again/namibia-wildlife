@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import type { Animal } from "./data/types";
+import type { Animal, Card } from "./data/types";
 import { art } from "./data/art";
 import { isLearned } from "./lib/engine";
 import { useStore } from "./lib/store";
@@ -35,14 +35,13 @@ export function Page({ title, back, zone, children, intro }: { title: string; ba
 }
 
 export const stateOf = (seen: boolean, learned: boolean) => (seen ? "seen" : learned ? "learned" : "new");
-const STATE_TEXT = { seen: "vista", learned: "aprendida", new: "por aprender" };
+const STATE_TEXT = { seen: "vista", learned: "reconocida", new: "nueva" };
 
-export function Sticker({ a, onClick, label = true }: { a: Animal; onClick?: () => void; label?: boolean }) {
+export function Sticker({ a, onClick, label = true }: { a: Animal | Card; onClick?: () => void; label?: boolean }) {
   const s = useStore();
   const st = stateOf(s.seen[a.id]?.seen ?? false, isLearned(s.learned, a.id));
   return (
-    <button className={`sticker ${st}`} data-zone={a.home} data-id={a.id} onClick={onClick ?? (() => go(`animal/${a.id}`))} aria-label={`${a.commonName}, ${STATE_TEXT[st]}`}>
-      <span className="num">{a.num}</span>
+    <button className={`sticker ${st}`} data-zone={a.home} data-id={a.id} onClick={onClick ?? (() => go(`${a.kind === "lugar" ? "lugar" : "animal"}/${a.id}`))} aria-label={`${a.commonName}, ${STATE_TEXT[st]}`}>
       <span className="art"><img src={art[a.id]} alt="" loading="lazy" /></span>
       {label && <span className="name">{a.commonName}</span>}
       {a.difficulty === "dificil" && <span className="rare">Difícil</span>}
@@ -55,11 +54,6 @@ export const Bar = ({ value, max, label }: { value: number; max: number; label: 
     <i style={{ width: `${max ? (value / max) * 100 : 0}%` }} />
   </div>
 );
-
-export function Confetti() {
-  const bits = useRef(Array.from({ length: 26 }, (_, i) => ({ x: Math.random() * 100, d: Math.random() * 0.5, r: Math.random() * 360, c: i % 4 })));
-  return <div className="confetti" aria-hidden="true">{bits.current.map((b, i) => <i key={i} data-c={b.c} style={{ left: `${b.x}%`, animationDelay: `${b.d}s`, rotate: `${b.r}deg` }} />)}</div>;
-}
 
 /** Moves focus to a result or question when it changes, for keyboard and screen readers. */
 export function useFocusOn<T extends HTMLElement>(dep: unknown) {

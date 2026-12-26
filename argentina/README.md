@@ -1,12 +1,14 @@
-# Álbum Argentina
+# Guía de Argentina
 
-App para aprender antes de llegar y consultar durante el viaje (11–25 de marzo de 2027): 39 animales, píldoras de historia, juegos, vídeos y cuaderno. Funciona sin conexión, salvo los vídeos.
+App para aprender antes de llegar y consultar durante el viaje (11–25 de marzo de 2027): 39 animales, 12 lugares de Buenos Aires, píldoras de historia, juegos, vídeos y cuaderno. Funciona sin conexión, salvo los vídeos.
 
 Comparte repositorio y herramientas con la app de Namibia, pero es independiente: otro enlace, otra instalación y otros datos guardados (`argentina-wildlife:`).
 
-## Cómo funciona el álbum
+## Cómo funciona
 
-Una figurita empieza en gris, coge **color** cuando la aprendéis (sobres y juegos) y se **pega** cuando veis el animal de verdad.
+Cada ficha empieza en gris, coge **color** cuando la reconocéis en una lección o un juego y se marca como **vista** cuando la encontráis de verdad.
+
+Tres estilos, elegibles en Viaje: Nórdico, Explorador (como la app de Namibia) y Atlas. `?estilo=explorador` abre la app con uno concreto. El recorrido por la app está en `docs/ux.md`.
 
 ## Comandos
 
@@ -25,9 +27,12 @@ Añadid `?hoy=2027-03-23` antes de `#` para ver la app como se verá ese día. `
 | --- | --- |
 | Plan de cada día y alojamientos | `src/data/itinerary.ts` |
 | Consejos, Plan B, bingo, maleta, diccionario | `src/data/trip.ts` |
+| Pendientes antes de salir | `src/data/todos.ts` |
+| Lugares de Buenos Aires | `src/data/places.ts` y su dibujo en `src/assets/places/` |
+| Colores, letra y relieve de cada estilo | `src/styles.css` (base y Nórdico), `src/themes.css` |
 | Animales, píldoras, vídeos | `src/data/animals.ts`, `pills.ts`, `videos.ts` |
 | Reglas de los juegos | `src/lib/engine.ts` |
-| Fuentes y dudas | `docs/fuentes-animales.md`, `docs/fuentes-viaje.md` |
+| Fuentes y dudas | `docs/fuentes-animales.md`, `docs/fuentes-lugares.md`, `docs/fuentes-viaje.md` |
 | Láminas originales | `art/` |
 
 El repositorio es público: no guardéis localizadores, PIN, direcciones exactas ni teléfonos de particulares.

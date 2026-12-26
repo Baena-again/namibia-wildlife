@@ -31,6 +31,31 @@ export type Animal = BaseAnimal & {
   colours: Colour[];
 };
 
+/** What lessons, silhouettes and the guide need, be it an animal or a landmark. */
+export type Card = Pick<Animal, "id" | "commonName" | "home" | "num" | "see" | "distinguish" | "funFacts" | "sizeClass"> & {
+  kind: Kind | "lugar";
+  difficulty?: Difficulty;
+  /** Extra words the search should match. */
+  also: string;
+};
+
+export type Place = {
+  id: string;
+  name: string;
+  barrio: string;
+  year: string;
+  author: string;
+  description: string;
+  /** One detail to look for on site. */
+  look: string;
+  facts: string[];
+  measure: string;
+  visit: string;
+  when: string;
+  lat: number;
+  lon: number;
+};
+
 export type Zone = {
   id: ZoneId;
   name: string;

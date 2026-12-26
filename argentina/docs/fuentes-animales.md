@@ -568,3 +568,33 @@ Sin confirmar o en conflicto:
 - Frecuencia en conflicto: las autoridades del parque los calificaron de poco frecuentes en El Chaltén (2024), pero otra nota, leída solo en un resumen de búsqueda, presenta Los Glaciares como el área protegida con más avistamientos.
 - No encontré protocolo oficial propio del Parque Nacional Iguazú; el consejo procede de Los Glaciares y Panthera.
 - El contraste con el yaguareté moteado no se contrastó con una fuente específica.
+
+## Revisión independiente: Fichas y parecidos
+
+26 de diciembre de 2026. 91 comprobaciones: 66 confirmadas, 14 imprecisas, 10 sin fuente fiable, 1 erróneas. Lo no confirmado se corrigió, se suavizó o se quitó:
+
+- **black-horned-capuchin**, funFacts[0] (impreciso): Usa herramientas para abrir frutos secos y llegar a las larvas, y los jóvenes aprenden mirando a los adultos <https://sedici.unlp.edu.ar/handle/10915/164150>
+- **broad-snouted-caiman**, size.weight (sin fuente fiable): 23-65 kg en cautividad; macho grande unos 80 kg (solo hallado en Wikipedia) <https://en.wikipedia.org/wiki/Broad-snouted_caiman>
+- **broad-snouted-caiman**, funFacts[1] (sin fuente fiable): También come fruta y se cree que ayuda a dispersar semillas (solo hallado en Wikipedia, que duda si es conducta natural) <https://animaldiversity.org/accounts/Caiman_latirostris/>
+- **jaguar**, funFacts[0] (impreciso): Media de 84 en 2024 frente a unos 40 al inicio: cifras correctas, pero omite el margen (64-110) y que supuso un ligero descenso <https://unidosporelyaguarete.vidasilvestre.org.ar/en/materials/new-populations-results-warns-of-slight-decline-in-jaguar-population-in-the-atlantic-forest/>
+- **hilaires-turtle**, size.weight (sin fuente fiable): Unos 5 kg (solo hallado en Wikipedia) <https://en.wikipedia.org/wiki/Phrynops_hilarii>
+- **black-and-white-tegu**, size.weight (sin fuente fiable): Hembras 2,5-7 kg; hasta 8 kg (solo hallado en Wikipedia) <https://en.wikipedia.org/wiki/Argentine_black_and_white_tegu>
+- **capybara**, funFacts[0] (impreciso): Puede bucear hasta 10 minutos (lo dice el SIB, pero ADW y el zoo de San Diego dan 5) <https://animals.sandiegozoo.org/animals/capybara>
+- **south-andean-huemul**, spottingTips (impreciso): Mejor «sobre todo al amanecer y al anochecer»: Parques Nacionales lo describe como de hábitos diurnos <https://www.argentina.gob.ar/node/154207>
+- **toco-toucan**, size (impreciso): Pico 16-21 cm, 592-760 g: el rango de Birds of the World para la subespecie de Misiones es más amplio <https://birdsoftheworld.org/bow/historic/nb/toctou1/1.0/appearance>
+- **plush-crested-jay**, march (sin fuente fiable): Grupos de 8 a 15 aves en otoño e invierno (solo en Wikipedia, sin citas suficientes) <https://birdsoftheworld.org/bow/historic/nb/plcjay1/1.0/behavior>
+- **plush-crested-jay**, funFacts[0] (sin fuente fiable): Cría en equipo con ayudantes (solo en Wikipedia; Birds of the World dice que hay poca información sobre su cría) <https://birdsoftheworld.org/bow/historic/nb/plcjay1/1.0/breeding>
+- **plush-crested-jay**, funFacts[1] (sin fuente fiable): Sigue a las hormigas hasta el hormiguero (solo en Wikipedia) <https://birdsoftheworld.org/bow/species/plcjay1/cur/introduction>
+- **rufous-hornero**, size (impreciso): 18-20 cm y 31-58 g: SIB da 21-22 cm y la revisión científica 40-70 g <https://journal.afonet.org/vol95/iss4/art2/>
+- **rufous-hornero**, funFacts[0] (impreciso): Un estudio con más de 12.000 fotos apunta a una causa genética: los autores dejaban abierto que fuera genética o cultural, y un estudio posterior vio influencia de las estructuras junto al nido <https://doi.org/10.1111/ibi.70064>
+- **monk-parakeet**, funFacts[0] (impreciso): Es el único loro que construye su nido con ramitas (lo dice la web de la Ciudad, pero hay otra especie, Myiopsitta luchsi) <https://birdsoftheworld.org/bow/species/monpar/cur/introduction>
+- **monk-parakeet**, size.weight (impreciso): 95-120 g: ADW da una media de 81,7 g <https://animaldiversity.org/accounts/Myiopsitta_monachus/>
+- **southern-lapwing**, size.weight (impreciso): 250-425 g: Birds of the World da medias de 266 g (machos) y 257 g (hembras); el resto, solo en Wikipedia <https://birdsoftheworld.org/bow/historic/nb/soulap1/1.0/appearance>
+- **southern-lapwing**, funFacts[1] (sin fuente fiable): Se pasea por campos de fútbol durante partidos televisados (sin fuente encontrada) <https://birdsoftheworld.org/bow/species/soulap1/cur/introduction>
+- **upland-goose**, size.weight (sin fuente fiable): 2,7-3,6 kg (solo hallado en Wikipedia y webs de viajes) <https://www.wikipedia.org/wiki/Upland_goose>
+- **lesser-rhea**, size.weight (impreciso): 15-28,6 kg: ADW da 15-25 kg; el máximo solo está en Wikipedia <https://animaldiversity.org/accounts/Pterocnemia_pennata/>
+- **lesser-rhea**, funFacts[1] (impreciso): Darwin buscó sin éxito el ave en 1833 hasta descubrir que la tripulación acababa de comerse una: él mismo cuenta que la vio, la tomó por un ñandú joven y se cocinó antes de que cayera en la cuenta <https://www.gutenberg.org/cache/epub/944/pg944.txt>
+- **black-chested-buzzard-eagle**, size (impreciso): 2,1 kg (macho) - 2,75 kg (hembra) y 62-76 cm: Peregrine Fund da un rango más amplio de peso y 62-69 cm <https://www.peregrinefund.org/explore-raptors-species/hawks/black-chested-buzzard-eagle>
+- **black-chested-buzzard-eagle**, funFacts[1] (sin fuente fiable): Tarda cuatro o cinco años en lucir el plumaje adulto (solo hallado en un foro, en resultado de búsqueda) <https://birdsoftheworld.org/bow/species/bcbeag1/cur/introduction>
+- **magellanic-woodpecker**, funFacts[1] (erróneo): Su cráneo grueso tiene almohadillas que amortiguan los impactos del pico: desmentido por un estudio de 2022 <https://doi.org/10.1016/j.cub.2022.05.052>
+- **upland-goose|black-necked-swan**, confusables.diff (impreciso): El cauquén tiene «el pecho barrado»: vale para la hembra y algunos machos, pero muchos machos tienen pecho y vientre blancos <https://argentina.gob.ar/sites/default/files/informe_aves_por_regional_dgiysa_region_sur.pdf>

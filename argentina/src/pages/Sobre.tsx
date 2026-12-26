@@ -1,23 +1,24 @@
 import { useState } from "react";
-import { animals } from "../data/animals";
+import { cards } from "../data/cards";
 import { art } from "../data/art";
 import { pills, type Pill } from "../data/pills";
-import type { Animal } from "../data/types";
+import type { Card } from "../data/types";
 import { nextPack, options, shuffle } from "../lib/engine";
 import { useStore } from "../lib/store";
 import { go } from "../lib/route";
-import { Confetti, Page, Sticker, useFocusOn } from "../ui";
+import { Scene } from "../Scene";
+import { Page, Sticker, useFocusOn } from "../ui";
 import { PillCard } from "./Hoy";
 
-type Q = { kind: "animal"; a: Animal; opts: Animal[] } | { kind: "pill"; p: Pill };
+type Q = { kind: "animal"; a: Card; opts: Card[] } | { kind: "pill"; p: Pill };
 
 export function Sobre() {
   const s = useStore();
   const make = () => {
-    const pack = nextPack(animals, s.learned);
+    const pack = nextPack(cards, s.learned);
     const done = s.best.pills ?? 0;
     const pill = pills[done % pills.length];
-    const qs: Q[] = [...shuffle(pack).map((a) => ({ kind: "animal" as const, a, opts: options(a, animals, 3) })), { kind: "pill", p: pill }];
+    const qs: Q[] = [...shuffle(pack).map((a) => ({ kind: "animal" as const, a, opts: options(a, cards, 3) })), { kind: "pill", p: pill }];
     return { pack, pill, qs, done };
   };
   const [pack, setPack] = useState(make);
@@ -30,12 +31,13 @@ export function Sobre() {
 
   if (!open)
     return (
-      <Page title="Tu sobre" back="" zone="iguazu">
+      <Page title="Lección" back="" zone={pack.pack[0].home}>
         <button className="pack" onClick={() => setOpen(true)}>
-          <span className="pack-top" /><span className="pack-body"><img src={art["toco-toucan"]} alt="" /><b>Argentina</b><small>3 figuritas y 1 historia</small></span>
-          <span className="sr">Abrir el sobre</span>
+          <Scene zone={pack.pack[0].home} animals={false} />
+          <span className="trio" aria-hidden="true">{pack.pack.map((a) => <img key={a.id} className="shadow" src={art[a.id]} alt="" />)}</span>
+          <b>Tres fichas, una historia</b><small>Empezar</small>
         </button>
-        <p className="center">Toca el sobre para abrirlo</p>
+        <p className="note">Dos minutos. Las que reconozcáis pasan a color en la guía.</p>
       </Page>
     );
 
@@ -45,15 +47,15 @@ export function Sobre() {
   if (step < 3) {
     const a = pack.pack[step];
     return (
-      <Page title={`Figurita ${step + 1} de 3`} back="" zone={a.home}>
+      <Page title={`Ficha ${step + 1} de 3`} back="" zone={a.home}>
         {dots}
         <article className="learn" key={a.id}>
           <div className="learn-art"><img src={art[a.id]} alt={a.commonName} /></div>
           <h2 ref={focus} tabIndex={-1}>{a.commonName}</h2>
-          <p><b>Cómo reconocerlo.</b> {a.distinguish}</p>
+          <p><b>{a.kind === "lugar" ? "En qué fijarse." : "Cómo reconocerlo."}</b> {a.distinguish}</p>
           <p>{a.funFacts[0]}</p>
         </article>
-        <button className="big sticky" onClick={next}>{step < 2 ? "Siguiente figurita" : "Y ahora, una historia"}</button>
+        <button className="big sticky" onClick={next}>{step < 2 ? "Siguiente ficha" : "Y una historia"}</button>
       </Page>
     );
   }
@@ -78,22 +80,21 @@ export function Sobre() {
     return (
       <Page title={`Pregunta ${step - 3} de 4`} back="" zone={isA ? q.a.home : q.p.zone}>
         {dots}
-        {isA && <div className="learn-art"><img src={art[q.a.id]} alt="Animal por adivinar" /></div>}
+        {isA && <div className="learn-art"><img src={art[q.a.id]} alt="Ilustración por reconocer" /></div>}
         <h2 ref={focus} tabIndex={-1}>{isA ? "¿Cómo se llama?" : q.p.quiz.q}</h2>
         <Answers opts={opts} good={good} picked={picked} onPick={choose} />
-        {picked !== null && <button className="big sticky" onClick={() => { if (step === 7) s.record("pills", pack.done + 1); next(); }}>{step < 7 ? "Siguiente" : "Ver mis figuritas"}</button>}
+        {picked !== null && <button className="big sticky" onClick={() => { if (step === 7) s.record("pills", pack.done + 1); next(); }}>{step < 7 ? "Siguiente" : "Ver resultado"}</button>}
       </Page>
     );
   }
   return (
-    <Page title="Sobre terminado" back="" zone="iguazu">
-      {hits === 4 && <Confetti />}
+    <Page title="Lección terminada" back="" zone="iguazu">
       <h2 ref={focus} tabIndex={-1} className="score">{hits} de 4</h2>
-      <p className="center">{hits === 4 ? "¡Sobre perfecto! Las tres ya están a color en tu álbum." : "Las que has acertado ya están a color. Las demás volverán en otro sobre."}</p>
+      <p className="center">{hits === 4 ? "Pleno. Las tres ya están a color en la guía." : "Las que has acertado ya están a color. Las demás volverán en otra lección."}</p>
       <div className="stickers">{pack.pack.map((a) => <Sticker key={a.id} a={a} />)}</div>
       <div className="two">
-        <button className="big" onClick={() => { setPack(make()); setStep(0); setHits(0); setOpen(false); }}>Abrir otro</button>
-        <button className="big alt" onClick={() => go("album")}>Ir al álbum</button>
+        <button className="big" onClick={() => { setPack(make()); setStep(0); setHits(0); setOpen(false); }}>Otra lección</button>
+        <button className="big alt" onClick={() => go("album")}>Ir a la guía</button>
       </div>
     </Page>
   );
@@ -107,7 +108,7 @@ export function Answers({ opts, good, picked, onPick }: { opts: string[]; good: 
           <button key={o} onClick={() => onPick(i)} aria-disabled={picked !== null} data-r={picked === null ? undefined : i === good ? "ok" : i === picked ? "no" : "off"}>{o}</button>
         ))}
       </div>
-      <p className="verdict" role="status">{picked === null ? "" : picked === good ? "¡Eso es!" : `Era ${opts[good]}.`}</p>
+      <p className="verdict" role="status">{picked === null ? "" : picked === good ? "Correcto." : `Era ${opts[good]}.`}</p>
     </>
   );
 }

@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import { animals, animalById } from "../data/animals";
+import { cardById, cards } from "../data/cards";
+import { placeById, places } from "../data/places";
 import { art } from "../data/art";
 import { confusables } from "../data/confusables";
 import { videos } from "../data/videos";
@@ -11,7 +13,7 @@ import { go, today } from "../lib/route";
 import { useStore } from "../lib/store";
 import { sharePostal } from "../lib/postal";
 import { Scene } from "../Scene";
-import { Bar, Confetti, Icon, Page, Sticker, stateOf } from "../ui";
+import { Bar, Icon, Page, Sticker, stateOf } from "../ui";
 import { VideoCard } from "./Viaje";
 
 export function Album() {
@@ -19,26 +21,31 @@ export function Album() {
   const [q, setQ] = useState("");
   const [only, setOnly] = useState<"todas" | "new" | "learned" | "seen">("todas");
   const st = (id: string) => stateOf(s.seen[id]?.seen ?? false, isLearned(s.learned, id));
-  const list = useMemo(() => search(animals, q), [q]).filter((a) => only === "todas" || st(a.id) === only);
+  const list = useMemo(() => search(cards, q), [q]).filter((a) => only === "todas" || st(a.id) === only);
   return (
     <main className="page album">
-      <header className="bar"><h1>Álbum</h1><button className="round" onClick={() => go("identificar")} aria-label="¿Qué estoy viendo?"><Icon name="eye" /></button></header>
+      <header className="bar"><h1>Guía de campo</h1><button className="round" onClick={() => go("identificar")} aria-label="¿Qué estoy viendo?"><Icon name="eye" /></button></header>
       <div className="tools">
-        <label className="search"><Icon name="search" /><span className="sr">Buscar animal</span><input id="q" type="search" placeholder="Buscar en español, inglés o latín" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+        <label className="search"><Icon name="search" /><span className="sr">Buscar</span><input id="q" type="search" placeholder="Buscar animal o lugar" value={q} onChange={(e) => setQ(e.target.value)} /></label>
         <div className="chips" role="group" aria-label="Mostrar">
-          {([["todas", "Todas"], ["new", "Nuevas"], ["learned", "Aprendidas"], ["seen", "Vistas"]] as const).map(([k, l]) => <button key={k} aria-pressed={only === k} onClick={() => setOnly(k)}>{l}</button>)}
+          {([["todas", "Todas"], ["new", "Nuevas"], ["learned", "Reconocidas"], ["seen", "Vistas"]] as const).map(([k, l]) => <button key={k} aria-pressed={only === k} onClick={() => setOnly(k)}>{l}</button>)}
         </div>
       </div>
-      {list.length === 0 && <p className="body empty">{q ? `No hay ningún animal que coincida con «${q}».` : "Aún no hay figuritas aquí."}</p>}
+      {list.length === 0 && <p className="body empty">{q ? `No hay nada que coincida con «${q}».` : "Aún no hay fichas aquí."}</p>}
       {zones.map((z) => {
         const mine = list.filter((a) => a.home === z.id);
-        const all = animals.filter((a) => a.home === z.id);
+        const all = cards.filter((a) => a.home === z.id);
         const n = all.filter((a) => s.seen[a.id]?.seen).length;
         return mine.length > 0 && (
           <section key={z.id} className="sheet" data-zone={z.id}>
             <Scene zone={z.id} animals={false} />
             <div className="sheet-head"><h2>{z.name}</h2><p>{z.blurb}</p><Bar value={n} max={all.length} label={`Vistas en ${z.name}`} /><small>{n} de {all.length} vistas</small></div>
-            <div className="stickers">{mine.map((a) => <Sticker key={a.id} a={a} />)}</div>
+            {[mine.filter((a) => a.kind === "lugar"), mine.filter((a) => a.kind !== "lugar")].map((group, i) => group.length > 0 && (
+              <div key={i}>
+                {z.id === "buenos-aires" && <h3>{i ? "Animales" : "Lugares"}</h3>}
+                <div className="stickers">{group.map((a) => <Sticker key={a.id} a={a} />)}</div>
+              </div>
+            ))}
           </section>
         );
       })}
@@ -46,7 +53,7 @@ export function Album() {
   );
 }
 
-const DIFF = { facil: "Fácil de ver", media: "Con suerte", dificil: "Figurita difícil" };
+const DIFF = { facil: "Fácil de ver", media: "Con suerte", dificil: "Muy difícil" };
 
 function Scale({ id }: { id: string }) {
   const a = animalById[id];
@@ -75,7 +82,7 @@ export function AnimalPage({ id }: { id: string }) {
   const a = animalById[id];
   const [party, setParty] = useState(false);
   const [msg, setMsg] = useState("");
-  if (!a) return <Page title="No está en el álbum" back="album"><p>Ese animal no existe en esta edición.</p></Page>;
+  if (!a) return <Page title="No está en la guía" back="album"><p>Ese animal no existe en esta edición.</p></Page>;
   const rec = s.seen[id];
   const seen = rec?.seen ?? false;
   const twins = confusables.filter((c) => c.a === id || c.b === id);
@@ -83,17 +90,16 @@ export function AnimalPage({ id }: { id: string }) {
   const near = (d: number) => animals[(i + d + animals.length) % animals.length];
   return (
     <main className="page animal" data-zone={a.home}>
-      {party && <Confetti />}
-      <header className="bar"><button className="round" onClick={() => history.length > 1 ? history.back() : go("album")} aria-label="Volver"><Icon name="back" /></button><span className="spacer" /><span className="tag">{a.num} de {animals.length}</span></header>
+      <header className="bar"><button className="round" onClick={() => history.length > 1 ? history.back() : go("album")} aria-label="Volver"><Icon name="back" /></button><span className="spacer" /><span className="tag">{zoneById[a.home].short}</span></header>
       <div className={`plate ${party ? "stuck" : ""}`}><img src={art[id]} alt={`Ilustración: ${a.commonName}`} /></div>
       <div className="body">
         <h1>{a.commonName}</h1>
         <p className="latin"><i>{a.scientificName}</i> · {a.commonNameEn}</p>
         <button className={`big stick ${seen ? "on" : ""}`} aria-pressed={seen} onClick={() => { s.toggleSeen(id); setParty(!seen); }}>
-          <Icon name="check" />{seen ? "¡Pegada en el álbum!" : "¡Lo he visto!"}
+          <Icon name="check" />{seen ? "Avistado" : "Marcar avistamiento"}
         </button>
         {seen && <p className="when">{rec?.seenAt && new Date(rec.seenAt).toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" })}
-          <button className="link" onClick={async () => setMsg(await sharePostal([a]))}><Icon name="share" size={18} />Enviar postal</button></p>}
+          <button className="link" onClick={async () => setMsg(await sharePostal([cardById[id]]))}><Icon name="share" size={18} />Compartir lámina</button></p>}
         <p role="status">{msg}</p>
         <p className="lead">{a.description}</p>
         <section><h2>Cómo reconocerlo</h2><p>{a.distinguish}</p></section>
@@ -105,11 +111,40 @@ export function AnimalPage({ id }: { id: string }) {
           const o = animalById[c.a === id ? c.b : c.a];
           return <button key={o.id} className="twin" onClick={() => go(`animal/${o.id}`)}><img src={art[o.id]} alt="" /><span><b>{o.commonName}</b>{c.diff}</span></button>;
         })}</section>}
-        <section><h2>Para contar en la cena</h2><ul>{a.funFacts.map((f) => <li key={f}>{f}</li>)}</ul></section>
+        <section><h2>Curiosidades</h2><ul>{a.funFacts.map((f) => <li key={f}>{f}</li>)}</ul></section>
         {videos.filter((v) => v.animalIds.includes(id)).map((v) => <VideoCard key={v.id} v={v} />)}
-        <nav className="two" aria-label="Más figuritas">
+        <nav className="two" aria-label="Más especies">
           <button className="row" onClick={() => go(`animal/${near(-1).id}`)}><small>Anterior</small><b>{near(-1).commonName}</b></button>
           <button className="row" onClick={() => go(`animal/${near(1).id}`)}><small>Siguiente</small><b>{near(1).commonName}</b></button>
+        </nav>
+      </div>
+    </main>
+  );
+}
+
+export function PlacePage({ id }: { id: string }) {
+  const s = useStore();
+  const p = placeById[id];
+  if (!p) return <Page title="No está en la guía" back="album"><p>Ese lugar no existe en esta edición.</p></Page>;
+  const seen = s.seen[id]?.seen ?? false;
+  const near = (d: number) => places[(places.indexOf(p) + d + places.length) % places.length];
+  return (
+    <main className="page animal" data-zone="buenos-aires">
+      <header className="bar"><button className="round" onClick={() => history.length > 1 ? history.back() : go("album")} aria-label="Volver"><Icon name="back" /></button><span className="spacer" /><span className="tag">{p.barrio}</span></header>
+      <div className="plate"><img src={art[id]} alt={`Dibujo: ${p.name}`} /></div>
+      <div className="body">
+        <h1>{p.name}</h1>
+        <p className="latin">{p.year}, {p.author}</p>
+        <button className={`big stick ${seen ? "on" : ""}`} aria-pressed={seen} onClick={() => s.toggleSeen(id)}><Icon name="check" />{seen ? "Visitado" : "Marcar como visitado"}</button>
+        <p className="lead">{p.description}</p>
+        <section className="field-tip"><h2>En qué fijarse</h2><p>{p.look}</p></section>
+        <section><h2>Visita</h2><p>{p.visit}</p><p>{p.when}</p>
+          <p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name}, Buenos Aires`)}`} target="_blank" rel="noreferrer">Abrir en Maps</a></p></section>
+        <section><h2>Lo que no se ve</h2><ul>{p.facts.map((f) => <li key={f}>{f}</li>)}</ul></section>
+        <dl className="facts"><div><dt>Medida</dt><dd>{p.measure}</dd></div><div><dt>Barrio</dt><dd>{p.barrio}</dd></div></dl>
+        <nav className="two" aria-label="Más lugares">
+          <button className="row" onClick={() => go(`lugar/${near(-1).id}`)}><small>Anterior</small><b>{near(-1).name}</b></button>
+          <button className="row" onClick={() => go(`lugar/${near(1).id}`)}><small>Siguiente</small><b>{near(1).name}</b></button>
         </nav>
       </div>
     </main>
@@ -144,7 +179,7 @@ export function Identificar() {
       {(zone || kind) && <>
         <h2 aria-live="polite">{res.length === 1 ? "Solo puede ser este" : `${res.length} candidatos`}</h2>
         <div className="picks results">{res.map((a) => <button key={a.id} className="pick" onClick={() => go(`animal/${a.id}`)}><img src={art[a.id]} alt="" />{a.commonName}</button>)}</div>
-        <p className="note">Si ninguno encaja, puede ser uno de los muchos que no están en este álbum.</p>
+        <p className="note">Si ninguno encaja, puede ser uno de los muchos que no están en esta guía.</p>
       </>}
     </Page>
   );

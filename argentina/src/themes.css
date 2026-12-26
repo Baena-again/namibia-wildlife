@@ -1,0 +1,37 @@
+/* Explorador: the look of the Namibia guide. Ivory paper, terracotta ink, Garamond and engraved capitals. */
+[data-style="explorador"] {
+  --ink: #2b261d; --paper: #fbf4ea; --card: #fffaf2; --line: #6f5c4340; --muted: #6a5842; --note: #f0dcb8; --edge: #6f5c4370;
+  --show: "Cinzel", "EB Garamond", serif; --text: "EB Garamond", Georgia, serif; --w: 600; --track: .01em; --tight: 0;
+  --round: 2px; --frame: 2px; --veil: #fbf4eaee; --veil0: #fbf4ea00; --ok: #5a6238; --no: #92422d; --p1: #e6cdb8; --p2: #d5d5b9;
+}
+[data-style="explorador"] :is([data-zone], .page) { --deep: #92422d; --soft: #f1e5d2; --mid: #b0543b; }
+[data-style="explorador"] [data-zone="iguazu"] { --soft: #e9e6cd; } [data-style="explorador"] [data-zone="patagonia"] { --soft: #e6e4da; }
+[data-style="explorador"] [data-zone="iguazu"] { --relief: url(./assets/explorer-iguazu.webp); }
+[data-style="explorador"] [data-zone="buenos-aires"] { --relief: url(./assets/explorer-buenos-aires.webp); }
+[data-style="explorador"] [data-zone="patagonia"] { --relief: url(./assets/explorer-patagonia.webp); }
+[data-style="explorador"] body { font-size: 19px; line-height: 1.45; }
+[data-style="explorador"] :is(.hero, .plate, .learn-art, .star, .sheet .scene, .game, .poster, .field-tip, .zone-card) { box-shadow: inset 0 0 0 1px #6f5c4355, inset 0 0 0 5px var(--soft), inset 0 0 0 6px #6f5c4355; }
+[data-style="explorador"] .sticker .art { box-shadow: inset 0 0 0 1px #6f5c4355; } [data-style="explorador"] .sticker.new img { filter: grayscale(1) sepia(.6) contrast(.85); opacity: .55; }
+[data-style="explorador"] :is(h1, h2, .slide-name) { font-size-adjust: .47; } [data-style="explorador"] .slide-name small { font: 500 18px/1.35 var(--text); }
+[data-style="explorador"] :is(.row b, .pill summary, .sticker .name, .twin b, .words dt, .pick, .game b, .verdict, .duel b, .pack-cta b, .star b) { font-family: "EB Garamond", serif; font-weight: 600; } [data-style="explorador"] .sticker .name { font-size: 19px; } [data-style="explorador"] :is(.row b, .pill summary) { font-size: 24px; }
+[data-style="explorador"] :is(.tabs a, small, .note, .by, .when, .row span, .latin, .task small, .chips button, .seg button) { font-size: 16.5px; } [data-style="explorador"] .tabs a { font-size: 15px; } [data-style="explorador"] :is(.latin i, .words i) { font-family: "EB Garamond", serif; font-style: italic; font-size: 20px; }
+
+/* Atlas: night relief, white serif, long shadows. */
+[data-style="atlas"] {
+  color-scheme: dark;
+  --ink: #f1efe8; --paper: #0f1517; --card: #1b2326; --line: #ffffff24; --muted: #aab3b4; --note: #40351c; --edge: #ffffff40; --on: #0f1517;
+  --show: Unna, "Times New Roman", serif; --text: "Schibsted Grotesk Variable", sans-serif; --w: 400; --track: 0; --tight: -.01em;
+  --round: 4px; --frame: 4px; --veil: #000b; --veil0: #0000; --ok: #2f6b4f; --no: #8d3a35; --p1: #47202a; --p2: #10304a;
+}
+[data-style="atlas"] :is([data-zone], .page) { --deep: #e0c08a; --soft: #1a2426; --mid: #e0c08a; }
+[data-style="atlas"] [data-zone="iguazu"] { --soft: #14302a; --relief: url(./assets/atlas-iguazu.webp); }
+[data-style="atlas"] [data-zone="buenos-aires"] { --soft: #35202a; --relief: url(./assets/atlas-buenos-aires.webp); }
+[data-style="atlas"] [data-zone="patagonia"] { --soft: #15293a; --relief: url(./assets/atlas-patagonia.webp); }
+[data-style="atlas"] :is(.hero-text h1, .slide-name) { color: #fff; } 
+[data-style="atlas"] .hero:not(.carousel) .hero-text h1 { font-size: clamp(42px, 12.4vw, 66px); line-height: .95; } [data-style="atlas"] .slide-name { font-size: clamp(50px, 15vw, 76px); }
+[data-style="atlas"] .animal h1 { font-size: 50px; line-height: .95; } [data-style="atlas"] h2 { font-size: 30px; } [data-style="atlas"] :is(.row b, .pill summary) { font-size: 25px; } [data-style="atlas"] .sticker .name { font-size: 20px; } [data-style="atlas"] .bar h1 { font-size: 32px; }
+[data-style="atlas"] .lead-animal { filter: drop-shadow(0 14px 16px #0009); }
+[data-style="atlas"] .shadow { filter: brightness(0) invert(.92); } [data-style="atlas"] .pack .trio img { filter: brightness(0) invert(.95); } @media (prefers-reduced-motion: no-preference) { [data-style="atlas"] .reveal { animation-name: dawn; } } @keyframes dawn { from { filter: brightness(3) grayscale(1); } }
+[data-style="atlas"] .sticker.new img { opacity: .42; } [data-style="atlas"] .scale { color: var(--mid); }
+[data-style="atlas"] .poster > .icon { background: #fff; fill: #0f1517; } [data-style="atlas"] :is(.field input, .field textarea, .names input) { background: var(--card); border-color: #ffffff59; }
+[data-style="atlas"] .map img { filter: brightness(.86) sepia(.15); } [data-style="atlas"] .pin { color: #0f1517; } [data-style="atlas"] .swatches button { box-shadow: inset 0 0 0 1px #ffffff80; } [data-style="atlas"] .update-toast { background: #f1efe8; color: #0f1517; }
