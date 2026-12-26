@@ -63,3 +63,7 @@ be lost.
 ## Design spec
 
 See [`docs/specs/2026-06-21-namibia-wildlife-design.md`](docs/specs/2026-06-21-namibia-wildlife-design.md).
+
+## Álbum Argentina
+
+This repository also holds a second, independent app for the Argentina trip, published under `/namibia-wildlife/argentina/`. See [argentina/README.md](argentina/README.md).

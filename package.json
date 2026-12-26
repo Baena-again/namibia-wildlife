@@ -6,12 +6,16 @@
   "description": "Offline-first naturalist field guide for a trip to Namibia",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --config vite.argentina.config.ts",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "dev:argentina": "vite --config vite.argentina.config.ts",
+    "e2e:argentina": "node argentina/e2e/run.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/chivo": "^6.0.0",
+    "@fontsource-variable/sansita-swashed": "^6.0.0",
     "@fontsource/cinzel": "^5.1.0",
     "@fontsource/eb-garamond": "^5.1.0",
     "react": "^18.3.1",

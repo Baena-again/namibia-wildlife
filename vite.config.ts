@@ -36,6 +36,8 @@ export default defineConfig({
       workbox: {
         // Precache the whole app + bundled animal images & fonts → full offline.
         globPatterns: ["**/*.{js,css,html,svg,png,jpg,jpeg,webp,woff,woff2}"],
+        // The Argentina app lives under this scope with its own service worker.
+        navigateFallbackDenylist: [/^\/namibia-wildlife\/argentina/],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
       },
     }),
