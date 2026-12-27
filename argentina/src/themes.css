@@ -45,5 +45,10 @@
 /* Painted landscapes */
 .scene .paint { display: none; } [data-style="explorador"] .scene .paint { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; } [data-style="explorador"] .has-paint .land { display: none; }
 [data-style="explorador"] .hero .scene .paint { object-position: 50% 100%; }
-[data-style="explorador"] .has-paint .lead-animal::before { left: 0; right: 4%; bottom: -7px; height: 18px; background: radial-gradient(closest-side, #2b1a10a6, #2b1a1000); }
+[data-style="explorador"] .has-paint .lead-animal::before { left: 0; right: 4%; bottom: -8px; height: 30px; background: radial-gradient(closest-side, #2b1a108c, #2b1a1000); } [data-style="explorador"] .has-paint .lead-animal.tall::before { left: -3%; right: -3%; height: 16px; }
 @media (max-width: 719px) { [data-style="explorador"] .hero:not(.carousel) { height: min(64vh, 545px); } }
+[data-style="explorador"] .has-paint .lead-animal.tall { right: auto; left: 6cqw; } [data-style="explorador"] .has-paint .lead-animal.tall img { max-width: 88cqw; }
+@media (min-width: 720px) {
+  [data-style="explorador"] .hero:not(.carousel) { width: 460px; height: 640px; margin-inline: auto; } [data-style="explorador"] .hero:not(.carousel) .hero-text { padding-inline: 20px; }
+  [data-style="explorador"] .hero.carousel { max-width: 1280px; height: 640px; margin-inline: auto; } [data-style="explorador"] .slide-name { top: 24px; font-size: clamp(30px, 3.4vw, 44px); }
+}
