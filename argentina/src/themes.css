@@ -41,3 +41,9 @@
 [data-style="atlas"] .scene[data-zone="buenos-aires"] { --sky: #1b1420; --sky2: #7a4650; --far: #3b2a3a; --rockl: #5a4149; --rockd: #3a2a35; --snow: #f3cf8e; --snowd: #e2ae66; --m1: #2c3b36; --m2: #1a2826; --water: #33485a; --g1: #4a3a40; --g2: #33282e; }
 [data-style="explorador"] .map { --rockl: #c9a983; --rockd: #7d5a3c; --snow: #fdf6e8; --m1: #9b9c66; --m2: #74764a; --water: #d3d8c4; --far: #f1e7d3; --g1: #e3c793; }
 [data-style="atlas"] .map { --rockl: #8c8f98; --rockd: #4a5260; --snow: #eef3f5; --m1: #7fa58f; --m2: #8fb59d; --water: #10222c; --far: #3a4a4e; --g1: #55705f; }
+
+/* Painted landscapes */
+.scene .paint { display: none; } [data-style="explorador"] .scene .paint { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; } [data-style="explorador"] .has-paint .land { display: none; }
+[data-style="explorador"] .hero .scene .paint { object-position: 50% 100%; }
+[data-style="explorador"] .has-paint .lead-animal::before { left: 0; right: 4%; bottom: -7px; height: 18px; background: radial-gradient(closest-side, #2b1a10a6, #2b1a1000); }
+@media (max-width: 719px) { [data-style="explorador"] .hero:not(.carousel) { height: min(64vh, 545px); } }
