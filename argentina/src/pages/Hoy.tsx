@@ -40,7 +40,7 @@ export function Hoy() {
   const [msg, setMsg] = useState("");
 
   if (day) {
-    const star = cardById[day.lead ?? (day.placeIds ?? day.animalIds)[0]];
+    const star = cardById[day.lead ?? (day.placeIds ?? day.animalIds)[0]] as (typeof cards)[number] | undefined;
     const cast = [...(day.placeIds ?? []), ...day.animalIds].map((id) => cardById[id]);
     return (
       <main className="page home" data-zone={day.zone}>
@@ -49,7 +49,7 @@ export function Hoy() {
           <div className="hero-text"><p className="cap">{day.label}, día {day.dayNumber} de {days.length}</p><h1>{day.title}</h1></div>
         </section>
         <div className="body">
-          <button className="specimen" onClick={() => go(`${star.kind === "lugar" ? "lugar" : "animal"}/${star.id}`)}><img src={art[star.id]} alt="" /><span>{star.commonName}</span></button>
+          {star && <button className="specimen" onClick={() => go(`${star.kind === "lugar" ? "lugar" : "animal"}/${star.id}`)}><img src={art[star.id]} alt="" /><span>{star.commonName}</span></button>}
           <p className="lead">{day.summary}</p>
           <div className="quick">
             <button onClick={() => go("identificar")}><Icon name="eye" />¿Qué estoy viendo?</button>
@@ -215,7 +215,7 @@ export function Apuesta() {
         <section key={n} className="bet">
           <h2>{names[n]}</h2>
           {sealed ? (
-            <><div className="stickers">{picks[n].map((id) => <Sticker key={id} a={animals.find((a) => a.id === id)!} />)}</div><p className="pts"><b>{pts[n]}</b> {pts[n] === 1 ? "punto" : "puntos"}</p></>
+            <><div className="stickers three">{picks[n].map((id) => <Sticker key={id} a={animals.find((a) => a.id === id)!} />)}</div><p className="pts"><b>{pts[n]}</b> {pts[n] === 1 ? "punto" : "puntos"}</p></>
           ) : picks[n].length === 3 ? <p>Apuesta sellada. Se verá cuando elijáis los dos.</p>
             : <button className="big" onClick={() => setWho(n)}>Elegir en secreto</button>}
         </section>

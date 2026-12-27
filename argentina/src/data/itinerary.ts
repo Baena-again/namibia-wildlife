@@ -18,6 +18,7 @@ export type Day = {
   sunset?: string;
   moon?: number;
   /** Who stands on the opening landscape, when it is not the first of the day. */
+  /** Card on the day's plate; "" for none. */
   lead?: string;
   /** Landmarks, in Buenos Aires. */
   placeIds?: string[];
@@ -112,6 +113,7 @@ export const days: Day[] = [
     plan: [{ time: "Todo el día", text: "Boda. Un vaso de agua entre brindis." }],
     lodging: { name: "Apartamento en Palermo Soho" },
     sunrise: "06:57", sunset: "19:05", moon: 97,
+    lead: "",
     animalIds: ["rufous-hornero", "monk-parakeet", "great-kiskadee"],
   },
   {

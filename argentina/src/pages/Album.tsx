@@ -61,9 +61,10 @@ function Scale({ id }: { id: string }) {
   // Pixels per cm chosen so that the bigger of the two fills the drawing.
   const ref = small ? { w: 9, h: 22 } : { w: 55, h: 170 };
   const k = Math.min(300 / (a.imgCm + ref.w + a.imgCm * 0.15), 150 / Math.max(ref.h, a.imgCm * 0.9));
+  const top = Math.max(0, 160 - Math.max(ref.h * k, a.imgCm * k) - 8);
   return (
     <figure className="scale">
-      <svg viewBox="0 0 320 170" role="img" aria-label={`${a.commonName} comparado con ${small ? "un mate" : "una persona de 1,70 m"}`}>
+      <svg viewBox={`0 ${top} 320 ${170 - top}`} role="img" aria-label={`${a.commonName} comparado con ${small ? "un mate" : "una persona de 1,70 m"}`}>
         <path d="M0 160h320" stroke="currentColor" strokeWidth="2" />
         <g transform={`translate(${14} ${160 - ref.h * k}) scale(${(ref.h * k) / (small ? 110 : 170)})`} fill="currentColor">
           {small
@@ -91,10 +92,10 @@ export function AnimalPage({ id }: { id: string }) {
   return (
     <main className="page animal" data-zone={a.home}>
       <header className="bar"><button className="round" onClick={() => history.length > 1 ? history.back() : go("album")} aria-label="Volver"><Icon name="back" /></button><span className="spacer" /><span className="tag">{zoneById[a.home].short}</span></header>
-      <div className={`plate ${party ? "stuck" : ""}`}><img src={art[id]} alt={`Ilustración: ${a.commonName}`} /></div>
+      <div className={`plate fit ${party ? "stuck" : ""}`}><img src={art[id]} alt={`Ilustración: ${a.commonName}`} /></div>
       <div className="body">
         <h1>{a.commonName}</h1>
-        <p className="latin"><i>{a.scientificName}</i> · {a.commonNameEn}</p>
+        <p className="latin"><i>{a.scientificName}</i>{a.commonNameEn.toLowerCase() !== a.commonName.toLowerCase() && <span> · {a.commonNameEn}</span>}</p>
         <button className={`big stick ${seen ? "on" : ""}`} aria-pressed={seen} onClick={() => { s.toggleSeen(id); setParty(!seen); }}>
           <Icon name="check" />{seen ? "Avistado" : "Marcar avistamiento"}
         </button>

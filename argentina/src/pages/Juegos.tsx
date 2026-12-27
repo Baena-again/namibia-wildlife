@@ -19,7 +19,7 @@ const GAMES = [
   { to: "mano-a-mano", name: "Mano a mano", text: "Dos personas, un móvil en la mesa. Gana quien llegue a 5.", img: "monk-parakeet", z: "buenos-aires" },
   { to: "parecidos", name: "Parecidos", text: "Los rasgos que separan a las especies que se confunden.", img: "culpeo-fox", z: "patagonia", best: "de 8" },
   { to: "peso", name: "¿Quién pesa más?", text: "Sigue la racha hasta que falles.", img: "lowland-tapir", z: "iguazu", best: "seguidas" },
-  { to: "trivia", name: "Historia", text: "Ocho preguntas de historia sobre las tres etapas.", img: "obelisco", z: "buenos-aires", best: "de 8" },
+  { to: "trivia", name: "Historia", text: "Ocho preguntas de historia sobre las tres etapas.", img: "congreso", z: "buenos-aires", best: "de 8" },
   { to: "bingo", name: "Bingo", text: "Un cartón por etapa, para jugar allí.", img: "guanaco", z: "patagonia" },
 ];
 

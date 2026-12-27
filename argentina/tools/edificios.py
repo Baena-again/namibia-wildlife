@@ -6,8 +6,8 @@ from PIL import Image
 SPEC={
 'obelisco':dict(foot=.893,walls=(.28,.70),xs=.62),'casa-rosada':dict(foot=0.979,walls=(0.0308,0.9700)),'teatro-colon':dict(foot=0.978,walls=(0.0424,0.9545)),
 'palacio-barolo':dict(foot=0.9812,walls=(0.0626,0.9287)),'congreso':dict(foot=.938,walls=(.04,.962)),'cementerio-recoleta':dict(foot=0.961,walls=(0.0393,0.9607)),
-'ateneo-grand-splendid':dict(solid=1,crop=(.07,.075,.93,.885)),'floralis-generica':dict(foot=.925,crop=(.05,0,.95,1),holes=1,leaves=1),
-'planetario':dict(foot=.912,crop=(.04,0,.955,1),holes=1,leaves=1),'puente-de-la-mujer':dict(foot=.90,crop=(.04,0,.96,1),cables=1,deck=.655),
+'ateneo-grand-splendid':dict(solid=1,crop=(.07,.075,.93,.885)),'floralis-generica':dict(foot=.925,crop=(.05,0,.95,1),holes=1,leaves=1,fade=.09),
+'planetario':dict(foot=.912,crop=(.04,0,.955,1),holes=1,leaves=1,fade=.08),'puente-de-la-mujer':dict(foot=.90,crop=(.04,0,.96,1),cables=1,deck=.655,fade=.09),
 'malba':dict(foot=.922,walls=(.026,.976)),'caminito':dict()}
 src,dst=sys.argv[1:3];os.makedirs(dst,exist_ok=True)
 EL=lambda r:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1))
@@ -60,6 +60,9 @@ for n,q in SPEC.items():
             solid=cv2.morphologyEx(((dk>9)|(D>7)).astype(np.uint8),cv2.MORPH_OPEN,EL(3));solid[:int(h*.50)]=0
             solid=cv2.GaussianBlur(cv2.dilate(solid,EL(2)).astype(np.float32),(0,0),.8);sky=sky*(1-solid);line=np.clip((dk-1.5)/20,0,1)
             a=a*(1-sky)+np.minimum(a,1)*0+sky*line;g=np.array([120,118,116],np.float32);sk=sky[...,None];col=col*(1-sk)+g*sk
+    if q.get('fade'):
+        cx0,_,cx1,_=q['crop'];u=np.arange(w)/w;f=np.clip(np.minimum(u-cx0,cx1-u)/q['fade'],0,1);a=a*(f*f*(3-2*f))[None].astype(np.float32)
+        if n=='puente-de-la-mujer': v=np.clip((foot/h-np.arange(h)/h)/.07,0,1);a=a*(v*v*(3-2*v))[:,None].astype(np.float32)
     x0,y0,x1,y1=q.get('crop',(0,0,1,1));o=np.dstack([col[...,::-1],a*255]).clip(0,255).astype(np.uint8)[int(h*y0):min(foot,int(h*y1)),int(w*x0):int(w*x1)]
     Y=np.flatnonzero((o[...,3]>20).any(1));X=np.flatnonzero((o[...,3]>20).any(0));o=o[Y[0]:Y[-1]+1,X[0]:X[-1]+1]
     i=Image.fromarray(o)

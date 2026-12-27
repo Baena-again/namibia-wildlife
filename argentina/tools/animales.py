@@ -73,6 +73,12 @@ def go(f):
         m=np.zeros((h,w),np.float32)
         for x0,y0,x1,y1 in SPECKS[n]: m[32+y0:32+y1,32+x0:32+x1]=1
         al=al*(1-m*cv2.GaussianBlur(cv2.dilate(((L[...,0]>80)&(D<20)).astype(np.uint8),EL(1)).astype(np.float32),(0,0),.7))
+    # pale scales and feathers taken for paper: close every small hole that is not a gap between legs
+    hp=np.pad((al<.5).astype(np.uint8),1,constant_values=1);cv2.floodFill(hp,None,(0,0),2);k,l,st,ce=cv2.connectedComponentsWithStats((hp[1:-1,1:-1]==1).astype(np.uint8))
+    for i in range(1,k):
+        if st[i,4]<420 and not(np.median(Ds[l==i])<4.5 and ce[i][1]>h*.72): z=cv2.dilate((l==i).astype(np.uint8),EL(2))>0;al[z]=1;col[z]=F[z]
+    # loose ground shadow: soft patches under the feet that hang from nothing solid
+    solid=cv2.dilate(cv2.morphologyEx((al>.9).astype(np.uint8),cv2.MORPH_OPEN,EL(2)),EL(3));low2=np.zeros((h,w),bool);low2[int(h*.85):]=1;al=np.where(low2&(solid==0),0,al)
     al[al<.04]=0;k,l,st,_=cv2.connectedComponentsWithStats((al>.1).astype(np.uint8));m=1+st[1:,4].argmax();al[(l!=m)&(cv2.dilate((l==m).astype(np.uint8),EL(3))==0)]=0
     Y=np.flatnonzero((al>.1).any(1));X=np.flatnonzero((al>.1).any(0));o=np.dstack([col[...,::-1],al*255]).clip(0,255).astype(np.uint8)[Y[0]:Y[-1]+1,X[0]:X[-1]+1]
     Image.fromarray(o).save(f'{dst}/{n}.webp',quality=84,method=6);return n,o.shape,(o.shape[0]/2-r.shape[0],o.shape[1]/2-r.shape[1])

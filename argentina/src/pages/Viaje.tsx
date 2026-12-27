@@ -19,7 +19,7 @@ import { DayFacts, PillCard, Seg, Todo } from "./Hoy";
 
 const zoneNow = (): ZoneId => days.find((d) => d.id === today())?.zone ?? "iguazu";
 
-const MAP_ART = { iguazu: "toco-toucan", "buenos-aires": "obelisco", patagonia: "guanaco" };
+const MAP_ART = { iguazu: "toco-toucan", "buenos-aires": "congreso", patagonia: "guanaco" };
 
 export function Viaje() {
   const [open, setOpen] = useState<ZoneId | null>(null);
@@ -48,7 +48,7 @@ export function Viaje() {
         {/* Same proportions as the picture, so the line keeps its length while it draws itself. */}
         <svg viewBox="0 0 100 150" aria-hidden="true" className="over"><path className="route" pathLength="1" d="M76.5 24.4Q83.5 42.0 64.5 59.6Q60.5 98.0 21.6 120.4" /></svg>
         {zones.map((x, i) => <span key={x.id} className="pin" data-zone={x.id} data-on={open === x.id} style={{ left: `${x.pin[0]}%`, top: `${x.pin[1]}%` }}>{i + 1}</span>)}
-        {zones.map((x) => <span key={x.id} className={`map-label at-${x.id}`} aria-hidden="true"><img src={art[MAP_ART[x.id]]} alt="" />{x.name}</span>)}
+        {zones.map((x) => <span key={x.id} className={`map-label at-${x.id}`} aria-hidden="true"><i><img src={art[MAP_ART[x.id]]} alt="" /></i>{x.name}</span>)}
       </div>
       {z && (
         <section className="zone-card" data-zone={z.id} aria-live="polite">
@@ -128,7 +128,8 @@ export function Pildoras() {
   return (
     <Page title="Historias" back="viaje" zone={z}>
       <Seg value={z} onChange={setZ} />
-      {pills.filter((p) => p.zone === z).map((p, i) => <PillCard key={p.id} id={p.id} open={i === 0} />)}
+      {/* the tab already names the stage */}
+      <div className="no-kicker">{pills.filter((p) => p.zone === z).map((p, i) => <PillCard key={p.id} id={p.id} open={i === 0} />)}</div>
       <button className="big" onClick={() => go("juegos/trivia")}>Ponerse a prueba</button>
     </Page>
   );
@@ -195,7 +196,7 @@ export function Copia() {
   }
   return (
     <Page title="Pasar al otro móvil" back="viaje" intro="Cada móvil guarda su propia guía. Enviad la copia de uno al otro y abridla aquí: se suman, no se borra nada.">
-      <div className="two">
+      <div className="stack">
         <button className="big" onClick={send}><Icon name="share" />Enviar mi copia</button>
         <button className="big alt" onClick={() => file.current?.click()}>Unir una copia</button>
       </div>
