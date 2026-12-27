@@ -4,9 +4,10 @@ import cv2,sys,os,numpy as np
 from PIL import Image
 # flip: mirror it, so the tall tower leaves room for the title · trees: row where the search for tree tops starts; they move up over the walls
 # mast: x0, x1, y1 of a lightning rod to shorten
+# behind: place id, x, top, height, haze: a landmark standing behind the trees
 # seam: (x, y) line where the lower part starts · lift: rows of water or trees removed · foot: rows cut from the ground
 SPEC={'iguazu':dict(seam=[(0,1232),(250,1232),(330,1296),(1024,1296)],lift=205,foot=50),
- 'buenos-aires':dict(flip=1,mast=(860,950,62),trees=790,lift=250,foot=60),
+ 'buenos-aires':dict(flip=1,mast=(860,950,62),trees=790,behind=('obelisco',150,262,560,.24),lift=250,foot=60),
  'patagonia':dict(seam=[(0,1244),(1024,1244)],lift=176,foot=54)}
 H=1600
 src,dst=sys.argv[1:3]
@@ -21,6 +22,10 @@ for z,q in SPEC.items():
     if line is not None:
         up=im[:h-q['lift']];lo=im[q['lift']:];y=np.arange(h-q['lift'])[:,None]
         m=np.clip((y-(line[None]-q['lift'])+14)/28,0,1);m=(m*m*(3-2*m))[...,None].astype(np.float32);im=up*(1-m)+lo*m
+    if q.get('behind'):
+        i,x,y,hh,hz=q['behind'];o=Image.open(f'{dst}/../places/{i}.webp').convert('RGBA');o=o.resize((round(o.width*hh/o.height),hh),Image.LANCZOS)
+        o=np.asarray(o).astype(np.float32);a=o[...,3:]/255;c=o[...,2::-1]*(1-hz)+np.median(im[:80,:80],(0,1))*hz
+        v=im[y:y+hh,x:x+o.shape[1]];v[:]=v*(1-a)+c*a
     if q.get('trees'):
         b,g,r=cv2.split(cv2.GaussianBlur(im,(0,0),1));k=((g-b>38)&(g>r-4)).astype(np.uint8);k[:q['trees']]=0
         k=cv2.morphologyEx(k,cv2.MORPH_OPEN,np.ones((3,3)));n,l,st,_=cv2.connectedComponentsWithStats(k)

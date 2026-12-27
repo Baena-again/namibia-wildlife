@@ -6,7 +6,6 @@ import type { Card } from "../data/types";
 import { nextPack, options, shuffle } from "../lib/engine";
 import { useStore } from "../lib/store";
 import { go } from "../lib/route";
-import { Scene } from "../Scene";
 import { Page, Sticker, useFocusOn } from "../ui";
 import { PillCard } from "./Hoy";
 
@@ -33,8 +32,7 @@ export function Sobre() {
     return (
       <Page title="Lección" back="" zone={pack.pack[0].home}>
         <button className="pack" onClick={() => setOpen(true)}>
-          <Scene zone={pack.pack[0].home} animals={false} />
-          <span className="trio" aria-hidden="true">{pack.pack.map((a) => <img key={a.id} className="shadow" src={art[a.id]} alt="" />)}</span>
+          <span className="trio" aria-hidden="true">{pack.pack.map((a) => <i key={a.id} data-zone={a.home}><img className="shadow" src={art[a.id]} alt="" /></i>)}</span>
           <b>Tres fichas, una historia</b><small>Empezar</small>
         </button>
         <p className="note">Dos minutos. Las que reconozcáis pasan a color en la guía.</p>

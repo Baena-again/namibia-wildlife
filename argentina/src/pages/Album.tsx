@@ -38,7 +38,7 @@ export function Album() {
         const n = all.filter((a) => s.seen[a.id]?.seen).length;
         return mine.length > 0 && (
           <section key={z.id} className="sheet" data-zone={z.id}>
-            <Scene zone={z.id} animals={false} />
+            <Scene zone={z.id} />
             <div className="sheet-head"><h2>{z.name}</h2><p>{z.blurb}</p><Bar value={n} max={all.length} label={`Vistas en ${z.name}`} /><small>{n} de {all.length} vistas</small></div>
             {[mine.filter((a) => a.kind === "lugar"), mine.filter((a) => a.kind !== "lugar")].map((group, i) => group.length > 0 && (
               <div key={i}>

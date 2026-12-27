@@ -40,14 +40,16 @@ export function Hoy() {
   const [msg, setMsg] = useState("");
 
   if (day) {
+    const star = cardById[day.lead ?? (day.placeIds ?? day.animalIds)[0]];
     const cast = [...(day.placeIds ?? []), ...day.animalIds].map((id) => cardById[id]);
     return (
       <main className="page home" data-zone={day.zone}>
         <section className="hero">
-          <Scene zone={day.zone} lead={day.lead ?? (day.placeIds ?? day.animalIds)[0]} />
+          <Scene zone={day.zone} />
           <div className="hero-text"><p className="cap">{day.label}, día {day.dayNumber} de {days.length}</p><h1>{day.title}</h1></div>
         </section>
         <div className="body">
+          <button className="specimen" onClick={() => go(`${star.kind === "lugar" ? "lugar" : "animal"}/${star.id}`)}><img src={art[star.id]} alt="" /><span>{star.commonName}</span></button>
           <p className="lead">{day.summary}</p>
           <div className="quick">
             <button onClick={() => go("identificar")}><Icon name="eye" />¿Qué estoy viendo?</button>
@@ -93,7 +95,7 @@ export function Hoy() {
         ) : (
           <button className="pack-cta" onClick={() => go("sobre")}>
             <span><b>Lección de hoy</b>Tres fichas, una historia y cuatro preguntas. Dos minutos.</span>
-            <span className="trio" aria-hidden="true">{nextPack(cards, s.learned).map((a) => <img key={a.id} src={art[a.id]} alt="" />)}</span>
+            <span className="trio" aria-hidden="true">{nextPack(cards, s.learned).map((a) => <i key={a.id} data-zone={a.home}><img src={art[a.id]} alt="" /></i>)}</span>
           </button>
         )}
         {!over && <Todo limit={3} />}
