@@ -104,7 +104,7 @@ export function VideoCard({ v }: { v: Video }) {
       {on ? (
         <iframe src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1`} title={v.title} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
       ) : (
-        <button className="poster" onClick={() => (navigator.onLine ? setOn(true) : setOffline(true))} aria-label={`Ver vídeo: ${v.title}`}>{v.animalIds[0] ? <img src={art[v.animalIds[0]]} alt="" /> : <Scene zone={v.zone} />}<Icon name="play" size={64} /><span>{time(v.seconds)}</span></button>
+        <button className="poster" onClick={() => (navigator.onLine ? setOn(true) : setOffline(true))} aria-label={`Ver vídeo: ${v.title}`}>{v.animalIds[0] ? <img src={art[v.animalIds[0]]} alt="" /> : <Scene zone={v.zone} view={v.view} />}<Icon name="play" size={64} /><span>{time(v.seconds)}</span></button>
       )}
       <h3>{v.title}</h3><p>{v.why}</p>
       {offline && <p className="alert" role="status">Sin conexión. Guardadlo para cuando haya wifi.</p>}

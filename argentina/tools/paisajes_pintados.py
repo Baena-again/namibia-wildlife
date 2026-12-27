@@ -8,7 +8,8 @@ from PIL import Image
 # seam: (x, y) line where the lower part starts · lift: rows of water or trees removed · foot: rows cut from the ground
 SPEC={'iguazu':dict(seam=[(0,1232),(250,1232),(330,1296),(1024,1296)],lift=205,foot=50),
  'buenos-aires':dict(flip=1,mast=(860,950,62),trees=790,behind=('obelisco',150,262,560,.24),lift=250,foot=60),
- 'patagonia':dict(seam=[(0,1244),(1024,1244)],lift=176,foot=54)}
+ 'patagonia':dict(seam=[(0,1244),(1024,1244)],lift=176,foot=54),
+ 'perito-moreno':dict(foot=170)}
 H=1600
 src,dst=sys.argv[1:3]
 for z,q in SPEC.items():

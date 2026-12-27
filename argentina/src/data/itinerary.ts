@@ -20,6 +20,8 @@ export type Day = {
   /** Who stands on the opening landscape, when it is not the first of the day. */
   /** Card on the day's plate; "" for none. */
   lead?: string;
+  /** Painted landscape for this day when it is not the stage's usual one. */
+  view?: string;
   /** Landmarks, in Buenos Aires. */
   placeIds?: string[];
   animalIds: string[];
@@ -123,6 +125,7 @@ export const days: Day[] = [
     plan: [{ time: "10:00", text: "Límite para dejar el apartamento." }, { time: "14:35", text: "Vuelo Aerolíneas AR1898 desde Aeroparque." }, { time: "17:55", text: "Llegada a El Calafate." }, { time: "18:30", text: "Recoger el coche en el aeropuerto." }],
     lodging: { name: "Hotel Picos del Sur, El Calafate", phone: "+54 2902 493650", query: "Hotel Picos del Sur El Calafate" },
     sunrise: "07:52", sunset: "19:59", moon: 100,
+    view: "perito-moreno",
     animalIds: ["lesser-rhea", "upland-goose", "south-american-grey-fox"],
   },
   {
@@ -132,6 +135,7 @@ export const days: Day[] = [
     plan: [{ time: "07:45", text: "Salida hacia el glaciar, a 80 km, ya con luz. El parque abre a las 08:00." }, { time: "09:00", text: "Pasarelas, sin prisa." }, { time: "14:00", text: "Hacia El Chaltén: 220 km asfaltados desde El Calafate." }, { time: "A mitad", text: "Parada en La Leona." }, { time: "Noche", text: "Mirad el viento y decidid qué caminata va mañana." }],
     lodging: { name: "Hotel Piedras Blancas, El Chaltén", phone: "+54 2962 407791", query: "Hotel Piedras Blancas El Chaltén" },
     sunrise: "07:56", sunset: "20:00", moon: 100,
+    view: "perito-moreno",
     animalIds: ["guanaco", "lesser-rhea", "andean-condor", "south-american-grey-fox", "upland-goose", "black-chested-buzzard-eagle"],
   },
   {

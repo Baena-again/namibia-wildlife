@@ -1,7 +1,7 @@
 import type { ZoneId } from "./types";
 
 /** Titles are ours, short and in Spanish; the channel is credited under each one. */
-export type Video = { id: string; title: string; channel: string; seconds: number; zone: ZoneId; why: string; animalIds: string[] };
+export type Video = { id: string; title: string; channel: string; seconds: number; zone: ZoneId; why: string; animalIds: string[]; view?: string };
 
 /** Short YouTube videos. They need a connection; everything else in the app does not. */
 export const videos: Video[] = [
@@ -93,6 +93,7 @@ export const videos: Video[] = [
     "channel": "National Geographic España",
     "seconds": 135,
     "zone": "patagonia",
+    "view": "perito-moreno",
     "why": "Mirad el arco de hielo y esperad el momento en que se derrumba sobre el agua.",
     "animalIds": []
   },

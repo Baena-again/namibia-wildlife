@@ -10,8 +10,8 @@ const LAND: Record<ZoneId, string> = { iguazu, "buenos-aires": baires, patagonia
 /* The painted version, used by the Explorador style; the drawn one stays for the other two. */
 const PAINTED = import.meta.glob<string>("./assets/scenes/*.webp", { eager: true, import: "default" });
 
-export function Scene({ zone }: { zone: ZoneId }) {
-  const painted = PAINTED[`./assets/scenes/${zone}.webp`];
+export function Scene({ zone, view }: { zone: ZoneId; view?: string }) {
+  const painted = PAINTED[`./assets/scenes/${view ?? zone}.webp`];
   return (
     <div className={`scene${painted ? " has-paint" : ""}`} data-zone={zone} aria-hidden="true">
       <div className="land" dangerouslySetInnerHTML={{ __html: LAND[zone] }} />

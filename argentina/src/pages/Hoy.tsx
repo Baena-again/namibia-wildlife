@@ -45,7 +45,7 @@ export function Hoy() {
     return (
       <main className="page home" data-zone={day.zone}>
         <section className="hero">
-          <Scene zone={day.zone} />
+          <Scene zone={day.zone} view={day.view} />
           <div className="hero-text"><p className="cap">{day.label}, día {day.dayNumber} de {days.length}</p><h1>{day.title}</h1></div>
         </section>
         <div className="body">
