@@ -3,16 +3,17 @@
  *   npm run build && npm run e2e:argentina
  * Serves dist/ exactly as GitHub Pages does, under /namibia-wildlife/.
  * SHOTS=folder also saves a screenshot of every screen.
+ * DIST=folder checks another build instead of dist/ (it needs the same layout, with argentina/ inside).
  */
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { mkdirSync, readFileSync, statSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
-const dist = fileURLToPath(new URL("../../dist", import.meta.url));
+const dist = process.env.DIST ?? fileURLToPath(new URL("../../dist", import.meta.url));
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json" };
 const server = createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
@@ -62,7 +63,7 @@ async function worker() {
   }
 }
 
-const ROUTES = ["", "sobre", "album", "animal/jaguar", "animal/rufous-hornero", "lugar/obelisco", "lugar/teatro-colon", "lugar/nada", "animal/black-faced-ibis", "identificar", "juegos", "juegos/siluetas", "juegos/parecidos", "juegos/peso", "juegos/trivia", "juegos/mano-a-mano", "juegos/bingo", "viaje", "viaje/cuaderno", "viaje/pildoras", "viaje/videos", "viaje/consejos", "viaje/maleta", "viaje/pendientes", "viaje/diccionario", "viaje/copia", "capsula", "planb", "apuesta"];
+const ROUTES = ["", "sobre", "album", "animal/jaguar", "animal/rufous-hornero", "lugar/obelisco", "lugar/teatro-colon", "lugar/nada", "animal/black-faced-ibis", "identificar", "juegos", "juegos/siluetas", "juegos/parecidos", "juegos/peso", "juegos/trivia", "juegos/mano-a-mano", "juegos/bingo", "juegos/aventura", "juegos/aventura/final", "viaje", "viaje/cuaderno", "viaje/pildoras", "viaje/videos", "viaje/consejos", "viaje/maleta", "viaje/pendientes", "viaje/diccionario", "viaje/copia", "capsula", "planb", "apuesta"];
 
 for (const [width, style] of [[360, "explorador"], [390, "nordico"], [390, "explorador"], [390, "atlas"], [1280, "nordico"]])
   test(`every screen fits and is usable at ${width}px in ${style}`, async (open) => {
@@ -457,6 +458,9 @@ test("works with no connection once opened, every picture included", async (open
   assert.equal(broken, 0);
   await visit(page, "viaje");
   assert.ok(await page.locator(".map-art svg").evaluate((i) => i.getBoundingClientRect().width > 0));
+  await visit(page, "juegos/aventura");
+  await page.click(".av-stop[data-now]");
+  await play(page); await play(page);
 });
 
 test("Namibia still works, and does not swallow the Argentina link", async (open) => {
@@ -474,6 +478,338 @@ test("Namibia still works, and does not swallow the Argentina link", async (open
   await page.goto(NAMIBIA);
   assert.equal(await page.title(), title);
 });
+
+/* ---- adventure: the lessons are read from the source, so the test knows the right answers ---- */
+const { transformWithEsbuild } = await import("vite");
+const dir = new URL("../src/data/aventura/", import.meta.url);
+const worlds = await Promise.all(readdirSync(dir).filter((f) => /^mundo-\d+\.ts$/.test(f)).sort().map(async (f) => {
+  const { code } = await transformWithEsbuild(readFileSync(new URL(f, dir), "utf8"), f);
+  return (await import(`data:text/javascript,${encodeURIComponent(code)}`)).default;
+}));
+const steps = worlds.flatMap((w) => w.lessons.flatMap((l) => (l.steps ?? []).map((x) => ({ ...x, lesson: l.id, world: w }))));
+const flat = (s) => s.replace(/\s+/g, " ").trim();
+const doneUpTo = (n) => Object.fromEntries(worlds.slice(0, n).flatMap((w) => w.lessons.map((l) => [`av:${l.id}`, 1])));
+const setBest = (page, best) => page.addInitScript((b) => { if (!localStorage.getItem("argentina-wildlife:best")) localStorage.setItem("argentina-wildlife:best", JSON.stringify(b)); }, best);
+
+/** The step on screen, found by its text and its options. */
+async function onScreen(page) {
+  await page.waitForSelector(".av-step h2");
+  const seen = await page.evaluate(() => {
+    const h = document.querySelector(".av-step h2").cloneNode(true);
+    h.querySelectorAll(".sr").forEach((e) => e.remove());
+    return { t: document.querySelector(".av-ask-body")?.dataset.t ?? "leer", h: h.textContent, opts: [...document.querySelectorAll(".answers button > span:not(.sr), .answers button:not(:has(span)), .av-plates button")].map((b) => b.dataset.id ?? b.textContent).sort().join("|") };
+  });
+  const text = (x) => flat(x.t === "leer" ? x.title : x.t === "hueco" ? x.text.replace("___", "") : x.q);
+  const opts = (x) => (x.t === "vf" ? ["Falso", "Verdadero"] : x.t === "imagen" ? [...x.ids] : x.t === "orden" ? [...x.items] : x.t === "parejas" ? x.pairs.flat() : [...(x.options ?? [])]).sort().join("|");
+  const x = steps.find((y) => y.t === seen.t && text(y) === flat(seen.h) && (y.t === "leer" || opts(y) === seen.opts));
+  assert.ok(x, `unknown screen: ${JSON.stringify(seen)}`);
+  return x;
+}
+/** The app ignores taps for 400 ms after each change of screen; a faster clock keeps the long tests short. */
+const hurry = async (page) => { page.calm = 30; await page.addInitScript(() => { const now = performance.now.bind(performance); performance.now = () => now() * 20; }); };
+/** Answers (well or badly), checks the verdict and moves on. Returns the step. */
+async function play(page, right = true, peek = async () => {}) {
+  const x = await onScreen(page);
+  const main = page.locator(".av-foot .big");
+  if (x.t !== "leer") {
+    assert.ok(await main.isDisabled(), "nothing to check yet");
+    const b = (t) => page.locator(".av-step").getByRole("button", { name: t, exact: true });
+    if (x.t === "elige" || x.t === "hueco") await b(x.options[right ? x.answer : (x.answer + 1) % x.options.length]).click();
+    if (x.t === "vf") await b(x.answer === right ? "Verdadero" : "Falso").click();
+    if (x.t === "imagen") { assert.ok(!(await page.locator(".av-plates").innerText()).trim(), "plates have no names yet"); await page.click(`.av-plates [data-id="${right ? x.answer : x.ids.find((i) => i !== x.answer)}"]`); }
+    if (x.t === "orden") for (const i of right ? x.items : [...x.items].reverse()) await page.locator(".answers button > span").getByText(i, { exact: true }).click();
+    if (x.t === "parejas") for (let i = 0; i < x.pairs.length - 1; i++) for (const t of [x.pairs[i][0], x.pairs[right ? i : (i + 1) % x.pairs.length][1]]) await page.locator(".av-pairs button > span:not(.sr)").getByText(t, { exact: true }).click();
+    await peek(x, "asked");
+    await main.click();
+    assert.equal(await page.locator(".av-verdict h3").innerText(), right ? "Correcto" : "No era eso", `${x.lesson}: ${x.q ?? x.text}`);
+    if (x.why) assert.ok(flat(await page.locator(".av-verdict").innerText()).includes(flat(x.why)));
+  }
+  await page.waitForTimeout(page.calm ?? 420);
+  await peek(x, "done");
+  await main.click();
+  return x;
+}
+const inLesson = (page) => page.locator(".av-progress").count();
+
+test("adventure: a whole lesson, with a miss that comes back at the end", async (open) => {
+  const page = await open();
+  await visit(page, "");
+  await page.click(".av-card");
+  await page.waitForSelector(".av-stop[data-now]");
+  assert.equal(await page.locator('.av-stop[aria-disabled="false"]').count(), 2, "first lesson and the exam of this world");
+  await page.locator('.av-stop[data-s="shut"]').first().dispatchEvent("click"); // aria-disabled, but it still explains itself
+  await page.waitForSelector(".av-why");
+  await page.click(".av-stop[data-now]");
+  await page.waitForSelector(".av-lesson");
+  const first = worlds[0].lessons[0];
+  let missed, last, n = 0;
+  while (await inLesson(page)) {
+    const x = await onScreen(page);
+    const bad = !missed && x.t !== "leer";
+    last = await play(page, !bad);
+    if (bad) missed = last;
+    n++;
+  }
+  assert.equal(n, first.steps.length + 1);
+  assert.equal(last, missed, "the missed one is the last");
+  const asked = first.steps.filter((x) => x.t !== "leer").length;
+  assert.match(await page.locator(".lead").innerText(), new RegExp(`^${asked - 1} de ${asked}`));
+  await page.waitForTimeout(420);
+  await page.click(".av-foot .big");
+  await page.waitForSelector(".av-stop[data-now]");
+  await page.reload();
+  await page.waitForSelector(".av-stop[data-now]");
+  assert.equal(await page.locator('.av-stop[data-s="done"]').count(), 1);
+  assert.equal(await page.locator(".av-stop[data-now]").getAttribute("data-lesson"), worlds[0].lessons[1].id);
+  assert.equal(Object.entries(await saved(page, "best")).filter(([k, v]) => k.startsWith("av-x:") && v === 1).length, 1);
+  await visit(page, "juegos");
+  assert.match(await page.locator(".av-card").innerText(), /Seguir por donde ibas/);
+});
+
+test("adventure: finishing a lesson colours its cards in the guide", async (open) => {
+  const page = await open();
+  await hurry(page);
+  const l = worlds[0].lessons.find((x) => x.cards?.length);
+  await setBest(page, Object.fromEntries(worlds[0].lessons.slice(0, worlds[0].lessons.indexOf(l)).map((x) => [`av:${x.id}`, 1])));
+  await visit(page, `juegos/aventura/${l.id}`);
+  while (await inLesson(page)) await play(page);
+  assert.equal(await page.locator(".av-won li").count(), l.cards.length);
+  await visit(page, "album");
+  for (const c of l.cards) assert.equal(await page.locator(`.sticker.learned[data-id="${c}"]`).count(), 1);
+});
+
+test("adventure: leaving half way asks first, also with the phone's back button", async (open) => {
+  const page = await open();
+  await visit(page, "juegos");
+  await page.click(".av-card");
+  await page.click(".av-stop[data-now]");
+  await page.waitForSelector(".av-lesson");
+  await page.goBack();
+  await page.waitForSelector(".av-stop[data-now]"); // nothing done yet: no question
+  await page.click(".av-stop[data-now]");
+  await play(page); await play(page);
+  await page.goBack();
+  await page.getByRole("button", { name: "Seguir aquí" }).click();
+  assert.equal(await page.locator("dialog").count(), 0);
+  assert.equal(await inLesson(page), 1);
+  await page.keyboard.press("Tab");
+  await page.getByRole("button", { name: "Salir de la lección" }).click();
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator("dialog").count(), 0);
+  await page.goBack();
+  await page.getByRole("button", { name: "Salir", exact: true }).click();
+  await page.waitForSelector(".av-stop[data-now]");
+  await page.goBack();
+  await page.waitForSelector(".games");
+});
+
+test("adventure: practice brings missed ones first; every answer works by keyboard", async (open) => {
+  const page = await open();
+  await hurry(page);
+  const w = worlds[0], p = w.lessons.findIndex((l) => l.kind === "practica");
+  const before = w.lessons.slice(0, p).filter((l) => l.steps);
+  const i = before[0].steps.findIndex((x) => x.t !== "leer");
+  await setBest(page, { ...Object.fromEntries(w.lessons.slice(0, p).map((l) => [`av:${l.id}`, 1])), [`av-x:${before[0].id}:${i}`]: 1 });
+  await visit(page, `juegos/aventura/${w.lessons[p].id}`);
+  const x = await onScreen(page);
+  assert.equal(x.q ?? x.text, before[0].steps[i].q ?? before[0].steps[i].text);
+  let n = 0;
+  while (await inLesson(page)) { await play(page); n++; }
+  assert.equal(n, 8);
+  assert.equal((await saved(page, "best"))[`av-x:${before[0].id}:${i}`], 2, "recovered");
+  await visit(page, "juegos/aventura");
+  await page.locator(".av-stop").first().press("Enter");
+  await page.waitForTimeout(40);
+  await page.locator(".av-foot .big").press("Enter");
+  const y = await onScreen(page);
+  if (y.t === "elige") {
+    await page.getByRole("button", { name: y.options[y.answer], exact: true }).press("Space");
+    await page.locator(".av-foot .big").press("Enter");
+    assert.equal(await page.locator(".av-verdict h3").innerText(), "Correcto");
+  }
+});
+
+test("adventure: failing an exam changes nothing; passing it skips the world", async (open) => {
+  const page = await open();
+  await hurry(page);
+  await visit(page, "juegos/aventura");
+  const w = worlds[0];
+  await page.getByRole("button", { name: /ir al examen/ }).click();
+  for (let i = 0; i < 12; i++) await play(page, i >= 3);
+  assert.match(await page.locator(".lead").innerText(), /^9 de 12\. Se aprueba con 10/);
+  assert.equal(await page.locator(".av-slips > li").count(), 3);
+  assert.equal(Object.keys(await saved(page, "best")).filter((k) => k.startsWith("av:")).length, 0);
+  assert.equal(await page.locator(".av-slips .av-sol").count(), 3);
+  await page.waitForTimeout(40);
+  await page.getByRole("button", { name: "Otro intento" }).click();
+  for (let i = 0; i < 12; i++) await play(page, i >= 2);
+  assert.match(await page.locator(".lead").innerText(), /aprobado: 10 de 12/);
+  await page.waitForTimeout(40);
+  await page.click(".av-foot .big");
+  await page.waitForSelector(".av-stop[data-now]");
+  assert.equal(await page.locator(".av-stop[data-now]").getAttribute("data-lesson"), worlds[1].lessons[0].id);
+  assert.equal(await page.locator('.av-stop[data-s="done"]').count(), w.lessons.length);
+  const learned = await saved(page, "learned");
+  for (const c of w.lessons.flatMap((l) => l.cards ?? [])) assert.equal(learned[c], 2);
+});
+
+test("adventure: the last exam opens the ending with every card", async (open) => {
+  const page = await open();
+  await hurry(page);
+  await setBest(page, doneUpTo(worlds.length - 1));
+  await visit(page, "juegos/aventura");
+  await page.getByRole("button", { name: /ir al examen/ }).click();
+  await page.waitForSelector(".av-lesson");
+  while (await inLesson(page)) await play(page);
+  await page.waitForTimeout(40);
+  await page.click(".av-foot .big");
+  await page.waitForSelector(".av-diploma");
+  assert.equal(await page.locator(".av-all button").count(), 51);
+  assert.equal(await page.locator(".av-marks .av-mark").count(), worlds.length);
+  await page.goBack();
+  await page.waitForSelector(".av-road");
+  assert.equal(await page.locator('.av-stop[data-s="done"]').count(), worlds.flatMap((x) => x.lessons).length);
+});
+
+test("adventure: a photo that will not load gives way to the drawing; the author shows only after answering", async (open) => {
+  const page = await open();
+  await hurry(page);
+  const x = steps.find((y) => y.t === "imagen" && y.as === "foto" && /\bfotos?\b/.test(y.q));
+  const lesson = worlds.flatMap((w) => w.lessons).find((l) => l.id === x.lesson);
+  await setBest(page, doneUpTo(worlds.length));
+  const until = async () => { for (const y of lesson.steps) { if (y.q === x.q) return; await play(page); } };
+  await visit(page, `juegos/aventura/${lesson.id}`);
+  await until();
+  assert.match(await page.locator(".av-plates img").first().getAttribute("src"), /photos\//);
+  assert.equal(await page.getByText(/CC BY/).count(), 0);
+  await play(page, true, async (_, when) => { if (when === "done") assert.match(await page.locator(".av-credit").innerText(), /^Fotos: .+CC/); });
+  await page.evaluate(() => localStorage.removeItem("argentina-wildlife:av-pausa"));
+  await page.route(/assets\/photos\//, (r) => r.abort());
+  await page.reload();
+  await until();
+  await page.waitForFunction(() => /l\u00e1mina/.test(document.querySelector(".av-step h2").textContent));
+  assert.ok(!/foto/i.test(await page.locator(".av-step h2").innerText()));
+  for (const i of await page.locator(".av-plates img").all()) assert.ok(!/photos\//.test(await i.getAttribute("src")));
+});
+
+test("adventure: a missing photo of a female or a young one is never replaced by the drawing", async (open) => {
+  const page = await open();
+  await hurry(page);
+  await setBest(page, doneUpTo(worlds.length));
+  await page.route(/assets\/photos\//, (r) => r.abort());
+  const lesson = worlds.flatMap((w) => w.lessons).map((l) => [l, (l.steps ?? []).filter((x) => x.t !== "leer" && x.pic?.n > 1)]).sort((a, b) => b[1].length - a[1].length)[0];
+  const ask = (x) => x.q ?? x.text, looks = lesson[1].filter((x) => /\best[ea] /i.test(ask(x)));
+  assert.ok(looks.length > 1 && looks.length < lesson[1].length);
+  await visit(page, `juegos/aventura/${lesson[0].id}`);
+  const met = [];
+  while (await inLesson(page)) { await page.waitForTimeout(120); if (!(await inLesson(page))) break; await play(page, true, async (x) => { if (x.pic?.n > 1) { met.push(ask(x)); assert.equal(await page.locator(".av-pic").count(), 0, ask(x)); } }); }
+  for (const x of looks) assert.ok(!met.includes(ask(x)), `skipped: ${ask(x)}`);
+  assert.equal(met.length > 0, true);
+  const n = lesson[0].steps.filter((x) => x.t !== "leer").length - looks.length;
+  assert.match(await page.locator(".lead").innerText(), new RegExp(`^${n} de ${n}`));
+});
+
+test("adventure: a double tap never skips a screen, and an update never covers the correction", async (open) => {
+  const page = await open();
+  await visit(page, "juegos/aventura");
+  await page.click(".av-stop[data-now]");
+  await page.waitForSelector(".av-lesson");
+  const l = worlds[0].lessons[0], main = page.locator(".av-foot .big");
+  await page.waitForTimeout(420);
+  await main.dblclick();
+  await page.waitForTimeout(50);
+  assert.equal(await page.locator(".av-progress").getAttribute("aria-valuenow"), "1");
+  await page.evaluate(() => { const d = document.createElement("div"); d.className = "update-toast"; document.body.append(d); });
+  assert.ok(!(await page.locator(".update-toast").isVisible()));
+  for (let i = 1; i < l.steps.length - 1; i++) await play(page);
+  const x = l.steps.at(-1);
+  await page.getByRole("button", { name: x.t === "vf" ? (x.answer ? "Verdadero" : "Falso") : x.options?.[x.answer], exact: true }).click();
+  await main.click();
+  await page.waitForTimeout(420);
+  await main.dblclick();
+  await page.waitForTimeout(150);
+  assert.equal(await page.locator(".av-end").count(), 1, "the result stays");
+});
+
+test("adventure: a lesson left half way goes on where it was, also after a reload", async (open) => {
+  const page = await open();
+  await visit(page, "juegos/aventura");
+  await page.click(".av-stop[data-now]");
+  await play(page); await play(page, false); await play(page);
+  const here = await page.locator(".av-step h2").innerText();
+  await page.reload();
+  assert.equal(await page.locator(".av-step h2").innerText(), here);
+  await page.goBack();
+  await page.waitForSelector(".av-road");
+  assert.match(await page.locator(".av-stop[data-now]").innerText(), /Seguir donde lo dejaste/);
+  await page.click(".av-stop[data-now]");
+  let last; while (await inLesson(page) || !(await page.locator(".av-end").count())) last = await play(page);
+  assert.equal(last, steps.filter((x) => x.lesson === worlds[0].lessons[0].id)[1], "the miss was not forgotten");
+  assert.equal(await page.evaluate(() => localStorage.getItem("argentina-wildlife:av-pausa")), null);
+});
+
+test("adventure: focus follows the screen, and a finished route keeps its place", async (open) => {
+  const page = await open();
+  await hurry(page);
+  await setBest(page, doneUpTo(worlds.length));
+  await visit(page, "juegos/aventura");
+  const l = worlds[2].lessons[4];
+  await page.locator(`[data-lesson="${l.id}"]`).click();
+  await page.waitForSelector(".av-lesson");
+  const focused = () => page.evaluate(() => document.activeElement.dataset.lesson ?? document.activeElement.className + document.activeElement.tagName);
+  assert.equal(await focused(), "H2");
+  await play(page); await play(page);
+  await page.getByRole("button", { name: "Salir de la lecci\u00f3n" }).click();
+  await page.keyboard.press("Escape");
+  assert.notEqual(await focused(), "BODY");
+  await page.goBack();
+  await page.getByRole("button", { name: "Salir", exact: true }).click();
+  await page.waitForSelector(".av-road");
+  await page.waitForTimeout(150);
+  assert.ok((await page.evaluate(() => scrollY)) > 1000);
+  assert.equal(await focused(), l.id);
+});
+
+test("adventure: opened from a link, leaving does not leave a trap in the history", async (open) => {
+  const page = await open();
+  await page.goto("about:blank");
+  await visit(page, `juegos/aventura/${worlds[0].lessons[0].id}`);
+  await play(page); await play(page);
+  await page.getByRole("button", { name: "Salir de la lecci\u00f3n" }).click();
+  await page.getByRole("button", { name: "Salir", exact: true }).click();
+  await page.waitForSelector(".av-road");
+  await page.goBack();
+  await page.waitForTimeout(200);
+  assert.equal(await page.locator(".av-lesson").count(), 0);
+});
+
+/** Every lesson of every world, answered from the source, and measured on a small phone. */
+for (const w of worlds)
+  test(`adventure: world ${w.num} can be played to the end on a small screen`, async (open) => {
+    const page = await open({ viewport: { width: 360, height: 640 } });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await setBest(page, doneUpTo(w.num));
+    await hurry(page);
+    const bad = [];
+    const measure = async (x, when) => {
+      bad.push(...(await page.evaluate(() => {
+        const out = [], d = document.documentElement;
+        if (d.scrollWidth > d.clientWidth) out.push(`scrolls sideways ${d.scrollWidth}`);
+        if (document.querySelectorAll("h1").length !== 1) out.push("needs exactly one h1");
+        for (const b of document.querySelectorAll("button")) { const q = b.getBoundingClientRect(); if (q.height < 43.5 || q.width < 43.5) out.push(`small target ${b.textContent}`); if (b.scrollWidth > b.clientWidth + 2) out.push(`text cut: ${b.textContent}`); }
+        const foot = document.querySelector(".av-foot").getBoundingClientRect().top, marks = [...document.querySelectorAll(".av-step .answers [data-r=ok], .av-step .av-plates [data-r=ok]")];
+        if (marks.length && !document.querySelector(".fixed") && marks[0].getBoundingClientRect().bottom > foot) out.push("the right answer hides behind the correction");
+        const fixed = document.querySelector(".fixed"); if (fixed && (fixed.getBoundingClientRect().bottom > foot || fixed.getBoundingClientRect().top < 50)) out.push(`the corrected list is not whole: ${Math.round(fixed.getBoundingClientRect().height)} over ${Math.round(foot)}`);
+        for (const i of document.querySelectorAll(".av-step img")) { const h = i.alt; if (i.complete && !i.naturalWidth) out.push(`broken image ${i.src}`); if (document.querySelector(".av-ask-body") && !document.querySelector(".av-verdict h3") && h && !/por reconocer$/.test(h)) out.push(`the picture gives the answer: ${h}`); }
+        return out;
+      })).map((m) => `${x.lesson} ${when} "${(x.q ?? x.text ?? x.title).slice(0, 40)}": ${m}`));
+    };
+    for (const l of w.lessons.filter((y) => y.steps)) {
+      await visit(page, `juegos/aventura/${l.id}`);
+      for (let n = 0; await inLesson(page); n++) await play(page, n % 2 === 0 || (await page.locator(".av-again").count()) > 0, measure);
+    }
+    assert.deepEqual([...new Set(bad)], []);
+  });
 
 await Promise.all(Array.from({ length: 4 }, worker));
 

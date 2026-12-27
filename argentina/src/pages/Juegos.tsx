@@ -11,6 +11,7 @@ import { bingoLines, isLearned, options, shuffle, weightPair } from "../lib/engi
 import { useStore } from "../lib/store";
 import { go, today } from "../lib/route";
 import { Icon, Page, useFocusOn } from "../ui";
+import { AventuraCard } from "./AventuraLazy";
 import { Names, Seg } from "./Hoy";
 import { Answers } from "./Sobre";
 
@@ -27,6 +28,7 @@ export function Juegos() {
   const s = useStore();
   return (
     <Page title="Práctica">
+      <AventuraCard scene />
       <div className="games">
         {GAMES.map((g) => (
           <button key={g.to} className="game" data-zone={g.z} onClick={() => go(`juegos/${g.to}`)}>

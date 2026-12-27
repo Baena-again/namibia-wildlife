@@ -30,7 +30,7 @@ export function Sobre() {
 
   if (!open)
     return (
-      <Page title="Lección" back="" zone={pack.pack[0].home}>
+      <Page title="Repaso del día" back="" zone={pack.pack[0].home}>
         <button className="pack" onClick={() => setOpen(true)}>
           <span className="trio" aria-hidden="true">{pack.pack.map((a) => <i key={a.id} data-zone={a.home}><img className="shadow" src={art[a.id]} alt="" /></i>)}</span>
           <b>Tres fichas, una historia</b><small>Empezar</small>
@@ -86,12 +86,12 @@ export function Sobre() {
     );
   }
   return (
-    <Page title="Lección terminada" back="" zone="iguazu">
+    <Page title="Repaso terminado" back="" zone="iguazu">
       <h2 ref={focus} tabIndex={-1} className="score">{hits} de 4</h2>
-      <p className="center">{hits === 4 ? "Pleno. Las tres ya están a color en la guía." : hits === 0 ? "Volverán en la próxima lección." : "Las que has acertado cogen color. Las demás volverán en otra lección."}</p>
+      <p className="center">{hits === 4 ? "Pleno. Las tres ya están a color en la guía." : hits === 0 ? "Volverán en el próximo repaso." : "Las que has acertado cogen color. Las demás volverán en otro repaso."}</p>
       <div className="stickers three">{pack.pack.map((a) => <Sticker key={a.id} a={a} />)}</div>
       <div className="two">
-        <button className="big" onClick={() => { setPack(make()); setStep(0); setHits(0); setOpen(false); }}>Otra lección</button>
+        <button className="big" onClick={() => { setPack(make()); setStep(0); setHits(0); setOpen(false); }}>Otro repaso</button>
         <button className="big alt" onClick={() => go("album")}>Ir a la guía</button>
       </div>
     </Page>

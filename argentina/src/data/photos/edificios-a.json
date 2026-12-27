@@ -1,0 +1,254 @@
+{
+ "obelisco": [
+  {
+   "n": 1,
+   "cap": "Entero, desde la esquina de Corrientes y la 9 de Julio",
+   "by": "Horacio Cambeiro",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Escaleras_del_Subte_en_Avenida_9_de_Julio_y_Avenida_Corrientes_frente_al_Obelisco_de_Buenos_Aires_(Argentina).jpg",
+   "place": "San Nicolás"
+  },
+  {
+   "n": 2,
+   "cap": "La cúspide: dos de sus cuatro ventanas, las del mirador",
+   "by": "ProtoplasmaKid",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Parte_superior_del_Obelisco_de_Buenos_Aires.jpg",
+   "place": "San Nicolás"
+  },
+  {
+   "n": 3,
+   "cap": "Desde el mirador hacia el sur, con la 9 de Julio a los pies",
+   "by": "Roberto Fiadone",
+   "lic": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Obelisco_de_Buenos_Aires,_vista_hacia_el_Sur.jpg",
+   "place": "San Nicolás"
+  },
+  {
+   "n": 4,
+   "cap": "De noche, iluminado, desde la avenida Corrientes",
+   "by": "ProtoplasmaKid",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Avenida_Corrientes_por_la_noche_-_2025_-_13.jpg",
+   "place": "San Nicolás"
+  },
+  {
+   "n": 5,
+   "cap": "Desde Lavalle, con el seto de las letras BA delante",
+   "by": "Horacio Cambeiro",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Obelisco_de_Buenos_Aires_visto_desde_Avenida_9_de_Julio_y_Lavalle.jpg",
+   "place": "San Nicolás"
+  }
+ ],
+ "casa-rosada": [
+  {
+   "n": 1,
+   "cap": "El frente que da a la Plaza de Mayo, con el gran arco central",
+   "by": "Horacio Cambeiro",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Casa_Rosada_frente_a_Plaza_de_Mayo,_en_el_centro_de_Buenos_Aires.jpg",
+   "place": "Monserrat"
+  },
+  {
+   "n": 2,
+   "cap": "Comparad los dos cuerpos a cada lado del arco: no son idénticos",
+   "by": "UrbanShift",
+   "lic": "Dominio público",
+   "url": "https://commons.wikimedia.org/wiki/File:La_Casa_Rosada,_Buenos_Aires,_Argentina.jpg",
+   "place": "Monserrat"
+  },
+  {
+   "n": 3,
+   "cap": "Desde el aire, tras la estatua que corona la Pirámide de Mayo",
+   "by": "ProtoplasmaKid",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_Plaza_de_Mayo_02.jpg",
+   "place": "Monserrat"
+  },
+  {
+   "n": 4,
+   "cap": "De noche: el arco central, el reloj y la reja de Balcarce",
+   "by": "Dennis G. Jarvis",
+   "lic": "CC BY-SA 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Argentina-01804_-_Casa_Rosada_(49005439407).jpg",
+   "place": "Monserrat"
+  },
+  {
+   "n": 5,
+   "cap": "Museo Casa Rosada: carruajes junto a los muros de ladrillo",
+   "by": "Secretaría de Cultura",
+   "lic": "CC BY-SA 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Carruajes_presidenciales_en_el_Museo_del_Bicentenario.jpg",
+   "place": "Monserrat"
+  }
+ ],
+ "teatro-colon": [
+  {
+   "n": 1,
+   "cap": "Fachada principal, con la marquesina de hierro y vidrio",
+   "by": "EEJCC",
+   "lic": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Fachada_del_Teatro_Col%C3%B3n_en_Buenos_Aires,_Argentina.jpg",
+   "place": "San Nicolás"
+  },
+  {
+   "n": 2,
+   "cap": "La cúpula de la sala, con las pinturas de Raúl Soldi",
+   "by": "Leandro Kibisz",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Argentina_-_Buenos_Aires_-_Teatro_Col%C3%B3n_(c%C3%BApula_de_la_sala).JPG",
+   "place": "San Nicolás"
+  },
+  {
+   "n": 3,
+   "cap": "La sala: el telón del escenario y los palcos a ambos lados",
+   "by": "ProtoplasmaKid",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Teatro_Col%C3%B3n_2025_09.jpg",
+   "place": "San Nicolás"
+  },
+  {
+   "n": 4,
+   "cap": "Salón Dorado: columnas, molduras y arañas",
+   "by": "Vestidofloreado",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sal%C3%B3n_Dorado_-_Ara%C3%B1as.jpg",
+   "place": "San Nicolás"
+  },
+  {
+   "n": 5,
+   "cap": "Al atardecer, con la fachada iluminada",
+   "by": "ProtoplasmaKid",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Teatro_Col%C3%B3n_al_atardecer.jpg",
+   "place": "San Nicolás"
+  }
+ ],
+ "palacio-barolo": [
+  {
+   "n": 1,
+   "cap": "Desde la Avenida de Mayo: la torre sobre el arco de entrada",
+   "by": "Falk2",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:J30_823_Palacio_Barolo.jpg",
+   "place": "Monserrat"
+  },
+  {
+   "n": 2,
+   "cap": "Fijaos en la A de «ASCENSOR»: tiene forma de compás",
+   "by": "Beatrice Murch",
+   "lic": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Avenida_de_Mayo_-_Palacio_Barolo_-_Ascensor.jpg",
+   "place": "Monserrat"
+  },
+  {
+   "n": 3,
+   "cap": "La planta baja, vista desde lo alto del hueco central",
+   "by": "Andrea Liliana Escobar",
+   "lic": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:EDIFICIO_BAROLO_3.jpg",
+   "place": "Monserrat"
+  },
+  {
+   "n": 4,
+   "cap": "Escalera de caracol en la parte alta, con la ciudad al fondo",
+   "by": "Pablogenesini",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Escalera_Palacio_Barolo.jpg",
+   "place": "Monserrat"
+  },
+  {
+   "n": 5,
+   "cap": "El faro de vidrio (izquierda), junto a La Inmobiliaria",
+   "by": "Almastro",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Barolo_y_compa%C3%B1%C3%ADa.jpg",
+   "place": "Monserrat"
+  }
+ ],
+ "ateneo-grand-splendid": [
+  {
+   "n": 1,
+   "cap": "La antigua sala: palcos con libros y el escenario al fondo",
+   "by": "Luisalvaz",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Vista_general_de_El_Ateneo_Grand_Splendid_10.jpg",
+   "place": "Recoleta"
+  },
+  {
+   "n": 2,
+   "cap": "La cúpula que Nazareno Orlandi pintó en 1919",
+   "by": "Andrzej Otrębski",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_ksiegarnia_El_Ateneo_6.jpg",
+   "place": "Recoleta"
+  },
+  {
+   "n": 3,
+   "cap": "La sala al revés: palcos y cúpula desde el escenario",
+   "by": "Luisalvaz",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Vista_general_de_El_Ateneo_Grand_Splendid_01.jpg",
+   "place": "Recoleta"
+  },
+  {
+   "n": 4,
+   "cap": "El café, instalado en el antiguo escenario",
+   "by": "Luisalvaz",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_de_El_Ateneo_Grand_Splendid_01.jpg",
+   "place": "Recoleta"
+  },
+  {
+   "n": 5,
+   "cap": "La fachada de la avenida Santa Fe 1860",
+   "by": "Leandro Neumann Ciuffo",
+   "lic": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Livraria_El_Ateneo_-_exterior_(5458720969).jpg",
+   "place": "Recoleta"
+  }
+ ],
+ "cementerio-recoleta": [
+  {
+   "n": 1,
+   "cap": "Calles estrechas y bóvedas, con los edificios del barrio detrás",
+   "by": "amanderson2",
+   "lic": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Corner_Recoleta_Cemetery_Buenos_Aires_Argentina.jpg",
+   "place": "Recoleta"
+  },
+  {
+   "n": 2,
+   "cap": "Liliana Crociati, de novia y con su perro, ante su bóveda",
+   "by": "Evan Centanni (polgeonow.com)",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Tombs_of_Liliana_Crociati_de_Szaszak_and_R_Fuchs-Ritrovato.jpg",
+   "place": "Recoleta"
+  },
+  {
+   "n": 3,
+   "cap": "La bóveda de la familia Duarte, donde está Eva Perón",
+   "by": "amanderson2",
+   "lic": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Outside_of_Evitas_tomb_Recoleta_Cemetery_Buenos_Aires_Argentina.jpg",
+   "place": "Recoleta"
+  },
+  {
+   "n": 4,
+   "cap": "Desde el aire: un barrio de bóvedas dentro de la ciudad",
+   "by": "ProtoplasmaKid",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Vista_desde_el_aire_del_Cementerio_de_la_Recoleta_04.jpg",
+   "place": "Recoleta"
+  },
+  {
+   "n": 5,
+   "cap": "La entrada de Junín 1760: «Requiescant in pace»",
+   "by": "Dennis G. Jarvis",
+   "lic": "CC BY-SA 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Argentina-02039_-_Recoleta_Cemetary_(49016903658).jpg",
+   "place": "Recoleta"
+  }
+ ]
+}

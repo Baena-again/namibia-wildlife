@@ -152,7 +152,7 @@ export const pills: Pill[] = [
     "id": "obelisco-condenado",
     "zone": "buenos-aires",
     "title": "El Obelisco estuvo condenado a muerte",
-    "text": "Se levantó en 1936, en unos dos meses, para celebrar los 400 años de la primera fundación de la ciudad. Tres años después, los concejales votaron derribarlo por feo, caro y peligroso: se le caían las losas. Lo salvó el veto del intendente. Hoy nadie imagina Buenos Aires sin él.",
+    "text": "Se levantó en 1936 para celebrar los 400 años de la primera fundación de la ciudad. Tres años después, los concejales votaron derribarlo por feo, caro y peligroso: se le caían las losas. Lo salvó el veto del intendente. Hoy nadie imagina Buenos Aires sin él.",
     "where": "Cruce de la 9 de Julio con Corrientes.",
     "quiz": {
       "q": "¿Qué votaron los concejales en 1939?",

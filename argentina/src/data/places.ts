@@ -35,7 +35,7 @@ export const places: Place[] = [
       "En los años treinta hubo un proyecto para demolerla entera y abrir la vista al río. Solo se perdió parte del ala sur."
     ],
     "measure": "Tres plantas sobre la calle Balcarce",
-    "visit": "Interior: sin visitas individuales disponibles, según guías consultadas; confirmad en visitas.casarosada.gob.ar. Museo Casa Rosada, Paseo Colón 100: miércoles a domingo, 11:00-18:00, último acceso 17:30, gratis.",
+    "visit": "El interior no admite por ahora visitas individuales; mirad si ha cambiado en visitas.casarosada.gob.ar. Museo Casa Rosada, Paseo Colón 100: miércoles a domingo, 11:00-18:00, último acceso 17:30, gratis.",
     "when": "Miércoles, jueves o viernes, con el museo abierto. Termina a las 18:00, así que conviene una tarde libre temprana.",
     "lat": -34.60807,
     "lon": -58.37028
@@ -47,7 +47,7 @@ export const places: Place[] = [
     "year": "1908",
     "author": "Francesco Tamburini, Víctor Meano y Jules Dormal",
     "description": "La gran sala de ópera de la ciudad abrió el 25 de mayo de 1908 con Aida, de Verdi. Su auditorio en herradura tiene fama mundial por la acústica y se recorre en una visita de 50 minutos.",
-    "look": "Mirad la cúpula de la sala: las pinturas son de Raúl Soldi y datan de los años sesenta. Las originales, de Marcel Jambon, se deterioraron en los treinta.",
+    "look": "Ya dentro, mirad la cúpula de la sala: las pinturas son de Raúl Soldi y datan de los años sesenta. Las originales, de Marcel Jambon, se deterioraron en los treinta.",
     "facts": [
       "Hicieron falta tres arquitectos: Tamburini murió antes de empezar la obra y Meano fue asesinado antes de la inauguración.",
       "La acústica se apoya en los materiales: telas y maderas que absorben el sonido abajo, mármol y bronce que lo reflejan arriba."
@@ -65,15 +65,15 @@ export const places: Place[] = [
     "year": "1923",
     "author": "Mario Palanti",
     "description": "Edificio de oficinas que el empresario Luis Barolo encargó a Mario Palanti, inaugurado en 1923 en la Avenida de Mayo. Lo corona un faro de vidrio al que se llega por escaleras muy estrechas.",
-    "look": "En la planta baja, fijaos en la letra A del cartel de los ascensores: tiene forma de compás, detalle que algunos leen como guiño masónico.",
+    "look": "Ya dentro, en la planta baja, fijaos en la letra A del cartel de los ascensores: tiene forma de compás, detalle que algunos leen como guiño masónico.",
     "facts": [
       "La lectura del edificio como homenaje a la Divina Comedia la propuso Carlos Hilger en 1993, setenta años después de la inauguración. Sigue siendo una teoría.",
       "Fue el edificio más alto de Argentina hasta que se inauguró el Kavanagh, en 1936.",
       "El faro se restauró en 2010 y fue declarado Faro del Bicentenario Argentino."
     ],
     "measure": "Unos 100 m de alto",
-    "visit": "Solo con visita guiada, de 90 minutos. Lunes, miércoles, jueves y viernes: 11, 13, 15, 16 y 17 h; sábado, 11-17 h; domingo, 14 y 16 h. Desde 68.400-76.000 ARS en Tangol. Reservad y confirmad.",
-    "when": "Miércoles, jueves o viernes a las 17:00. El martes no figura en el calendario de visitas.",
+    "visit": "Solo con visita guiada, de 90 minutos. Lunes, miércoles, jueves y viernes: 11, 13, 15, 16 y 17 h; sábado, 11-17 h; domingo, 14 y 16 h. Desde unos 68.400 ARS. Reservad y confirmad.",
+    "when": "Miércoles, jueves o viernes a las 17:00. Los martes no hay visitas.",
     "lat": -34.60966,
     "lon": -58.38573
   },
@@ -103,14 +103,14 @@ export const places: Place[] = [
     "year": "1822",
     "author": "Próspero Catelin (trazado)",
     "description": "Fue el primer cementerio público de la ciudad, abierto en 1822. Hoy se recorre como un barrio de calles estrechas, con bóvedas neoclásicas, góticas y art déco donde descansan presidentes, escritores y Eva Perón.",
-    "look": "Buscad la bóveda de Liliana Crociati, que reproduce su dormitorio. A la entrada hay una estatua suya vestida de novia, junto a su perro.",
+    "look": "Ya dentro, buscad la bóveda de Liliana Crociati, que reproduce su dormitorio. Ante la bóveda hay una estatua suya vestida de novia, junto a su perro.",
     "facts": [
       "Más de 90 bóvedas están declaradas Monumento Histórico Nacional.",
       "David Alleno, cuidador del cementerio, ahorró toda su vida para construirse aquí su propia tumba.",
       "La tumba más visitada, la de Eva Perón, está en la bóveda de su familia, los Duarte."
     ],
     "measure": "Más de 90 bóvedas con rango de monumento nacional",
-    "visit": "Todos los días, 9:00-17:00, en Junín 1760. Extranjeros: unos 27.570 ARS, según Civitatis; pago con tarjeta. Hay visitas guiadas municipales y privadas. Confirmad precio y horario.",
+    "visit": "Todos los días, 9:00-17:00, en Junín 1760. Extranjeros: unos 27.570 ARS, con tarjeta. Hay visitas guiadas municipales y privadas. Confirmad precio y horario.",
     "when": "Una mañana de martes a viernes, a primera hora. Combinadlo con la Floralis, que queda cerca.",
     "lat": -34.58766,
     "lon": -58.3936
@@ -122,7 +122,7 @@ export const places: Place[] = [
     "year": "2002",
     "author": "Eduardo Catalano",
     "description": "Flor metálica de seis pétalos que el arquitecto Eduardo Catalano donó a la ciudad, inaugurada el 13 de abril de 2002. Vuelve a estar completa desde diciembre de 2025, tras dos años de restauración.",
-    "look": "Rodeadla despacio y comparad los pétalos: los seis son distintos. Dos de ellos cayeron con el temporal de diciembre de 2023 y se han reconstruido.",
+    "look": "Rodeadla despacio y comparad los pétalos: los seis son distintos, aunque en el dibujo solo se distinguen bien cuatro. Dos de ellos cayeron con el temporal de diciembre de 2023 y se han reconstruido.",
     "facts": [
       "Los pétalos restaurados volvieron en barcaza, tras más de 150 kilómetros por los ríos Paraná y de la Plata.",
       "Las piezas las fabricó la planta cordobesa de Lockheed Martin, dedicada a los aviones.",
@@ -167,8 +167,8 @@ export const places: Place[] = [
       "Enrique Jan diseñó también los muebles y cortinas del interior."
     ],
     "measure": "Cúpula de proyección de 20 m de diámetro",
-    "visit": "Abre de martes a domingo, según las funciones. Entradas en planetario.buenosaires.gob.ar. A 26 de diciembre no hay eventos publicados: confirmad en marzo programación, precios y observaciones con telescopio.",
-    "when": "Una tarde de martes a viernes, con paseo por los bosques de Palermo. Es de lo más cercano a vuestro barrio.",
+    "visit": "Abre de martes a domingo, según las funciones. Entradas en planetario.buenosaires.gob.ar. Mirad allí en marzo la programación, los precios y las noches de telescopio.",
+    "when": "Una tarde de martes a viernes, con paseo por los bosques de Palermo. Os queda cerca: está en Palermo.",
     "lat": -34.56965,
     "lon": -58.41172
   },
@@ -198,7 +198,7 @@ export const places: Place[] = [
     "year": "2001",
     "author": "AFT Arquitectos (Gastón Atelman, Martín Fourcade y Alfredo Tapia)",
     "description": "Museo de arte latinoamericano abierto el 21 de septiembre de 2001 en torno a la colección de Eduardo Costantini. Reúne obras de Frida Kahlo, Diego Rivera, Tarsila do Amaral, Xul Solar y Antonio Berni.",
-    "look": "Buscad Abaporu, de Tarsila do Amaral, y dos autorretratos de Frida Kahlo de los años cuarenta. Preguntad antes qué obras están en sala.",
+    "look": "Ya dentro, buscad Abaporu, de Tarsila do Amaral, y dos autorretratos de Frida Kahlo de los años cuarenta. Preguntad antes qué obras están en sala.",
     "facts": [
       "En 2026 Costantini compró la colección Daros Latinamerica, de 1.233 obras, y los fondos casi se duplicaron.",
       "El edificio salió de un concurso internacional de 1997 que ganó un estudio de Córdoba.",

@@ -14,6 +14,7 @@ import { useStore } from "../lib/store";
 import { sharePostal } from "../lib/postal";
 import { Scene } from "../Scene";
 import { Bar, Icon, Page, Sticker } from "../ui";
+import { AventuraCard } from "./AventuraLazy";
 
 export function DayFacts({ id }: { id: string }) {
   const d = days.find((x) => x.id === id);
@@ -65,6 +66,7 @@ export function Hoy() {
           <div className="stickers">{cast.map((a) => <Sticker key={a.id} a={a} />)}</div>
           <button className="row" onClick={() => go("apuesta")}><b>La apuesta de hoy</b><span>Tres animales cada uno. Quien pierda, ceba el mate.</span></button>
           <button className="row" onClick={() => go(`viaje/cuaderno/${day.id}`)}><b>Itinerario completo</b><span>Alojamiento, los demás días y vuestra nota.</span></button>
+          <AventuraCard line />
           <PillCard id={(pills.filter((p) => p.zone === day.zone)[day.dayNumber % 9] ?? pill).id} />
         </div>
       </main>
@@ -86,23 +88,25 @@ export function Hoy() {
         </div>
       </section>
       <div className="body">
-        {over ? (
+        {!over && <AventuraCard />}
+        {over && (
           <>
             <p className="lead">Habéis visto {seen} de los {cards.length} animales y lugares de la guía.</p>
             <button className="big" onClick={async () => setMsg(await sharePostal(cards.filter((a) => s.seen[a.id]?.seen)))}><Icon name="share" />Crear la lámina del viaje</button>
             <p role="status">{msg}</p>
           </>
-        ) : (
-          <button className="pack-cta" onClick={() => go("sobre")}>
-            <span><b>Lección de hoy</b>Tres fichas, una historia y cuatro preguntas. Dos minutos.</span>
-            <span className="trio" aria-hidden="true">{nextPack(cards, s.learned).map((a) => <i key={a.id} data-zone={a.home}><img src={art[a.id]} alt="" /></i>)}</span>
-          </button>
         )}
         {!over && <Todo limit={3} />}
         <section className="tally">
           <div><strong>{learned}</strong> reconocidas <Bar value={learned} max={cards.length} label="Fichas reconocidas" /></div>
           <div><strong>{seen}</strong> vistas <Bar value={seen} max={cards.length} label="Fichas vistas" /></div>
         </section>
+        {!over && (
+          <button className="pack-cta" onClick={() => go("sobre")}>
+            <span><b>Repaso del día</b>Tres fichas, una historia y cuatro preguntas. Dos minutos.</span>
+            <span className="trio" aria-hidden="true">{nextPack(cards, s.learned).map((a) => <i key={a.id} data-zone={a.home}><img src={art[a.id]} alt="" /></i>)}</span>
+          </button>
+        )}
         <button className="star" data-zone={star.home} onClick={() => go(`animal/${star.id}`)}>
           <img src={art[star.id]} alt="" />
           <span><small>La especie del día</small><b>{star.commonName}</b>{star.funFacts[0]}</span>

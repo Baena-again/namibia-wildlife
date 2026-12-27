@@ -34,6 +34,8 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // The default clean-up matches by scope prefix and would wipe the Argentina app's offline copy.
+        cleanupOutdatedCaches: false,
         // Precache the whole app + bundled animal images & fonts → full offline.
         globPatterns: ["**/*.{js,css,html,svg,png,jpg,jpeg,webp,woff,woff2}"],
         // The Argentina app lives under this scope with its own service worker.

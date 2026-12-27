@@ -14,6 +14,7 @@ import { go, today } from "../lib/route";
 import { useStore } from "../lib/store";
 import { Icon, Page, Sticker, Search } from "../ui";
 import { Scene } from "../Scene";
+import { SavePhotos } from "../Fotos";
 import { StylePicker } from "../lib/style";
 import { DayFacts, PillCard, Seg, Todo } from "./Hoy";
 
@@ -59,6 +60,7 @@ export function Viaje() {
       <div className="body">
         {!z && <p className="center">Tocad una etapa del mapa</p>}
         <div className="links">{LINKS.map(([to, n, t]) => <button key={to} className="row" onClick={() => go(`viaje/${to}`)}><b>{n}</b><span>{t}</span></button>)}</div>
+        <SavePhotos />
         <h2>Estilo</h2>
         <p className="note">El mismo contenido, con tres aspectos.</p>
         <StylePicker />

@@ -2,8 +2,11 @@ import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { localDay } from "./engine";
 
+/** A stray % in a typed address must not leave a blank screen. */
+const decode = (s: string) => { try { return decodeURIComponent(s); } catch { return s; } };
+
 /** Hash routing, so the phone's own back button works and links survive offline. */
-const read = () => location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
+const read = () => location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decode);
 
 /** Scroll position per screen: closing an animal returns you to where you were. */
 const scrolled: Record<string, number> = {};

@@ -29,6 +29,18 @@ describe("álbum", () => {
       expect(a.imgCm).toBeGreaterThan(0);
     }
   });
+  it("keeps look-alikes apart from the animal itself", () => {
+    for (const a of animals) {
+      expect(a.others.length, a.id).toBeLessThanOrEqual(3);
+      expect(unique(a.others.map((o) => o.name)), a.id).toBe(true);
+      for (const o of a.others) {
+        expect(o.name.trim(), a.id).toBeTruthy();
+        expect(o.text, `${a.id}: ${o.name}`).toMatch(/^[A-ZÁÉÍÓÚÑ].*\.$/);
+        expect(animals.map((x) => x.commonName), `${a.id}: ${o.name} has a card`).not.toContain(o.name);
+        expect(a.distinguish, `${a.id} talks about ${o.name}`).not.toContain(o.name);
+      }
+    }
+  });
   it("never sends anyone to the closed walkway", () => {
     for (const a of animals) expect(`${a.spottingTips} ${a.whereToSee}`).not.toMatch(/Garganta/);
     for (const p of pills) expect(p.where).not.toMatch(/Garganta/);

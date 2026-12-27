@@ -26,7 +26,13 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Pesa como un gato doméstico grande, con una cola casi tan larga como el cuerpo"
     },
     "description": "Mamífero de cabeza triangular, hocico largo y muy móvil y cola anillada que suele llevar levantada. Las hembras y los jóvenes van en grupos de hasta 30, mientras que el macho adulto es solitario.",
-    "distinguish": "Se distingue del aguará popé (el mapache de la zona) por su hocico afilado, su cola larga y sus hábitos diurnos; el aguará popé tiene un antifaz negro, cuerpo rechoncho y sale sobre todo del atardecer a la mañana.",
+    "distinguish": "Hocico largo y afilado, y cola larga con anillos claros y oscuros, que suele llevar levantada. El cuerpo es pardo rojizo, con las patas más oscuras. Se mueve de día.",
+    "others": [
+      {
+        "name": "Aguará popé (el mapache de la zona)",
+        "text": "Tiene un antifaz negro y el cuerpo rechoncho, y sale sobre todo del atardecer a la mañana."
+      }
+    ],
     "spottingTips": "Es el mamífero que más se deja ver en Iguazú: suele cruzarse con los visitantes en las pasarelas y ronda las zonas de comida. Puede morder y transmitir enfermedades, así que no le deis de comer ni lo toquéis, y llevad la comida guardada.",
     "march": "",
     "whereToSee": [
@@ -65,7 +71,13 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "El mayor de los tucanes"
     },
     "description": "El mayor de los tucanes: cuerpo negro brillante, garganta y pecho blancos y un enorme pico anaranjado con una gran mancha negra en la punta. Come sobre todo fruta, que completa con insectos, huevos y pollos de otras aves.",
-    "distinguish": "El otro tucán grande de Misiones, el tucán pico verde, es más pequeño (42–48 cm), con el pico verdoso y la garganta y el pecho amarillos con rojo debajo. Si el pico es naranja y la garganta blanca, es el tucán grande.",
+    "distinguish": "Pico enorme y anaranjado, con una gran mancha negra en la punta. La garganta y el pecho son blancos, y el resto del cuerpo, negro, con una mancha roja bajo la cola.",
+    "others": [
+      {
+        "name": "Tucán pico verde",
+        "text": "El otro tucán grande de Misiones. Es más pequeño (42–48 cm), con el pico verdoso y la garganta y el pecho amarillos, con rojo debajo."
+      }
+    ],
     "spottingTips": "En el Parque Nacional Iguazú, mirad hacia las copas de los árboles mientras recorréis los circuitos de las cataratas: suele ir solo o en grupos pequeños, saltando de rama en rama. En vuelo alterna aleteos fuertes y planeos, con una trayectoria ondulada.",
     "march": "",
     "whereToSee": [
@@ -105,7 +117,13 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Más pequeña que el tucán grande y mucho más ligera"
     },
     "description": "Córvido social y ruidoso, de cabeza y pecho negros, dorso azul violáceo oscuro, vientre crema amarillento y ojos amarillos con manchas azules alrededor. Lleva un copete corto y aterciopelado.",
-    "distinguish": "La urraca azul, también citada en Misiones, es algo mayor (38–40 cm), azul por todo el cuerpo salvo cabeza y pecho negros, y de ojos oscuros. La urraca común tiene el vientre y la punta de la cola claros y el ojo amarillo.",
+    "distinguish": "Ojo amarillo con manchas azules alrededor, sobre una cabeza negra de copete corto. El vientre y la punta de la cola son de color crema; el dorso, azul oscuro.",
+    "others": [
+      {
+        "name": "Urraca azul",
+        "text": "Algo mayor (38–40 cm), azul por todo el cuerpo salvo la cabeza y el pecho, que son negros, y con los ojos oscuros."
+      }
+    ],
     "spottingTips": "Buscadla en grupo en las zonas concurridas del Parque Nacional Iguazú, a menudo comiendo en el suelo. Está muy acostumbrada a la gente y se acerca mucho: no le deis comida ni dejéis la vuestra a su alcance.",
     "march": "Está todo el año, y suele buscar comida en grupos de hasta 10 o 12 aves.",
     "whereToSee": [
@@ -146,8 +164,14 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Tan largo como un hornero, pero con alas largas y afiladas"
     },
     "description": "Ave emblema del Parque Nacional Iguazú: parda, con la cabeza grisácea y alas largas y agudas. Duerme y cría en las paredes de roca junto a los saltos o detrás de ellos, y atraviesa las cortinas de agua para llegar.",
-    "distinguish": "Las golondrinas suelen tener la cola más ahorquillada y se posan en cables o ramas; el vencejo pasa mucho más tiempo volando y solo se agarra a paredes verticales. Una silueta oscura que entra en la cascada es la mejor pista.",
-    "spottingTips": "Id temprano, cuando las bandadas salen a comer, o quedaos hasta el atardecer, cuando vuelven a dormir tras el agua. Buscad siluetas oscuras contra la espuma y rocas mojadas con aves agarradas, siempre desde la pasarela.",
+    "distinguish": "Alas largas y afiladas, en forma de hoz, cuerpo pardo oscuro y cola corta. Pasa casi todo el tiempo volando y solo se agarra a paredes verticales. Una silueta oscura que entra en la cascada es la mejor pista.",
+    "others": [
+      {
+        "name": "Golondrinas",
+        "text": "Suelen tener la cola más ahorquillada y se posan en cables o ramas."
+      }
+    ],
+    "spottingTips": "Id a primera hora, desde la apertura a las 8:00, o guardaos una pasarela con vistas a los saltos para el final de la visita. El regreso en masa a dormir tras el agua es al atardecer, y en marzo el sol se pone después del cierre del parque (18:00), así que no contéis con verlo entero. Buscad siluetas oscuras contra la espuma y rocas mojadas con aves agarradas, siempre desde la pasarela.",
     "march": "Presente en marzo: se considera residente todo el año, y grupos de observadores vieron miles entrando tras las cataratas al atardecer en marzo de 2024 (también en marzo de 2025 y 2026).",
     "whereToSee": [
       "Circuitos Superior e Inferior"
@@ -184,7 +208,8 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Más ligero que un gato doméstico"
     },
     "description": "Mono pardo oscuro, de patas y cola casi negras, con la cara enmarcada en blanco y dos mechones negros en la cabeza que parecen cuernos. Es diurno y vive en grupos en los árboles.",
-    "distinguish": "Los dos «cuernitos» negros y la cara bordeada de blanco lo delatan. El coatí también trepa, pero tiene el hocico largo y la cola anillada.",
+    "distinguish": "Dos mechones negros en la cabeza, como cuernitos, y la cara bordeada de un blanco crema. El cuerpo es pardo, y las patas y la cola, casi negras.",
+    "others": [],
     "spottingTips": "Mirad a las copas y a media altura en el Paseo Inferior y el Sendero Macuco, y prestad atención a los silbidos y al ruido de ramas y frutos. Algunos roban comida: no les deis nada y mantened las mochilas cerradas.",
     "march": "",
     "whereToSee": [
@@ -220,11 +245,17 @@ const cards: Omit<Animal, "image">[] = [
     "see": 3,
     "size": {
       "measure": "Longitud 2–2,5 m (excepcional 3,5 m)",
-      "weight": "Muy variable; se citan 23–65 kg en cautividad",
+      "weight": "Muy variable: 23–65 kg en cautividad",
       "compare": "Los adultos suelen ser más largos que la altura de una persona"
     },
-    "description": "Caimán robusto de color verde oliva claro, con el hocico corto y muy ancho que le da su otro nombre, yacaré ñato. Prefiere aguas dulces tranquilas y come desde caracoles hasta peces, aves y pequeños mamíferos.",
-    "distinguish": "El yacaré negro tiene el hocico más estrecho y alargado y manchas oscuras bien definidas en la mandíbula inferior. En el overo, el hocico es corto y ancho.",
+    "description": "Caimán robusto de tonos verde oliva, más oscuro por el lomo, con el hocico corto y muy ancho que le da su otro nombre, yacaré ñato. Prefiere aguas dulces tranquilas y come desde caracoles hasta peces, aves y pequeños mamíferos.",
+    "distinguish": "Hocico corto y muy ancho. El dorso es oscuro y acorazado, y los flancos y el vientre, de un verde amarillento.",
+    "others": [
+      {
+        "name": "Yacaré negro",
+        "text": "Tiene el hocico más estrecho y alargado, y manchas oscuras bien definidas en la mandíbula inferior."
+      }
+    ],
     "spottingTips": "Desde las pasarelas, revisad con calma las orillas y los remansos del río. Mantened siempre la distancia, no salgáis del sendero y, si aparece uno en la pasarela, retroceded y avisad a los guardaparques.",
     "march": "",
     "whereToSee": [
@@ -261,8 +292,14 @@ const cards: Omit<Animal, "image">[] = [
       "weight": "160–300 g",
       "compare": "Pequeña, con la cola casi tan larga como el cuerpo"
     },
-    "description": "Ardilla de color oliváceo, vientre gris o crema y cola larga y frondosa. Es diurna, muy arborícola y casi siempre solitaria.",
-    "distinguish": "Es la ardilla nativa de la selva misionera. La que podríais ver en el Jardín Botánico de Buenos Aires es otra: la ardilla de panza roja, asiática e introducida, de vientre rojizo.",
+    "description": "Ardilla de color oliváceo, vientre gris o crema y cola larga, frondosa y algo rojiza. Es diurna, muy arborícola y casi siempre solitaria.",
+    "distinguish": "Ardilla pequeña de color oliváceo, con el vientre crema y una cola larga y frondosa de tono rojizo. Es la ardilla nativa de la selva misionera.",
+    "others": [
+      {
+        "name": "Ardilla de panza roja",
+        "text": "Asiática e introducida, tiene el vientre rojizo. Es la que podríais ver en el Jardín Botánico de Buenos Aires."
+      }
+    ],
     "spottingTips": "Buscadla por la mañana y por la tarde en los troncos y a media altura, sobre todo cerca de palmeras pindó con fruto. Si se asusta, sube corriendo y suelta un castañeteo continuo que la delata.",
     "march": "",
     "whereToSee": [
@@ -301,8 +338,14 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Parecido a un conejo grande de patas finas"
     },
     "description": "Roedor esbelto de patas largas, lomo curvo y cola apenas visible, con pelaje amarillento oliváceo de aspecto jaspeado. Es diurno y vive en el suelo de la selva.",
-    "distinguish": "La paca es mucho más pesada (7–15 kg), nocturna y con hileras de manchas blancas. El cuis es bastante más pequeño (26–32 cm), rechoncho y de patas cortas.",
-    "spottingTips": "Caminad en silencio por el Sendero Macuco a primera hora o al final de la tarde, que es cuando está más activo, y mirad el suelo entre la hojarasca. Es tímido y huye a toda velocidad.",
+    "distinguish": "Patas largas y finas, lomo curvo y cola que apenas se ve. El pelaje es amarillento y jaspeado, sin manchas.",
+    "others": [
+      {
+        "name": "Paca",
+        "text": "Es mucho más pesada (7–15 kg), nocturna y con hileras de manchas blancas."
+      }
+    ],
+    "spottingTips": "Caminad en silencio por el Sendero Macuco a primera hora y mirad el suelo entre la hojarasca. También está activo al final de la tarde, pero el acceso al sendero cierra a las 15:00. Es tímido y huye a toda velocidad.",
     "march": "",
     "whereToSee": [
       "Sendero Macuco (Parque Nacional Iguazú)",
@@ -339,8 +382,18 @@ const cards: Omit<Animal, "image">[] = [
       "weight": "18–65 kg",
       "compare": "Parecida en tamaño a un corzo"
     },
-    "description": "Ciervo de selva robusto y de color rojizo, con la frente muy oscura y la garganta blanquecina. Solo el macho lleva astas, rectas y sin ramificar, y casi siempre va sola.",
-    "distinguish": "La corzuela enana es claramente más pequeña, de rojo más intenso y patas muy oscuras. La corzuela parda es pardo grisácea, de vientre claro, y poco frecuente en la selva.",
+    "description": "Ciervo de selva robusto y de cuerpo rojizo y cuello más gris, con la frente muy oscura y la garganta blanquecina. Solo el macho lleva astas, rectas y sin ramificar, y casi siempre va sola.",
+    "distinguish": "Cuerpo rojizo, frente muy oscura y garganta blanquecina, con el cuello más gris. Las astas del macho, que es el del dibujo, son cortas, rectas y sin ramificar; la hembra no tiene.",
+    "others": [
+      {
+        "name": "Corzuela enana",
+        "text": "Claramente más pequeña, de un rojo más intenso y con las patas muy oscuras."
+      },
+      {
+        "name": "Corzuela parda",
+        "text": "De color pardo grisáceo, con el vientre claro. Es poco frecuente en la selva."
+      }
+    ],
     "spottingTips": "Está activa de día y de noche. Vuestra mejor opción es caminar en silencio por un sendero de selva, como el Macuco, a primera hora; es tímida, así que paraos y observadla de lejos.",
     "march": "",
     "whereToSee": [
@@ -378,8 +431,14 @@ const cards: Omit<Animal, "image">[] = [
       "weight": "4,5–8,5 kg",
       "compare": "Del tamaño de un perro pequeño"
     },
-    "description": "Zorro compacto de pelo corto y oscuro, a menudo con una banda negra en el lomo y las patas y la punta de la cola casi negras. Vive en pareja estable, a veces con sus juveniles.",
-    "distinguish": "Se parece al zorro gris pampeano, pero es más robusto, con hocico y orejas más cortos, patas oscuras y cola más corta y menos voluminosa.",
+    "description": "Zorro compacto de pelo corto y oscuro, a menudo con una banda negra en el lomo y con la parte baja de las patas y la punta de la cola casi negras. Vive en pareja estable, a veces con sus juveniles.",
+    "distinguish": "La parte baja de las patas y la punta de la cola son casi negras, y una banda oscura le recorre el lomo. Es un zorro compacto y robusto, de pelo corto y gris oscuro.",
+    "others": [
+      {
+        "name": "Zorro gris pampeano",
+        "text": "Es menos robusto, con el hocico y las orejas más largos y la cola más larga y voluminosa. No tiene las patas tan oscuras."
+      }
+    ],
     "spottingTips": "Es nocturno y crepuscular, aunque a veces se mueve de día. Estad atentos al amanecer y al anochecer en los caminos de selva; si lo veis, no lo atraigáis con comida.",
     "march": "",
     "whereToSee": [
@@ -419,7 +478,13 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Parecido a un jabalí pequeño, del peso de un perro mediano o grande"
     },
     "description": "Animal rechoncho, de pelo duro gris negruzco, patas finas y un collar de pelos claros por delante de los hombros. Vive en pequeños grupos, por lo general de unos 10.",
-    "distinguish": "El pecarí labiado, la otra especie de la selva misionera, es mayor y más oscuro, tiene una banda blanca en la mandíbula en lugar de collar y forma manadas mucho más grandes.",
+    "distinguish": "Un collar de pelos claros por delante de los hombros, sobre un pelaje duro gris negruzco. El cuerpo es rechoncho, y las patas, finas.",
+    "others": [
+      {
+        "name": "Pecarí labiado",
+        "text": "La otra especie de la selva misionera. Es mayor y más oscuro, tiene una banda blanca en la mandíbula en lugar de collar y forma manadas mucho más grandes."
+      }
+    ],
     "spottingTips": "Poco probable en una visita normal: es sobre todo nocturno, aunque también se mueve a primera hora de la mañana y al crepúsculo. Si aparece un grupo, quedaos a distancia y dejadlo pasar.",
     "march": "",
     "whereToSee": [
@@ -458,7 +523,8 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Pesa como dos o tres personas adultas, sobre patas cortas"
     },
     "description": "El mamífero terrestre más grande de la región, también llamado anta: cuerpo macizo pardo, crin corta y una pequeña trompa flexible con la que ramonea. Es solitario y nocturno.",
-    "distinguish": "El adulto es inconfundible por su tamaño y su trompa. Las crías son pardas con rayas y manchas claras, que pierden hacia los siete u ocho meses.",
+    "distinguish": "Inconfundible por la pequeña trompa y el tamaño: un cuerpo macizo y pardo sobre patas cortas, con una crin corta en la nuca. Las crías, que no salen en el dibujo, tienen rayas y manchas claras y las pierden hacia los siete u ocho meses.",
+    "others": [],
     "spottingTips": "Muy difícil de ver, porque se mueve de noche y cerca del agua. De día, fijaos en los senderos que deja marcados entre sus zonas de descanso y de comida, y si veis uno, dejadle espacio.",
     "march": "",
     "whereToSee": [
@@ -497,7 +563,17 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Como un perro mediano, bastante más grande que un gato doméstico"
     },
     "description": "El mayor de los pequeños gatos manchados, también llamado gato onza: cuerpo alargado, cola corta y manchas negras alargadas que forman estrías en el cuello. Es solitario y sobre todo nocturno.",
-    "distinguish": "El margay parece un ocelote en pequeño, pero tiene ojos muy grandes y una cola mucho más larga y gruesa; el tirica es aún menor. El yaguareté es muchísimo más grande y luce rosetas.",
+    "distinguish": "Manchas negras alargadas que en el cuello forman rayas, sobre un cuerpo del tamaño de un perro mediano. La cola es más bien corta y tiene bandas oscuras.",
+    "others": [
+      {
+        "name": "Margay",
+        "text": "Parece un ocelote en pequeño, pero tiene los ojos muy grandes y una cola mucho más larga y gruesa."
+      },
+      {
+        "name": "Tirica",
+        "text": "Otro gato manchado, aún menor que el margay."
+      }
+    ],
     "spottingTips": "Verlo sería un golpe de suerte. Caza de noche en el suelo, aunque también se mueve por la mañana y a última hora de la tarde: si estáis en la selva a esas horas, caminad despacio y en silencio, y no os acerquéis si aparece.",
     "march": "",
     "whereToSee": [
@@ -534,8 +610,9 @@ const cards: Omit<Animal, "image">[] = [
       "weight": "60–119 kg (machos mayores que hembras)",
       "compare": "Pesa más o menos como una persona adulta, y es el mayor felino de América"
     },
-    "description": "Felino robusto y poderoso, de pelaje ocre dorado cubierto de rosetas negras con puntitos en su interior. Es solitario y está en peligro crítico en Argentina, donde es Monumento Natural.",
-    "distinguish": "El puma, el otro gran felino de Iguazú, es de color liso, sin manchas. El ocelote también es manchado, pero mucho más pequeño: no pasa de unos 18 kg.",
+    "description": "Felino robusto y poderoso, de pelaje ocre dorado cubierto de rosetas negras. Es solitario y está en peligro crítico en Argentina, donde es Monumento Natural.",
+    "distinguish": "Rosetas negras por todo el cuerpo, sobre un pelaje ocre dorado, y una complexión muy robusta. De cerca, muchas rosetas llevan puntitos negros dentro, un detalle que en el dibujo no se aprecia.",
+    "others": [],
     "spottingTips": "Casi nadie lo ve: buscad más bien sus huellas en los caminos de tierra. Si apareciera, no os acerquéis ni corráis; mantened la calma y el grupo unido, alejaos despacio dejándole una salida y avisad a los guardaparques.",
     "march": "",
     "whereToSee": [
@@ -574,8 +651,9 @@ const cards: Omit<Animal, "image">[] = [
       "weight": "40–70 g",
       "compare": "Tan largo como el vencejo de cascada"
     },
-    "description": "El ave nacional de Argentina: parda rojiza por encima, más clara por debajo, con la garganta blanquecina y la cola corta. Camina por el suelo buscando insectos y construye un nido de barro con forma de horno.",
-    "distinguish": "Es un ave de tonos canela lisos, sin copete ni antifaz, que anda por el suelo en lugar de cazar desde una rama. La pista definitiva es el nido: una bola de barro con entrada lateral sobre un árbol, poste o edificio.",
+    "description": "El ave nacional de Argentina: parda rojiza por encima, más clara por debajo, con la garganta blanquecina y la cola rojiza. Camina por el suelo buscando insectos y construye un nido de barro con forma de horno.",
+    "distinguish": "Tonos canela lisos, garganta blanquecina y cola rojiza, sin copete. Anda por el suelo en lugar de cazar desde una rama. La pista definitiva es el nido, que no sale en el dibujo: una bola de barro con entrada lateral sobre un árbol, poste o edificio.",
+    "others": [],
     "spottingTips": "En Buenos Aires, mirad el césped de los parques y los senderos de Costanera Sur, donde es muy habitual, y buscad sus hornos en ramas y postes. También aparece en las calles de Puerto Iguazú.",
     "march": "",
     "whereToSee": [
@@ -612,17 +690,23 @@ const cards: Omit<Animal, "image">[] = [
     "see": 5,
     "size": {
       "measure": "Longitud 28–33 cm",
-      "weight": "Unos 80–120 g, según la fuente",
+      "weight": "Unos 80–120 g",
       "compare": "La misma cotorra argentina que vive en Madrid y Barcelona"
     },
     "description": "Loro verde brillante con la frente y el pecho grises, el pico anaranjado y la cola larga y puntiaguda. Vive siempre en grupo y arma mucho ruido.",
-    "distinguish": "En Buenos Aires hay otros loros, escapados o liberados, pero la cotorra es el único autóctono de la ciudad. Fijaos en la frente y el pecho grises; el ñanday, que también se ve en la ciudad, tiene la cabeza negra.",
+    "distinguish": "Frente, mejillas y pecho grises, en un loro verde de pico anaranjado y cola larga y puntiaguda. En las alas asoma algo de azul. Es el único loro autóctono de la ciudad de Buenos Aires.",
+    "others": [
+      {
+        "name": "Ñanday",
+        "text": "También se ve en Buenos Aires. Tiene la cabeza negra."
+      }
+    ],
     "spottingTips": "Guiaos por el griterío y buscad enormes nidos de palitos en lo alto de los árboles o en postes. Es muy común en todos los parques y plazas de la ciudad, incluidos los de Palermo.",
     "march": "",
     "whereToSee": [
       "Bosques de Palermo",
       "Parques y plazas de Buenos Aires",
-      "Puerto Iguazú (menos citada)"
+      "Puerto Iguazú (más difícil)"
     ],
     "funFacts": [
       "Es uno de los dos únicos loros que no crían en huecos, sino en nidos de ramitas hechos por ellos; algunos nidos comunales llegan a pesar 200 kg.",
@@ -657,7 +741,13 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Más grande que un hornero"
     },
     "description": "Pájaro robusto y ruidoso, de vientre amarillo, dorso pardo y cabeza negra con una ancha ceja blanca. Come casi de todo: caza insectos al vuelo, atrapa pequeños vertebrados y hasta pesca.",
-    "distinguish": "En Iguazú se parece mucho al benteveo mediano (Myiozetetes similis), que es claramente menor (16–18,5 cm). Fijaos en el tamaño, el pico negro grueso y los bordes rojizos de alas y cola del benteveo común.",
+    "distinguish": "Cabeza negra con una ancha ceja blanca, garganta blanca y vientre amarillo vivo. El pico es negro y grueso, y las alas y la cola tienen los bordes rojizos.",
+    "others": [
+      {
+        "name": "Benteveo mediano",
+        "text": "Se le parece mucho y también vive en Iguazú, pero es claramente menor (16–18,5 cm). No tiene el pico tan grueso ni los bordes tan rojizos."
+      }
+    ],
     "spottingTips": "Aprended su grito de tres notas, «ben-te-veo», y buscad al dueño en una rama alta y despejada. Aparece en Costanera Sur, en parques de Buenos Aires y en Iguazú.",
     "march": "",
     "whereToSee": [
@@ -701,7 +791,8 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Más largo que una cotorra y sobre patas altas"
     },
     "description": "Ave gris parduzca de patas largas, con pecho y frente negros, vientre blanco y copete en la nuca. Es ruidosa y vigilante, y anda por céspedes, pastizales y orillas.",
-    "distinguish": "Es la única limícola con copete de Sudamérica. En vuelo muestra una ancha franja blanca en las alas, el obispillo blanco y la cola negra.",
+    "distinguish": "Copete fino en la nuca, pecho negro y patas largas y rojizas: es la única limícola con copete de Sudamérica. En vuelo muestra una ancha franja blanca en las alas, el obispillo blanco y la cola negra.",
+    "others": [],
     "spottingTips": "Buscadlo en céspedes y orillas abiertas: Costanera Sur, los parques de Buenos Aires y Laguna Nimez. Si grita y os sobrevuela, está defendiendo nido o pollos: alejaos.",
     "march": "",
     "whereToSee": [
@@ -743,9 +834,15 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Del tamaño de un hornero"
     },
     "description": "Pájaro gris por encima y blanco por debajo, con la cabeza, el copete y el babero de un rojo vivo. Busca semillas, frutos e insectos en el suelo, en pareja o en grupos pequeños.",
-    "distinguish": "La cardenilla, que también se ve en Costanera Sur, tiene la garganta negra, el dorso más oscuro y el pico amarillo vivo. Los jóvenes del cardenal común tienen la cabeza de un pardo anaranjado apagado, no roja.",
+    "distinguish": "Cabeza, copete puntiagudo y babero de un rojo vivo, sobre un cuerpo gris por encima y blanco por debajo. Los jóvenes, que no salen en el dibujo, tienen la cabeza de un pardo anaranjado apagado.",
+    "others": [
+      {
+        "name": "Cardenilla",
+        "text": "También se ve en Costanera Sur. Tiene la garganta negra, el dorso más oscuro y el pico amarillo vivo."
+      }
+    ],
     "spottingTips": "En Costanera Sur, mirad el suelo y los arbustos junto a las lagunas, mejor al amanecer o al atardecer. Cuando se excita levanta el copete y es inconfundible.",
-    "march": "Presente en marzo: hay registros de marzo de 2026 en Costanera Sur.",
+    "march": "También está en marzo: ese mes se vio en 2026 en Costanera Sur.",
     "whereToSee": [
       "Reserva Ecológica Costanera Sur"
     ],
@@ -782,7 +879,13 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Como un conejillo de Indias doméstico, en versión silvestre"
     },
     "description": "Pequeño roedor rechoncho, sin cola, de cabeza grande y pelaje pardo oliváceo jaspeado de negro. Vive en grupos entre pastos y matorrales densos.",
-    "distinguish": "Es mucho más pequeño que el coipo, no tiene cola y sus incisivos son blancos, no anaranjados. Una rata tiene cola larga; el cuis parece una bolita sin ella.",
+    "distinguish": "Una bolita sin cola, de cabeza grande, patas cortas y orejas pequeñas. El pelaje es pardo oliváceo, jaspeado de negro.",
+    "others": [
+      {
+        "name": "Rata",
+        "text": "Tiene una cola larga y bien visible."
+      }
+    ],
     "spottingTips": "En Costanera Sur, caminad despacio a primera hora o al final de la tarde y mirad los bordes de los senderos junto a las cortaderas: sale a pastar un momento y corre a cubrirse.",
     "march": "",
     "whereToSee": [
@@ -816,12 +919,18 @@ const cards: Omit<Animal, "image">[] = [
     "see": 4,
     "size": {
       "measure": "Caparazón de hasta 40 cm",
-      "weight": "Sin dato fiable; se citan unos 5 kg",
+      "weight": "Unos 5 kg, dato poco seguro",
       "compare": "Un caparazón del tamaño de una bandeja de horno pequeña"
     },
     "description": "Tortuga de agua dulce grande y aplanada, de caparazón oscuro con borde amarillo. Tiene la cabeza ancha, el hocico puntiagudo y dos barbillas bicolores bajo el mentón.",
-    "distinguish": "En Costanera Sur también viven la tortuga pintada y la de cuello largo. Fijaos en la cabeza: en esta, una franja negra sale de la nariz, cruza el ojo y sigue hasta el cuello, blanco o crema por debajo, y del mentón cuelgan dos barbillas.",
-    "spottingTips": "Mirad con prismáticos las orillas y los juncales de las lagunas de Costanera Sur en horas de sol, cuando salen a asolearse. En Palermo hay registros en el Lago de Regatas.",
+    "distinguish": "Una franja negra que sale de la nariz, cruza el ojo y sigue hasta el cuello, y dos barbillas bicolores que cuelgan del mentón. El caparazón es oscuro, con el borde amarillo.",
+    "others": [
+      {
+        "name": "Tortuga de cuello largo",
+        "text": "También vive en Costanera Sur. Es menor (caparazón de hasta 28 cm), con la cabeza pequeña y puntiaguda y un cuello muy largo."
+      }
+    ],
+    "spottingTips": "Mirad con prismáticos las orillas y los juncales de las lagunas de Costanera Sur en horas de sol, cuando salen a asolearse. En Palermo se ha visto en el Lago de Regatas.",
     "march": "",
     "whereToSee": [
       "Reserva Ecológica Costanera Sur (lagunas)",
@@ -834,9 +943,9 @@ const cards: Omit<Animal, "image">[] = [
     "kind": "escama",
     "sizeClass": 2,
     "colours": [
-      "verde",
       "marron",
-      "gris"
+      "gris",
+      "amarillo"
     ],
     "imgCm": 50,
     "kg": 5
@@ -857,11 +966,17 @@ const cards: Omit<Animal, "image">[] = [
     "see": 4,
     "size": {
       "measure": "Longitud total hasta 1,2–1,4 m, cola incluida (hembras hasta 1 m)",
-      "weight": "Unos 5 kg de media; se citan hasta 8 kg",
+      "weight": "Unos 5 kg de media, hasta 8 kg",
       "compare": "Un lagarto que, estirado, supera el metro"
     },
     "description": "El mayor de los tegus: un lagarto corpulento, negruzco, con bandas transversales de manchas amarillentas y blancas hasta la cola. Es diurno y come de todo: insectos, huevos, caracoles, peces, roedores y fruta.",
-    "distinguish": "Mucha gente lo confunde con una iguana, pero no lo es. Fijaos en el cuerpo pesado con bandas de manchas claras; las crías llevan la cabeza y el cuello verde esmeralda.",
+    "distinguish": "Cuerpo pesado y negruzco, con bandas de manchas blancas y amarillentas hasta la punta de la cola. Las crías, que no salen en el dibujo, llevan la cabeza y el cuello de color verde esmeralda.",
+    "others": [
+      {
+        "name": "Iguana",
+        "text": "Mucha gente llama así al lagarto overo, pero no lo es."
+      }
+    ],
     "spottingTips": "En Costanera Sur, buscadlo a pleno sol en los senderos o asoleándose a orillas de las lagunas, en las horas más cálidas. En Iguazú vive en el suelo de la selva. No lo acorraléis ni le deis comida: se defiende a coletazos y mordiscos.",
     "march": "Marzo es el final de su temporada: está activo de septiembre a abril y después pasa el invierno en madrigueras. Id en un día cálido y soleado.",
     "whereToSee": [
@@ -901,7 +1016,8 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Más o menos como un gato grande, con cola larga y redonda"
     },
     "description": "Roedor acuático robusto, de cabeza triangular y grandes incisivos anaranjados. En Argentina también lo llaman «nutria», aunque es un roedor.",
-    "distinguish": "La cola larga y cilíndrica lo separa del carpincho, que es mucho mayor y no tiene cola visible, y del cuis, que no llega al kilo y vive en tierra entre los pastos.",
+    "distinguish": "Grandes incisivos anaranjados y una cola larga, cilíndrica y casi sin pelo. El hocico es blanquecino, y el pelaje, pardo.",
+    "others": [],
     "spottingTips": "Buscadlo a primera o última hora en las lagunas de Costanera Sur, nadando con solo parte de la cabeza y el lomo fuera del agua o comiendo sobre una plataforma de plantas. Es sobre todo nocturno y crepuscular, aunque a veces se mueve de día.",
     "march": "",
     "whereToSee": [
@@ -938,8 +1054,14 @@ const cards: Omit<Animal, "image">[] = [
       "weight": "1,1–1,35 kg",
       "compare": "Larga como un biguá, pero con cuello de serpiente"
     },
-    "description": "Ave pescadora de cuello larguísimo y fino, pico recto como una daga y cola larga. El macho es negro verdoso con plumas plateadas en las alas; la hembra tiene cabeza y cuello pardos claros.",
-    "distinguish": "La ilustración muestra una HEMBRA, de cuello pardo; el macho lo tiene negro. El biguá se le parece, pero su pico acaba en gancho y su cuello y su cola son más cortos; ojo, porque el biguá joven también tiene el cuello pardo.",
+    "description": "Ave pescadora de cuello larguísimo y fino, pico recto como una daga y cola larga. El macho es negro verdoso con plumas plateadas en las alas; la hembra, que es la del dibujo, tiene la cabeza y el cuello pardos.",
+    "distinguish": "Cuello larguísimo y fino, pico recto como una daga y cola larga. El dibujo muestra una hembra, con la cabeza y el cuello pardos; el macho los tiene negros. Los dos llevan plumas plateadas en las alas.",
+    "others": [
+      {
+        "name": "Biguá",
+        "text": "Su pico acaba en gancho, y tiene el cuello y la cola más cortos. Ojo: el biguá joven también tiene el cuello pardo."
+      }
+    ],
     "spottingTips": "En Iguazú, mirad las rocas y ramas sobre el río desde las pasarelas; en Buenos Aires, los árboles junto a las lagunas de Costanera Sur. Suele posarse con las alas abiertas para secarse.",
     "march": "",
     "whereToSee": [
@@ -978,7 +1100,8 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Tan largo como un perro grande, pero con cuerpo de barril"
     },
     "description": "El roedor más grande del mundo: cuerpo robusto, hocico cuadrado, pelaje pardo áspero y dedos unidos en parte por membranas. Es muy sociable y vive siempre cerca del agua.",
-    "distinguish": "El coipo también es un roedor acuático y pardo, pero pesa como mucho unos 10 kg y tiene una cola larga y cilíndrica; el carpincho es enorme y no se le ve la cola.",
+    "distinguish": "Enorme, con cuerpo de barril, hocico cuadrado y sin cola visible. El pelaje es pardo rojizo y áspero.",
+    "others": [],
     "spottingTips": "Está más activo por la mañana y al anochecer; con calor se sumerge y solo asoman ojos, orejas y nariz. En Iguazú mirad las orillas desde las pasarelas del Circuito Superior, con suerte; cerca de Buenos Aires, la zona conocida es Nordelta (Tigre), mientras que en Costanera Sur es solo ocasional. Observadlo de lejos y sin darle comida.",
     "march": "",
     "whereToSee": [
@@ -988,7 +1111,7 @@ const cards: Omit<Animal, "image">[] = [
       "Reserva Ecológica Costanera Sur (muy ocasional)"
     ],
     "funFacts": [
-      "Puede aguantar unos 5 minutos bajo el agua para esconderse; alguna fuente llega a citar 10.",
+      "Puede aguantar unos 5 minutos bajo el agua para esconderse, y quizá hasta 10.",
       "Ante una amenaza da un grito parecido a un ladrido ronco y se zambulle en el agua."
     ],
     "kind": "pelo",
@@ -1019,7 +1142,8 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Pesa como una o dos personas adultas"
     },
     "description": "Camélido salvaje y esbelto, de lomo pardo rojizo, vientre blanco y cabeza grisácea. Suele vivir en grupos familiares de un macho territorial con hembras y crías.",
-    "distinguish": "Cuello y patas muy largos, sin cuernos ni joroba: nada que ver con el huemul, un ciervo robusto y de patas cortas que vive en bosque y ladera, no en la estepa abierta.",
+    "distinguish": "Cuello y patas muy largos, sin cuernos ni joroba. El lomo es pardo rojizo, el vientre blanco y la cara gris.",
+    "others": [],
     "spottingTips": "Atentos a la ventanilla en la estepa entre la Ruta 40 y El Chaltén, y conducid despacio. Es diurno y prefiere el terreno abierto y seco; no los alimentéis ni os acerquéis.",
     "march": "",
     "whereToSee": [
@@ -1058,8 +1182,9 @@ const cards: Omit<Animal, "image">[] = [
       "weight": "7,7–15 kg",
       "compare": "Con las alas abiertas, más ancho que el largo de una cama"
     },
-    "description": "Enorme carroñero de plumaje negro, collar blanco y cabeza desnuda, con la mayor envergadura de todas las aves terrestres. El macho lleva cresta y es claramente mayor que la hembra.",
-    "distinguish": "Frente al águila mora, es mucho más grande y oscuro por debajo, con collar blanco en el adulto; el águila tiene el vientre claro y una cola cortísima en cuña. Ojo con los cóndores jóvenes, que son pardos y aún no lucen el collar blanco.",
+    "description": "Enorme carroñero de plumaje negro con una franja blanca en las alas, collar blanco y cabeza desnuda, con la mayor envergadura de todas las aves terrestres. El macho lleva cresta y es claramente mayor que la hembra.",
+    "distinguish": "Collar blanco sobre un plumaje negro, cabeza desnuda y una gran franja blanca en las alas. El dibujo muestra un macho, con cresta; la hembra no la tiene. Los jóvenes, que no salen en el dibujo, son pardos y aún no lucen el collar blanco.",
+    "others": [],
     "spottingTips": "En El Chaltén, subid al Mirador de los Cóndores (unos 45 minutos y 100 m de desnivel) y repasad con prismáticos los acantilados del valle del río de las Vueltas: aprovecha las corrientes que suben por las paredes para planear sin esfuerzo.",
     "march": "",
     "whereToSee": [
@@ -1098,8 +1223,14 @@ const cards: Omit<Animal, "image">[] = [
       "weight": "Unos 3 kg",
       "compare": "Algo menor que un ganso doméstico"
     },
-    "description": "Ganso patagónico que pasta en grupo sobre la hierba. Macho y hembra parecen especies distintas: él tiene cabeza y cuello blancos; ella es parda, con la cabeza marrón rojiza.",
-    "distinguish": "El macho tiene las patas negras y la hembra, amarillentas. El cauquén real, o de cabeza gris, es más pequeño, con la cabeza gris ceniza y el pecho rojizo, y en él ambos sexos son iguales.",
+    "description": "Ganso patagónico que pasta en grupo sobre la hierba. Macho y hembra parecen especies distintas: él, que es el del dibujo, es blanco y gris, barrado de negro; ella es parda, con la cabeza marrón rojiza.",
+    "distinguish": "El macho, que es el del dibujo, tiene la cabeza y el cuello blancos, barras negras en el pecho y los flancos y las patas negras. La hembra, que no sale en el dibujo, es parda y barrada, con la cabeza marrón rojiza y las patas amarillentas.",
+    "others": [
+      {
+        "name": "Cauquén real (o de cabeza gris)",
+        "text": "Se confunde sobre todo con la hembra. Es más pequeño, con la cabeza gris ceniza y el pecho rojizo; en esta especie, machos y hembras son iguales."
+      }
+    ],
     "spottingTips": "Mirad las praderas húmedas y las orillas con césped de Laguna Nimez, y los pastizales junto a las rutas de la estepa. Suele estar caminando y pastando, rara vez en el agua.",
     "march": "En marzo sigue en la Patagonia: cría allí de septiembre a abril y luego parte de la población va hacia el sur de la provincia de Buenos Aires.",
     "whereToSee": [
@@ -1138,10 +1269,11 @@ const cards: Omit<Animal, "image">[] = [
       "weight": "2,5–3,5 kg",
       "compare": "Puede ser tan alto como un niño de diez años, y pesa menos que un gato"
     },
-    "description": "Flamenco de tono rosado pálido, con rojo en las alas y plumas de vuelo negras. Filtra el alimento con un pico curvo, claro en la base y negro en la punta.",
-    "distinguish": "Inconfundible en Laguna Nimez. Para confirmar la especie, mirad las patas: son grisáceas, con las articulaciones y los pies rosados o rojos. Los jóvenes son blanquecinos o grises, sin rosa.",
+    "description": "Flamenco de tono rosado pálido, con un rojo anaranjado en las alas y plumas de vuelo negras, que se ven sobre todo al volar. Filtra el alimento con un pico curvo, claro en la base y negro en la punta.",
+    "distinguish": "Patas grisáceas con las articulaciones y los pies rosados: es lo que confirma la especie. El plumaje es rosa pálido, con las alas más encendidas, y el pico, curvo y negro en la punta. Los jóvenes, que no salen en el dibujo, son blanquecinos o grises, sin rosa.",
+    "others": [],
     "spottingTips": "Recorred el sendero de Laguna Nimez, a 1 km del centro de El Calafate, y mirad también la orilla del Lago Argentino. Id temprano o al final de la tarde y llevad prismáticos.",
-    "march": "Marzo es buen mes: hay un registro de 230 flamencos en Laguna Nimez el 29 de marzo de 2023.",
+    "march": "Marzo es buen mes: el 29 de marzo de 2023 se contaron 230 flamencos en Laguna Nimez.",
     "whereToSee": [
       "Reserva Laguna Nimez (El Calafate)",
       "Costa del Lago Argentino en El Calafate"
@@ -1178,9 +1310,15 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Pesa más o menos como un gato grande"
     },
     "description": "Cisne de cuerpo blanco con cabeza y cuello negros, pico gris azulado y una llamativa carúncula roja en la base. Se alimenta de plantas sumergidas.",
-    "distinguish": "El cuello negro lo separa del coscoroba, el otro cisne que podéis ver en los mismos sitios. Los jóvenes son de un blanco sucio, con el cuello gris y la carúncula pequeña.",
+    "distinguish": "Cabeza y cuello negros sobre un cuerpo blanco, y un bulto rojo en la base del pico. Los jóvenes, que no salen en el dibujo, son de un blanco sucio, con el cuello gris y el bulto pequeño.",
+    "others": [
+      {
+        "name": "Cisne coscoroba",
+        "text": "Podéis verlo en los mismos sitios. Posado es del todo blanco, también el cuello, y tiene el pico rojo."
+      }
+    ],
     "spottingTips": "Buscadlo nadando en aguas abiertas de Laguna Nimez, con la cabeza y el cuello sumergidos cuando come. En Buenos Aires, mirad las lagunas de Costanera Sur.",
-    "march": "En marzo podéis verlo en los dos extremos del viaje: hay registros en Costanera Sur de marzo de 2026, uno de ellos de 8 aves.",
+    "march": "En marzo podéis verlo en Costanera Sur y en El Calafate. En 2026 se vio ese mes en la reserva, una vez en un grupo de 8.",
     "whereToSee": [
       "Reserva Laguna Nimez (El Calafate)",
       "Reserva Ecológica Costanera Sur (lagunas)"
@@ -1217,9 +1355,15 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Tan larga como un brazo, con pico de hoz"
     },
     "description": "Ave robusta de cabeza y cuello ocres, corona canela, dorso gris y vientre negro, con un pico largo y curvo. Camina por los pastizales buscando invertebrados y pequeños vertebrados.",
-    "distinguish": "El pico curvo, el cuello ocre y las patas rojas la hacen inconfundible en la estepa. Su pariente de cuello claro (Theristicus caudatus) vive en regiones cálidas y luce grandes manchas blancas en las alas.",
+    "distinguish": "Pico largo y curvo como una hoz, cabeza y cuello ocres, con la cara negra, y patas rojas. El dorso es gris y el vientre, negro.",
+    "others": [
+      {
+        "name": "Bandurria de cuello claro (Theristicus caudatus)",
+        "text": "Vive en regiones cálidas, no en la estepa patagónica, y luce grandes manchas blancas en las alas."
+      }
+    ],
     "spottingTips": "Buscadla caminando por la hierba húmeda de Laguna Nimez. A menudo la oiréis antes de verla, por su grito estridente; también se posa en árboles y acantilados.",
-    "march": "Sigue presente a finales de marzo: hay registros en Laguna Nimez el 27 de marzo de 2024 y en El Calafate el 9 de abril. Es sobre todo residente de verano y migra al norte, aunque algunas pasan el invierno.",
+    "march": "Sigue presente a finales de marzo: se ha visto en Laguna Nimez un 27 de marzo y en El Calafate un 9 de abril. Es sobre todo residente de verano y migra al norte, aunque algunas pasan el invierno.",
     "whereToSee": [
       "Reserva Laguna Nimez (El Calafate)",
       "El Calafate y orillas del Lago Argentino"
@@ -1256,8 +1400,9 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Pesa como un perro mediano o grande"
     },
     "description": "Gran ave corredora que no vuela, de plumaje pardo moteado de blanco, cuello largo y patas potentes. También se la llama ñandú petiso.",
-    "distinguish": "Es la única ave corredora gigante que esperar en la estepa de esta ruta. De lejos puede pasar por un arbusto o un guanaco agachado: buscad el cuello fino y las dos patas.",
-    "spottingTips": "Escudriñad la estepa desde el coche en los accesos a El Calafate y en la ruta a El Chaltén. Pueden cruzar sin avisar, así que conducid despacio y no los persigáis ni alimentéis.",
+    "distinguish": "Ave enorme que corre y no vuela, de cuello largo y fino y patas potentes. El plumaje es pardo grisáceo, con motas blancas que en el dibujo se ven sobre todo en la parte trasera. No hay otra ave corredora gigante en la estepa de esta ruta.",
+    "others": [],
+    "spottingTips": "Escudriñad la estepa desde el coche en los accesos a El Calafate y en la ruta a El Chaltén. De lejos puede pasar por un arbusto o un guanaco agachado: buscad el cuello fino y las dos patas. Pueden cruzar sin avisar, así que conducid despacio y no los persigáis ni alimentéis.",
     "march": "",
     "whereToSee": [
       "Ruta Provincial 5, hacia El Calafate",
@@ -1295,9 +1440,10 @@ const cards: Omit<Animal, "image">[] = [
       "weight": "3,4–14 kg",
       "compare": "Los mayores pesan como un perro mediano"
     },
-    "description": "El mayor zorro de su género, de cabeza, orejas, cuello y patas rojizos y cola gris y tupida con la punta negra. Come casi de todo: liebres, roedores, aves, insectos, fruta y carroña.",
-    "distinguish": "Frente al zorro gris, es bastante más grande y rojizo, con el mentón blanquecino. El gris es menudo (2–4 kg), de manto gris jaspeado y con una mancha negra en el mentón.",
-    "spottingTips": "Está citado en los bosques y pastizales del Parque Nacional Los Glaciares. En Argentina es sobre todo nocturno, así que mirad los bordes de camino al amanecer y al anochecer, y nunca le deis comida.",
+    "description": "El mayor zorro de su género, de cabeza, orejas, cuello y patas rojizos y cola tupida, entre gris y rojiza, con la punta negra. Come casi de todo: liebres, roedores, aves, insectos, fruta y carroña.",
+    "distinguish": "Cabeza, orejas, cuello y patas rojizos, con el mentón blanquecino. El lomo es gris jaspeado, y la cola, muy tupida, acaba en negro. Es un zorro grande.",
+    "others": [],
+    "spottingTips": "Vive en los bosques y pastizales del Parque Nacional Los Glaciares. En Argentina es sobre todo nocturno, así que mirad los bordes de camino al amanecer y al anochecer, y nunca le deis comida.",
     "march": "Su actividad alcanza el máximo entre el verano y el otoño, así que marzo es buen momento.",
     "whereToSee": [
       "Parque Nacional Los Glaciares",
@@ -1336,7 +1482,8 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Pesa como un gato doméstico"
     },
     "description": "Zorro pequeño y ligero, de manto gris jaspeado, orejas grandes y cola larga y tupida. Vive en estepa, pastizal y bosque abierto y tolera bastante bien la presencia humana.",
-    "distinguish": "Más pequeño y gris que el zorro colorado; fijaos en la mancha negra del mentón y en la mancha oscura del muslo. Las patas rojizas no bastan para distinguirlos, porque ambos las tienen.",
+    "distinguish": "Una mancha negra en el mentón y otra oscura en el muslo, en un zorro pequeño, gris y de orejas grandes. No os fiéis del color de las patas y la cabeza: en el dibujo se ven claras y grises, pero pueden tirar a rojizo.",
+    "others": [],
     "spottingTips": "Vigilad las cunetas y claros de la ruta de acceso a El Chaltén y la zona del Perito Moreno. Es crepuscular y nocturno, aunque puede verse activo a cualquier hora; no lo alimentéis.",
     "march": "",
     "whereToSee": [
@@ -1375,7 +1522,8 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Su envergadura puede superar la altura de una persona"
     },
     "description": "Rapaz robusta de dorso gris oscuro, pecho negruzco y vientre claro. Caza sobre todo mamíferos medianos, y el conejo europeo introducido se ha vuelto una presa clave.",
-    "distinguish": "En vuelo es inconfundible por la silueta: alas largas y anchas y una cola tan corta que apenas asoma. El cóndor es mucho mayor y oscuro por debajo; los jóvenes de águila mora son pardos y muy estriados.",
+    "distinguish": "Pecho negruzco, que contrasta con el vientre claro, y dorso gris. En vuelo es inconfundible por la silueta: alas largas y anchas y una cola tan corta que apenas asoma. Los jóvenes, que no salen en el dibujo, son pardos y muy estriados.",
+    "others": [],
     "spottingTips": "Buscadla planeando sobre la estepa y las laderas de El Chaltén y en los caminos cercanos a El Calafate. Es más visible a media mañana y por la tarde, cuando aprovecha el viento de lomas y crestas.",
     "march": "",
     "whereToSee": [
@@ -1384,7 +1532,7 @@ const cards: Omit<Animal, "image">[] = [
       "Parque Nacional Los Glaciares"
     ],
     "funFacts": [
-      "Posada parece no tener cola, porque las alas cerradas la tapan casi por completo.",
+      "Posada parece no tener cola, porque las alas cerradas la tapan casi por completo. En el dibujo asoma solo la punta.",
       "En un estudio, el conejo europeo, que no es de aquí, supuso el 44 % de sus presas."
     ],
     "kind": "pluma",
@@ -1416,8 +1564,9 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Pesa como una lata de refresco llena"
     },
     "description": "El mayor pájaro carpintero de Sudamérica, negro con una mancha blanca en las alas. El macho tiene la cabeza y la cresta rojo carmesí; la hembra, la cabeza negra con algo de rojo junto al pico.",
-    "distinguish": "Un carpintero grande, negro y con cresta en un bosque de lengas no deja dudas. Si toda la cabeza es roja, es macho; si es negra, hembra o joven.",
-    "spottingTips": "Id despacio por los bosques de lenga y ñire de El Chaltén y escuchad: su tamborileo es un fuerte doble golpe. Hay registros en el sendero al Mirador del Torre; si oís uno, buscad al resto de la familia.",
+    "distinguish": "Un carpintero grande y negro, con cresta y una mancha blanca en las alas. El macho, que es el del dibujo, tiene toda la cabeza roja. La hembra, que no sale en el dibujo, la tiene negra, con algo de rojo junto al pico.",
+    "others": [],
+    "spottingTips": "Id despacio por los bosques de lenga y ñire de El Chaltén y escuchad: su tamborileo es un fuerte doble golpe. Se ha visto en el sendero al Mirador del Torre; si oís uno, buscad al resto de la familia.",
     "march": "Reside todo el año en estos bosques, así que en marzo sigue presente.",
     "whereToSee": [
       "Sendero al Mirador del Torre (El Chaltén)",
@@ -1455,14 +1604,15 @@ const cards: Omit<Animal, "image">[] = [
       "weight": "315–480 g",
       "compare": "Más pequeño que un pato doméstico: pesa menos de medio kilo"
     },
-    "description": "Pato esbelto de pico rojo que vive en los rápidos de los ríos de montaña. El macho tiene la cabeza blanca con líneas negras; la hembra es gris por encima y canela por debajo.",
-    "distinguish": "Lo delata el lugar: un pato pequeño de pico rojo sobre una roca en plena corriente. El macho es blanco y negro en la cabeza, y la hembra tiene la garganta, el pecho y el vientre canela.",
+    "description": "Pato esbelto de pico rojo que vive en los rápidos de los ríos de montaña. El macho tiene la cabeza blanca con líneas negras, el pecho negro y el vientre rojizo; la hembra es gris por encima y canela por debajo.",
+    "distinguish": "Pico rojo y cuerpo esbelto, sobre una roca en plena corriente. El macho, que es el del dibujo, tiene la cabeza blanca con líneas negras, el pecho negro y el vientre rojizo. La hembra, que no sale en el dibujo, es gris por encima y de color canela desde la garganta hasta el vientre.",
+    "others": [],
     "spottingTips": "En El Chaltén, revisad con prismáticos las rocas que asoman en los rápidos del río Fitz Roy y otros ríos torrentosos. Defiende siempre el mismo tramo, así que preguntad a los guardaparques. Miradlo desde el sendero, sin acercaros a la orilla.",
     "march": "Está en marzo: entre el 13 y el 27 de marzo de 2017 se anillaron cinco en ríos de la zona de El Chaltén.",
     "whereToSee": [
       "Río Fitz Roy (El Chaltén)",
       "Río Blanco y río Túnel (zona de El Chaltén)",
-      "Chorrillo del Salto (El Chaltén, registro aislado)"
+      "Chorrillo del Salto (El Chaltén, muy rara vez)"
     ],
     "funFacts": [
       "Usa su cola rígida como timón entre los rápidos.",
@@ -1473,7 +1623,8 @@ const cards: Omit<Animal, "image">[] = [
     "colours": [
       "blanco",
       "gris",
-      "negro"
+      "negro",
+      "rojizo"
     ],
     "imgCm": 42,
     "kg": 0.4
@@ -1496,8 +1647,9 @@ const cards: Omit<Animal, "image">[] = [
       "weight": "Hasta 90–100 kg",
       "compare": "A la cruz, llega más o menos a la cintura de una persona"
     },
-    "description": "Ciervo robusto de patas cortas y pelaje pardo, en peligro de extinción y exclusivo de los Andes del sur de Argentina y Chile. Solo el macho tiene astas, en forma de Y, y una máscara negra en la cara.",
-    "distinguish": "Es el ciervo nativo de estos bosques y laderas. El guanaco tiene cuello y patas larguísimos, no lleva astas y prefiere la estepa abierta.",
+    "description": "Ciervo robusto de patas cortas y pelaje pardo, en peligro de extinción y exclusivo de los Andes del sur de Argentina y Chile. Solo el macho tiene astas, en forma de Y, y la cara más oscura, sobre todo el hocico.",
+    "distinguish": "Ciervo robusto, de patas cortas y pelaje pardo. El macho, que es el del dibujo, tiene astas en forma de Y y la cara más oscura, sobre todo el hocico; la hembra no tiene astas.",
+    "others": [],
     "spottingTips": "Las mejores opciones están en los senderos de El Chaltén y la ruta a Lago del Desierto; es de hábitos diurnos, así que id atentos durante toda la caminata. Si aparece uno, quedaos quietos y en silencio, guardad distancia, no lo sigáis y avisad al guardaparque.",
     "march": "Marzo cae en plena época de celo, que va de febrero a mayo.",
     "whereToSee": [
@@ -1507,13 +1659,12 @@ const cards: Omit<Animal, "image">[] = [
     ],
     "funFacts": [
       "Aparece en el escudo de Chile y en Argentina es Monumento Natural desde 1996.",
-      "De 90 registros de huemules en la zona de El Chaltén, los expertos calcularon que correspondían a solo 10 o 15 animales."
+      "De 90 avistamientos de huemules en la zona de El Chaltén, los expertos calcularon que correspondían a solo 10 o 15 animales."
     ],
     "kind": "pelo",
     "sizeClass": 4,
     "colours": [
-      "marron",
-      "gris"
+      "marron"
     ],
     "imgCm": 145,
     "kg": 95
@@ -1538,11 +1689,12 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Los machos grandes pesan más que una persona adulta"
     },
     "description": "Gran felino esbelto de color liso, entre amarillento y pardo grisáceo, con garganta y pecho blanquecinos. Es solitario, mayormente nocturno y el mayor depredador de la Patagonia.",
-    "distinguish": "Pelaje liso sin manchas en el adulto y cola larguísima, un tercio del largo total, con la punta negra. En Iguazú, el yaguareté es moteado; en la Patagonia, los zorros son mucho menores y de hocico fino.",
+    "distinguish": "Pelaje liso, sin manchas en el adulto, y una cola larguísima, un tercio del largo total, con la punta negra. La garganta y el pecho son blanquecinos.",
+    "others": [],
     "spottingTips": "Verlo es cuestión de suerte: no lo busquéis ni os acerquéis. Si os cruzáis con uno, no corráis ni le deis la espalda, mantened la vista en él y a los niños cerca; si se muestra agresivo, levantad los brazos y gritad, y avisad al guardaparque.",
     "march": "",
     "whereToSee": [
-      "Parque Nacional Los Glaciares (citado en el sendero Chorrillo del Salto)",
+      "Parque Nacional Los Glaciares (se ha visto en el sendero Chorrillo del Salto)",
       "Parque Nacional Iguazú"
     ],
     "funFacts": [

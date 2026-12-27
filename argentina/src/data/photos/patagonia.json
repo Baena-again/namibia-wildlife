@@ -1,0 +1,590 @@
+{
+ "guanaco": [
+  {
+   "n": 1,
+   "cap": "Adulto entero: cuello largo, lomo rojizo y vientre blanco",
+   "by": "Ezequiel Racker",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/199827953",
+   "place": "Santa Cruz, Argentina"
+  },
+  {
+   "n": 2,
+   "cap": "Cabeza gris y cuello pardo rojizo, blanco por delante",
+   "by": "Christoph Moning",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/206795808",
+   "place": "Magallanes, Chile"
+  },
+  {
+   "n": 3,
+   "cap": "Dos crías, con la cara gris, junto a un adulto",
+   "by": "Tomás Tamagno",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/335068892",
+   "place": "Chubut, Argentina"
+  },
+  {
+   "n": 4,
+   "cap": "A la carrera entre matas y restos de nieve",
+   "by": "Paulo Mascaretti",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/236102428",
+   "place": "Magallanes, Chile"
+  },
+  {
+   "n": 5,
+   "cap": "Grupo entre las rocas: asoman los cuellos largos",
+   "by": "Ezequiel Racker",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/199827967",
+   "place": "Santa Cruz, Argentina"
+  }
+ ],
+ "andean-condor": [
+  {
+   "n": 1,
+   "cap": "Hembra posada: collar blanco y cabeza oscura, sin cresta",
+   "by": "Hugo Hulsberg",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/164987565",
+   "place": "Río Negro, Argentina"
+  },
+  {
+   "n": 2,
+   "cap": "Macho en vuelo: cresta en la cabeza y collar blanco",
+   "by": "Duban Espinoza",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/387544981",
+   "place": "Torres del Paine, Chile"
+  },
+  {
+   "n": 3,
+   "cap": "Desde abajo: todo oscuro, con las puntas del ala como dedos",
+   "by": "steve b",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/254252458",
+   "place": "Magallanes, Chile"
+  },
+  {
+   "n": 4,
+   "cap": "Macho visto desde arriba: grandes placas blancas en las alas",
+   "by": "Nicolas Olejnik",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/322832227",
+   "place": "Neuquén, Argentina"
+  },
+  {
+   "n": 5,
+   "cap": "Joven: plumaje pardo y aún sin collar blanco",
+   "by": "Joaquin Valentinuzzi",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/316534690",
+   "place": "San Luis, Argentina"
+  }
+ ],
+ "upland-goose": [
+  {
+   "n": 1,
+   "cap": "Macho: cabeza y cuello blancos, flancos barrados de negro",
+   "by": "Lindolfo Souto",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/319663767",
+   "place": "Santa Cruz, Argentina"
+  },
+  {
+   "n": 2,
+   "cap": "Pareja: él, blanco y barrado; ella, parda y de patas amarillas",
+   "by": "Federico Muñoz",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/230762670",
+   "place": "Ushuaia, Argentina"
+  },
+  {
+   "n": 3,
+   "cap": "Hembra: cabeza parda y patas de un amarillo vivo",
+   "by": "Philipp Pavelka",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/19275716",
+   "place": "Torres del Paine, Chile"
+  },
+  {
+   "n": 4,
+   "cap": "Hembra con sus pollos, de plumón gris",
+   "by": "Federico Muñoz",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/252768974",
+   "place": "Magallanes, Chile"
+  },
+  {
+   "n": 5,
+   "cap": "Cabeza del macho: blanca, con el pico corto y negro",
+   "by": "Hugo Hulsberg",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/147891191",
+   "place": "Islas Malvinas"
+  }
+ ],
+ "chilean-flamingo": [
+  {
+   "n": 1,
+   "cap": "Adulto: rosa pálido, con rojo en las alas y pico de punta negra",
+   "by": "Ariadna Tripaldi",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/127365235",
+   "place": "Río Negro, Argentina"
+  },
+  {
+   "n": 2,
+   "cap": "Cabeza: pico curvo, claro en la base y negro en la punta",
+   "by": "Darío De la Fuente",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/124335908",
+   "place": "Puerto Natales, Chile"
+  },
+  {
+   "n": 3,
+   "cap": "Grupo comiendo: patas grises con las articulaciones rosadas",
+   "by": "Nicolas Olejnik",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/37499490",
+   "place": "Chubut, Argentina"
+  },
+  {
+   "n": 4,
+   "cap": "En vuelo: alas rojas y negras, cuello y patas estirados",
+   "by": "Nicolas Olejnik",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/95668673",
+   "place": "Neuquén, Argentina"
+  },
+  {
+   "n": 5,
+   "cap": "Con las alas abiertas se ven las plumas de vuelo negras",
+   "by": "datadan",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/68240408",
+   "place": "California, EE. UU."
+  }
+ ],
+ "black-necked-swan": [
+  {
+   "n": 1,
+   "cap": "Adulto: cuerpo blanco, cuello negro y carúncula roja",
+   "by": "Flavien Saboureau",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/208794593",
+   "place": "Magallanes, Chile"
+  },
+  {
+   "n": 2,
+   "cap": "Cabeza: carúncula roja, pico gris azulado y línea blanca",
+   "by": "Hugo Hulsberg",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/148019193",
+   "place": "Buenos Aires, Argentina"
+  },
+  {
+   "n": 3,
+   "cap": "Lleva a los pollos subidos a la espalda",
+   "by": "Cristhoffer Rodríguez",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/321699695",
+   "place": "Concepción, Chile"
+  },
+  {
+   "n": 4,
+   "cap": "Joven: blanco sucio, cuello grisáceo y sin carúncula roja",
+   "by": "Zoltán Stekkelpak",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/260666904",
+   "place": "Puerto Natales, Chile"
+  },
+  {
+   "n": 5,
+   "cap": "Dos adultos juntos en el agua",
+   "by": "Federico Muñoz",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/416640747",
+   "place": "Ushuaia, Argentina"
+  }
+ ],
+ "black-faced-ibis": [
+  {
+   "n": 1,
+   "cap": "Pico largo y curvo, cuello ocre, dorso gris y patas rojas",
+   "by": "Loren Cassin Sackett",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/167141862",
+   "place": "Valdivia, Chile"
+  },
+  {
+   "n": 2,
+   "cap": "Cabeza: corona canela, con una lombriz en el pico",
+   "by": "Nicolas Olejnik",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/65543586",
+   "place": "Neuquén, Argentina"
+  },
+  {
+   "n": 3,
+   "cap": "Caminando por la hierba: se ve el vientre negro",
+   "by": "Nicolas Olejnik",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/85102350",
+   "place": "Neuquén, Argentina"
+  },
+  {
+   "n": 4,
+   "cap": "En vuelo: alas oscuras, cuello estirado y pico curvo",
+   "by": "Luciano Massa",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/72961751",
+   "place": "La Pampa, Argentina"
+  },
+  {
+   "n": 5,
+   "cap": "Erguida: el cuello ocre destaca entre la hierba",
+   "by": "Diego Carús",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/17852414",
+   "place": "Santa Cruz, Argentina"
+  }
+ ],
+ "lesser-rhea": [
+  {
+   "n": 1,
+   "cap": "Adulto erguido: plumaje pardo moteado de blanco",
+   "by": "Christoph Moning",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/206434131",
+   "place": "Magallanes, Chile"
+  },
+  {
+   "n": 2,
+   "cap": "Cuello fino, cabeza pequeña y motas blancas en el dorso",
+   "by": "Christoph Moning",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/206433544",
+   "place": "Magallanes, Chile"
+  },
+  {
+   "n": 3,
+   "cap": "Con el cuello bajo, de lejos parece un arbusto",
+   "by": "Nicolas Olejnik",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/207996947",
+   "place": "Magallanes, Chile"
+  },
+  {
+   "n": 4,
+   "cap": "Grupo entre los matorrales",
+   "by": "Hugo Hulsberg",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/146924525",
+   "place": "Chubut, Argentina"
+  },
+  {
+   "n": 5,
+   "cap": "Adulto con pollos rayados a sus pies",
+   "by": "Mariana",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/322679789",
+   "place": "Chubut, Argentina"
+  }
+ ],
+ "culpeo-fox": [
+  {
+   "n": 1,
+   "cap": "Cabeza rojiza, mentón claro y cola tupida de punta negra",
+   "by": "E Santos Ortega",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/103371034",
+   "place": "Santa Cruz, Argentina"
+  },
+  {
+   "n": 2,
+   "cap": "Lomo gris jaspeado, cabeza y patas rojizas",
+   "by": "Mariana",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/324588205",
+   "place": "Punta Arenas, Chile"
+  },
+  {
+   "n": 3,
+   "cap": "Perfil: hocico largo y orejas rojizas",
+   "by": "demianlescano",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/197698116",
+   "place": "Santa Cruz, Argentina"
+  },
+  {
+   "n": 4,
+   "cap": "Entre la nieve, con su pelaje espeso",
+   "by": "Luciano Massa",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/130873214",
+   "place": "Neuquén, Argentina"
+  },
+  {
+   "n": 5,
+   "cap": "En pleno salto sobre la hierba seca",
+   "by": "Ezequiel Racker",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/148104531",
+   "place": "Santa Cruz, Argentina"
+  }
+ ],
+ "south-american-grey-fox": [
+  {
+   "n": 1,
+   "cap": "Cara gris con la mancha negra del mentón bien visible",
+   "by": "Sebastián Saiter V.",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/169698549",
+   "place": "Magallanes, Chile"
+  },
+  {
+   "n": 2,
+   "cap": "Cuerpo entero: pequeño, gris, orejas grandes y patas canela",
+   "by": "Hugo Hulsberg",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/262961812",
+   "place": "Santa Cruz, Argentina"
+  },
+  {
+   "n": 3,
+   "cap": "De perfil: cuerpo ligero y cola larga y tupida",
+   "by": "Russ Namitz",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/255531697",
+   "place": "Magallanes, Chile"
+  },
+  {
+   "n": 4,
+   "cap": "Cachorro sentado al sol",
+   "by": "Russ Namitz",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/255531696",
+   "place": "Magallanes, Chile"
+  },
+  {
+   "n": 5,
+   "cap": "Dos zorros frente a frente, con la cola de punta negra",
+   "by": "Nicolas Olejnik",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/196916782",
+   "place": "Magallanes, Chile"
+  }
+ ],
+ "black-chested-buzzard-eagle": [
+  {
+   "n": 1,
+   "cap": "Adulto: pecho negruzco, vientre blanco y dorso gris",
+   "by": "Nicolas Olejnik",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/154450380",
+   "place": "Magallanes, Chile"
+  },
+  {
+   "n": 2,
+   "cap": "En vuelo: alas anchas, pecho oscuro y cola muy corta",
+   "by": "Jan Ebr & Ivana Ebrová",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/198077070",
+   "place": "Mendoza, Argentina"
+  },
+  {
+   "n": 3,
+   "cap": "Pechera negra que corta en seco con el vientre claro",
+   "by": "Ariadna Tripaldi",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/215402735",
+   "place": "Río Negro, Argentina"
+  },
+  {
+   "n": 4,
+   "cap": "Joven: pardo y muy moteado, sin pecho negro liso",
+   "by": "Hugo Hulsberg",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/166153319",
+   "place": "Neuquén, Argentina"
+  },
+  {
+   "n": 5,
+   "cap": "Ataca a un cóndor: el águila, arriba, es mucho menor",
+   "by": "Ezequiel Racker",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/119513749",
+   "place": "Santa Cruz, Argentina"
+  }
+ ],
+ "magellanic-woodpecker": [
+  {
+   "n": 1,
+   "cap": "Macho: toda la cabeza y la cresta rojas",
+   "by": "Charlotte Kirchner",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/260595547",
+   "place": "Tierra del Fuego, Argentina"
+  },
+  {
+   "n": 2,
+   "cap": "Hembra: cabeza negra con rojo solo junto al pico",
+   "by": "NINA WENÓLI",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/78417780",
+   "place": "Santa Cruz, Argentina"
+  },
+  {
+   "n": 3,
+   "cap": "Cabeza del macho: roja, de ojo claro y pico robusto",
+   "by": "Martín Acosta Albarracín",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/69091254",
+   "place": "Neuquén, Argentina"
+  },
+  {
+   "n": 4,
+   "cap": "Macho en el agujero de un tronco; blanco en las alas",
+   "by": "Brooke Smith",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/145218722",
+   "place": "Tierra del Fuego, Argentina"
+  },
+  {
+   "n": 5,
+   "cap": "Hembra picando un tronco, con la cresta negra rizada",
+   "by": "Nicolás Garcés",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/185509162",
+   "place": "Talca, Chile"
+  }
+ ],
+ "torrent-duck": [
+  {
+   "n": 1,
+   "cap": "Pareja: macho de cabeza blanca y negra; hembra canela",
+   "by": "diego Hernan Perez",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/72124427",
+   "place": "Araucanía, Chile"
+  },
+  {
+   "n": 2,
+   "cap": "Hembra: gris por encima, canela por debajo y pico rojo",
+   "by": "Andrew Parker",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/330152170",
+   "place": "Araucanía, Chile"
+  },
+  {
+   "n": 3,
+   "cap": "Macho sobre una roca en plena corriente",
+   "by": "Jean Jacques Godon",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/68102679",
+   "place": "Magallanes, Chile"
+  },
+  {
+   "n": 4,
+   "cap": "Pareja remontando los rápidos; el macho, arriba",
+   "by": "María Regina Silva",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/250232786",
+   "place": "Santa Cruz, Argentina"
+  },
+  {
+   "n": 5,
+   "cap": "Pollos de plumón blanco y gris sobre una roca",
+   "by": "avocat",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/256129208",
+   "place": "Los Lagos, Chile"
+  }
+ ],
+ "south-andean-huemul": [
+  {
+   "n": 1,
+   "cap": "Macho entero: robusto, pardo y con astas",
+   "by": "Cesar Ormazabal",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/272106483",
+   "place": "Aysén, Chile"
+  },
+  {
+   "n": 2,
+   "cap": "Macho en el bosque: astas en forma de Y",
+   "by": "Philipp Pavelka",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/18047907",
+   "place": "Santa Cruz, Argentina"
+  },
+  {
+   "n": 3,
+   "cap": "Hembra entre los árboles: sin astas y de orejas grandes",
+   "by": "Philipp Pavelka",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/20908769",
+   "place": "Santa Cruz, Argentina"
+  },
+  {
+   "n": 4,
+   "cap": "Cría acurrucada, sin manchas en el pelaje",
+   "by": "Cesar Ormazabal",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/272104346",
+   "place": "Aysén, Chile"
+  },
+  {
+   "n": 5,
+   "cap": "En una ladera, con las montañas del Paine al fondo",
+   "by": "Sebastián Saiter V.",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/153744935",
+   "place": "Torres del Paine, Chile"
+  }
+ ],
+ "puma": [
+  {
+   "n": 1,
+   "cap": "Bebiendo: pelaje liso y cola larga de punta oscura",
+   "by": "Jorge Herreros de Lartundo",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/93058784",
+   "place": "Magallanes, Chile"
+  },
+  {
+   "n": 2,
+   "cap": "En marcha: cuerpo largo y arenoso, sin manchas",
+   "by": "Nicolas Olejnik",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/196916783",
+   "place": "Magallanes, Chile"
+  },
+  {
+   "n": 3,
+   "cap": "Cara de cerca: hocico blanquecino; los hay más grisáceos",
+   "by": "Paulo Mascaretti",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/235611453",
+   "place": "Magallanes, Chile"
+  },
+  {
+   "n": 4,
+   "cap": "Dos cachorros, todavía con manchas tenues",
+   "by": "Nicolas Olejnik",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/109783883",
+   "place": "Magallanes, Chile"
+  },
+  {
+   "n": 5,
+   "cap": "Persigue a dos guanacos; el puma, a la izquierda",
+   "by": "Paulo Mascaretti",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/236102428",
+   "place": "Magallanes, Chile"
+  }
+ ]
+}

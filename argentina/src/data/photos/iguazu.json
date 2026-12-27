@@ -1,0 +1,590 @@
+{
+ "south-american-coati": [
+  {
+   "n": 1,
+   "cap": "Hocico largo, patas oscuras y cola anillada en alto",
+   "by": "Darren Obbard",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/240348746",
+   "place": "Mato Grosso, Brasil"
+  },
+  {
+   "n": 2,
+   "cap": "La cabeza: hocico afilado y manchas claras junto al ojo",
+   "by": "Rodrigo Paiva Lázaro",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/143679941",
+   "place": "São Paulo, Brasil"
+  },
+  {
+   "n": 3,
+   "cap": "Subido a un árbol: también trepa bien",
+   "by": "Rodrigo Paiva Lázaro",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/104417169",
+   "place": "São Paulo, Brasil"
+  },
+  {
+   "n": 4,
+   "cap": "Grupo en la hierba, con las colas anilladas en alto",
+   "by": "Diogo Luiz",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/138054886",
+   "place": "Teresópolis, Brasil"
+  },
+  {
+   "n": 5,
+   "cap": "En un camino en las cataratas, con el hocico hacia el suelo",
+   "by": "David F. Belmonte",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/250079032",
+   "place": "Iguazú, Argentina"
+  }
+ ],
+ "toco-toucan": [
+  {
+   "n": 1,
+   "cap": "Pico enorme naranja con punta negra y garganta blanca",
+   "by": "Pablo",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/229404380",
+   "place": "Formosa, Argentina"
+  },
+  {
+   "n": 2,
+   "cap": "En vuelo: el pico por delante y las alas cortas y negras",
+   "by": "Paulo Mascaretti",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/143502779",
+   "place": "Mato Grosso, Brasil"
+  },
+  {
+   "n": 3,
+   "cap": "De espaldas se ve la mancha blanca sobre la cola",
+   "by": "Paulo Mascaretti",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/139363489",
+   "place": "Mato Grosso, Brasil"
+  },
+  {
+   "n": 4,
+   "cap": "Dos tucanes juntos, pico con pico",
+   "by": "NINA WENÓLI",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/87495160",
+   "place": "Campo Grande, Brasil"
+  },
+  {
+   "n": 5,
+   "cap": "Entre las ramas en Misiones: rojo bajo la cola",
+   "by": "Diego Carús",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/98100097",
+   "place": "Misiones, Argentina"
+  }
+ ],
+ "plush-crested-jay": [
+  {
+   "n": 1,
+   "cap": "Dorso azul, vientre amarillo y punta de la cola clara",
+   "by": "Nicola Crockford",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/357855096",
+   "place": "Mato Grosso do Sul, Brasil"
+  },
+  {
+   "n": 2,
+   "cap": "La cabeza: cresta negra, ojo amarillo y manchas azules",
+   "by": "Ezequiel Racker",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/103252877",
+   "place": "Entre Ríos, Argentina"
+  },
+  {
+   "n": 3,
+   "cap": "De frente: capucha y pecho negros, vientre amarillo pálido",
+   "by": "Carlos Alexandre Mattos Raposo",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/206128840",
+   "place": "São Paulo, Brasil"
+  },
+  {
+   "n": 4,
+   "cap": "Pareja en una rama: una le arregla las plumas a la otra",
+   "by": "Luis Capeletti",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/139793250",
+   "place": "Iguazú, Argentina"
+  },
+  {
+   "n": 5,
+   "cap": "Dos urracas buscando comida en el suelo, en Foz do Iguaçu",
+   "by": "Nelson Balcar",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/161731955",
+   "place": "Foz do Iguaçu, Brasil"
+  }
+ ],
+ "great-dusky-swift": [
+  {
+   "n": 1,
+   "cap": "Agarrado a la roca: cuerpo pardo, cabeza clara y alas largas",
+   "by": "William Stephens",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/404749045",
+   "place": "Foz do Iguaçu, Brasil"
+  },
+  {
+   "n": 2,
+   "cap": "Varios descansando en la pared, siempre en vertical",
+   "by": "Chris Kirby-Lambert",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/333864262",
+   "place": "Iguazú, Argentina"
+  },
+  {
+   "n": 3,
+   "cap": "En vuelo: alas largas y estrechas, cola corta",
+   "by": "Marcelo Schmidt Roberti",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/236572620",
+   "place": "Santa Catarina, Brasil"
+  },
+  {
+   "n": 4,
+   "cap": "Bandada volando ante las cataratas del Iguazú",
+   "by": "Leonardo Bergamini",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/40754157",
+   "place": "Foz do Iguaçu, Brasil"
+  },
+  {
+   "n": 5,
+   "cap": "Bandada muy numerosa sobre Misiones",
+   "by": "Ezequiel Racker",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/291320345",
+   "place": "Iguazú, Argentina"
+  }
+ ],
+ "black-horned-capuchin": [
+  {
+   "n": 1,
+   "cap": "Dos penachos negros como cuernos y cara clara",
+   "by": "Carlos Alexandre Mattos Raposo",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/237386779",
+   "place": "São Paulo, Brasil"
+  },
+  {
+   "n": 2,
+   "cap": "Cuerpo pardo, con las patas y la cola casi negras",
+   "by": "Chris Kirby-Lambert",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/333864258",
+   "place": "Argentina"
+  },
+  {
+   "n": 3,
+   "cap": "Un joven de cerca: aún no tiene los penachos marcados",
+   "by": "yongestation",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/369523935",
+   "place": "Río de Janeiro, Brasil"
+  },
+  {
+   "n": 4,
+   "cap": "Sentado en una rama, con la cola enroscada en la punta",
+   "by": "Carlos Otávio Gussoni",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/361213928",
+   "place": "São Paulo, Brasil"
+  },
+  {
+   "n": 5,
+   "cap": "Comiendo un tallo verde entre la vegetación",
+   "by": "Gabi Lopes",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/237893547",
+   "place": "Río de Janeiro, Brasil"
+  }
+ ],
+ "broad-snouted-caiman": [
+  {
+   "n": 1,
+   "cap": "El hocico corto, muy ancho y redondeado, visto de frente",
+   "by": "filipeprates",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/258167033",
+   "place": "Río de Janeiro, Brasil"
+  },
+  {
+   "n": 2,
+   "cap": "Cuerpo entero en la orilla: oscuro y acorazado",
+   "by": "Ezequiel Vera",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/181893199",
+   "place": "Corrientes, Argentina"
+  },
+  {
+   "n": 3,
+   "cap": "Medio sumergido: asoman la cabeza y el lomo",
+   "by": "Henrique Nogueira",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/316525618",
+   "place": "Campos dos Goytacazes, Brasil"
+  },
+  {
+   "n": 4,
+   "cap": "Una cría sobre el lomo de un adulto",
+   "by": "Gonzalo Roget",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/22730218",
+   "place": "Corrientes, Argentina"
+  },
+  {
+   "n": 5,
+   "cap": "Visto desde arriba en el agua: bandas claras y oscuras",
+   "by": "Alan demian benadia",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/59207846",
+   "place": "Cataratas del Iguazú"
+  }
+ ],
+ "ingrams-squirrel": [
+  {
+   "n": 1,
+   "cap": "Parda, con la cola larga y peluda pegada a la espalda",
+   "by": "Nicolas Olejnik",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/143180045",
+   "place": "Itatiaia, Brasil"
+  },
+  {
+   "n": 2,
+   "cap": "De frente se ve el vientre claro",
+   "by": "Patrícia Mees",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/251250476",
+   "place": "Santa Catarina, Brasil"
+  },
+  {
+   "n": 3,
+   "cap": "Trepando por un tronco, con la cola colgando",
+   "by": "Rodrigo Paiva Lázaro",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/84370096",
+   "place": "São Paulo, Brasil"
+  },
+  {
+   "n": 4,
+   "cap": "Con un manojo de fibras vegetales en la boca",
+   "by": "Rodrigo Paiva Lázaro",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/154599912",
+   "place": "São Paulo, Brasil"
+  },
+  {
+   "n": 5,
+   "cap": "Cabeza abajo en un tronco, en Misiones; esta es muy oscura",
+   "by": "Cecilia Fer Díaz",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/247500164",
+   "place": "Misiones, Argentina"
+  }
+ ],
+ "azaras-agouti": [
+  {
+   "n": 1,
+   "cap": "Cuerpo redondeado, patas finas y casi sin cola",
+   "by": "Luciano Massa",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/175838821",
+   "place": "Argentina"
+  },
+  {
+   "n": 2,
+   "cap": "Caminando: lomo arqueado y parte trasera más alta",
+   "by": "Guilherme Thielen",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/105900766",
+   "place": "Florianópolis, Brasil"
+  },
+  {
+   "n": 3,
+   "cap": "La cabeza: orejas cortas y pelo moteado de amarillo",
+   "by": "Nicolas Olejnik",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/1020361",
+   "place": "Argentina"
+  },
+  {
+   "n": 4,
+   "cap": "Come sentado, sujetando la comida con las manos",
+   "by": "Darren Obbard",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/239041141",
+   "place": "Iguazú, Argentina"
+  },
+  {
+   "n": 5,
+   "cap": "Entre la vegetación en Misiones: se camufla bien",
+   "by": "Julia Ariadna",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/283766016",
+   "place": "Misiones, Argentina"
+  }
+ ],
+ "red-brocket": [
+  {
+   "n": 1,
+   "cap": "Pelaje rojizo, cuello grisáceo y patas oscuras",
+   "by": "Paulo Mascaretti",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/143222891",
+   "place": "Mato Grosso, Brasil"
+  },
+  {
+   "n": 2,
+   "cap": "Macho en Misiones: dos cuernos cortos y sin ramas",
+   "by": "Julia Ariadna",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/283766015",
+   "place": "Misiones, Argentina"
+  },
+  {
+   "n": 3,
+   "cap": "Cuerpo rojizo y cara más gris y oscura",
+   "by": "Nicolas Olejnik",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/400273024",
+   "place": "Mato Grosso, Brasil"
+  },
+  {
+   "n": 4,
+   "cap": "A la carrera, con la cola levantada y blanca por debajo",
+   "by": "Dan Vickers",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/261594606",
+   "place": "Mato Grosso, Brasil"
+  },
+  {
+   "n": 5,
+   "cap": "Cruzando una zona inundada",
+   "by": "Marilyne Busque-Dubois",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/68012467",
+   "place": "Mato Grosso, Brasil"
+  }
+ ],
+ "crab-eating-fox": [
+  {
+   "n": 1,
+   "cap": "Pelaje gris pardo y patas casi negras",
+   "by": "Nicolas Olejnik",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/889378",
+   "place": "Esteros del Iberá, Argentina"
+  },
+  {
+   "n": 2,
+   "cap": "La cabeza de perfil, con el hocico oscuro",
+   "by": "Daniel Z",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/410012006",
+   "place": "Mato Grosso, Brasil"
+  },
+  {
+   "n": 3,
+   "cap": "De noche: banda oscura en el lomo y cola espesa y negra",
+   "by": "Fábio Olmos",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/220571289",
+   "place": "Piauí, Brasil"
+  },
+  {
+   "n": 4,
+   "cap": "Dos zorros juntos, uno más oscuro que el otro",
+   "by": "Daniel Z",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/409991127",
+   "place": "Mato Grosso, Brasil"
+  },
+  {
+   "n": 5,
+   "cap": "Un ejemplar muy oscuro cruzando un rastrojo en Salta",
+   "by": "Hugo Hulsberg",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/61599869",
+   "place": "Salta, Argentina"
+  }
+ ],
+ "collared-peccary": [
+  {
+   "n": 1,
+   "cap": "El collar claro que rodea el cuello y le da nombre",
+   "by": "Nicolas Olejnik",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/395217049",
+   "place": "Chaco, Argentina"
+  },
+  {
+   "n": 2,
+   "cap": "Con la boca abierta se le ven los colmillos",
+   "by": "Cody Stricker",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/196096351",
+   "place": "Texas, Estados Unidos"
+  },
+  {
+   "n": 3,
+   "cap": "Olfateando la tierra roja de Misiones, con el lomo erizado",
+   "by": "Gustavo Masuzzo",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/21283473",
+   "place": "Misiones, Argentina"
+  },
+  {
+   "n": 4,
+   "cap": "Adulto con su cría, más clara y pequeña",
+   "by": "Wendy McCrady",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/56664921",
+   "place": "Texas, Estados Unidos"
+  },
+  {
+   "n": 5,
+   "cap": "Un grupo a la sombra: suelen ir en manada",
+   "by": "Lauren McLaurin",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/69238376",
+   "place": "Texas, Estados Unidos"
+  }
+ ],
+ "lowland-tapir": [
+  {
+   "n": 1,
+   "cap": "Cuerpo macizo, crin corta en el cuello y trompa pequeña",
+   "by": "Jens-Christian Svenning",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/46632740",
+   "place": "Ecuador"
+  },
+  {
+   "n": 2,
+   "cap": "La cabeza: trompa corta, orejas redondas y crin tiesa",
+   "by": "Tomás Tamagno",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/193311810",
+   "place": "Chaco, Argentina"
+  },
+  {
+   "n": 3,
+   "cap": "Cría con rayas y manchas blancas",
+   "by": "NINA WENÓLI",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/192859062",
+   "place": "Rondônia, Brasil"
+  },
+  {
+   "n": 4,
+   "cap": "Dos tapires en el agua: nadan muy bien",
+   "by": "Fábio Olmos",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/277420565",
+   "place": "Pará, Brasil"
+  },
+  {
+   "n": 5,
+   "cap": "Estirando la trompa para alcanzar las hojas",
+   "by": "Reuber Brandão",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/254314119",
+   "place": "Bahía, Brasil"
+  }
+ ],
+ "ocelot": [
+  {
+   "n": 1,
+   "cap": "Manchas alargadas en cadena y cola más bien corta",
+   "by": "desertnaturalist",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/306086653",
+   "place": "Mato Grosso, Brasil"
+  },
+  {
+   "n": 2,
+   "cap": "De frente: rayas en la frente y pecho blanco con manchas",
+   "by": "Navin Sasikumar",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/249523793",
+   "place": "Mato Grosso, Brasil"
+  },
+  {
+   "n": 3,
+   "cap": "Trepando por una rama de noche",
+   "by": "Lindolfo Souto",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/222135165",
+   "place": "Mato Grosso do Sul, Brasil"
+  },
+  {
+   "n": 4,
+   "cap": "Adulto con su cría, casi igual de manchada",
+   "by": "Morten Ross",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/112758457",
+   "place": "Mato Grosso do Sul, Brasil"
+  },
+  {
+   "n": 5,
+   "cap": "Sentado de noche: orejas redondeadas y pecho blanco",
+   "by": "Nicolas Olejnik",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/401273460",
+   "place": "Mato Grosso, Brasil"
+  }
+ ],
+ "jaguar": [
+  {
+   "n": 1,
+   "cap": "Rosetas negras, cuerpo robusto y cabeza grande",
+   "by": "Fabrício Mil Homens Riella",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/149480612",
+   "place": "Mato Grosso, Brasil"
+  },
+  {
+   "n": 2,
+   "cap": "La cara: cabeza ancha y mandíbula fuerte",
+   "by": "Paulo Mascaretti",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/195022986",
+   "place": "Mato Grosso do Sul, Brasil"
+  },
+  {
+   "n": 3,
+   "cap": "Las rosetas del costado, algunas con puntos dentro",
+   "by": "TheMongrelKoi",
+   "lic": "CC0",
+   "url": "https://www.inaturalist.org/observations/305651966",
+   "place": "Mato Grosso, Brasil"
+  },
+  {
+   "n": 4,
+   "cap": "Nadando en un río: no evita el agua",
+   "by": "Mark Bolnik",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/68854837",
+   "place": "Brasil"
+  },
+  {
+   "n": 5,
+   "cap": "Descansando sobre una rama",
+   "by": "avocat",
+   "lic": "CC BY 4.0",
+   "url": "https://www.inaturalist.org/observations/8748595",
+   "place": "Mato Grosso, Brasil"
+  }
+ ]
+}

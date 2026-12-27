@@ -62,16 +62,16 @@ export const advice: { title: string; zone?: ZoneId; phones?: [string, string][]
   ] },
   { title: "Buenos Aires", zone: "buenos-aires", items: [
     { text: "Reserva Costanera Sur: de martes a domingo y festivos, de 8:00 a 19:00 en marzo. Gratis. Puede cerrar con lluvia o viento.", url: "https://buenosaires.gob.ar/vicejefatura/reservas-ecologicas/reserva-ecologica-costanera-sur" },
-    { text: "Ecoparque: de martes a domingo; los extranjeros pagan 19.741 pesos. Las fuentes discrepan en el horario: comprobadlo.", url: "https://buenosaires.gob.ar/gcaba_historico/noticias/ecoparque-cobraran-entrada-turistas-pero-el-ingreso-seguira-siendo" },
+    { text: "Ecoparque: de martes a domingo; los extranjeros pagan 19.741 pesos. Comprobad el horario antes de ir.", url: "https://buenosaires.gob.ar/gcaba_historico/noticias/ecoparque-cobraran-entrada-turistas-pero-el-ingreso-seguira-siendo" },
     { text: "Marzo: entre 18 y 27 °C.", url: "https://www.climatestotravel.com/climate/argentina/buenos-aires" },
   ] },
   { title: "Glaciar y El Chaltén", zone: "patagonia", items: [
     { text: "Perito Moreno: entrada de 8:00 a 18:00, y podéis quedaros hasta las 20:00.", url: PN + "como-llegar" },
-    { text: "Tanto el glaciar como los senderos de El Chaltén cuestan 50.000 pesos al día. Para el 22, 23 y 24 compensa el Flexipass de 3 días: 100.000. Según una empresa local, vale en las dos zonas.", url: "https://www.argentina.gob.ar/parquesnacionales/tarifas" },
+    { text: "Tanto el glaciar como los senderos de El Chaltén cuestan 50.000 pesos al día. Para el 22, 23 y 24 compensa el Flexipass de 3 días: 100.000. Antes de pagarlo, confirmad que vale en las dos zonas.", url: "https://www.argentina.gob.ar/parquesnacionales/tarifas" },
     { text: "En El Chaltén la entrada se compra solo en línea y con tarjeta. Hacedlo con wifi.", url: PN + "tarifas" },
     { text: "En los senderos no hay cobertura: descargad mapas y entradas.", url: "https://argentina.gob.ar/sites/default/files/2019/06/folleto_senderos_zona_norte_pnlg_espanol.pdf" },
     { text: "El viento suele levantarse a media mañana: empezad pronto las rutas largas.", url: "https://www.elchalten.com/v4/es/el-clima-en-el-chalten.php" },
-    { text: "Evitad conducir de noche y contad con viento muy fuerte. Consejo nuestro: sujetad la puerta del coche al abrirla.", url: EX },
+    { text: "Evitad conducir de noche y contad con viento muy fuerte: sujetad la puerta del coche al abrirla.", url: EX },
     { text: "Laguna Nimez: 3 km. Se paga en efectivo y en pesos, unos 15.000.", url: "https://calafate.tours/en/blog/laguna-nimez-el-calafate" },
   ] },
 ];

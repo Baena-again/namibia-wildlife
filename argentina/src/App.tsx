@@ -5,7 +5,9 @@ import { Icon, type IconName } from "./ui";
 import { Hoy, Capsula, PlanB, Apuesta } from "./pages/Hoy";
 import { Album, AnimalPage, PlacePage, Identificar } from "./pages/Album";
 import { Juegos, Siluetas, Parecidos, ManoAMano, Peso, Trivia, Bingo } from "./pages/Juegos";
+import { Aventura } from "./pages/AventuraLazy";
 import { Sobre } from "./pages/Sobre";
+import { Creditos } from "./Fotos";
 import { Viaje, Cuaderno, Videos, Pildoras, Consejos, Maleta, Pendientes, Diccionario, Copia } from "./pages/Viaje";
 
 const TABS: { to: string; label: string; icon: IconName; owns: string[] }[] = [
@@ -26,6 +28,7 @@ function View({ path }: { path: string[] }) {
   if (a === "planb") return <PlanB />;
   if (a === "apuesta") return <Apuesta />;
   if (a === "juegos") {
+    if (b === "aventura") return <Aventura key={path[2]} id={path[2]} />;
     if (b === "siluetas") return <Siluetas />;
     if (b === "parecidos") return <Parecidos />;
     if (b === "mano-a-mano") return <ManoAMano />;
@@ -43,6 +46,7 @@ function View({ path }: { path: string[] }) {
     if (b === "maleta") return <Maleta />;
     if (b === "diccionario") return <Diccionario />;
     if (b === "copia") return <Copia />;
+    if (b === "creditos") return <Creditos />;
     return <Viaje />;
   }
   return <Hoy />;
@@ -52,8 +56,8 @@ export default function App() {
   const path = useRoute();
   const { saved } = useStore();
   const root = path[0] ?? "";
-  // The two-player board needs the whole screen.
-  const full = root === "juegos" && path[1] === "mano-a-mano";
+  // The two-player board and the lessons need the whole screen.
+  const full = root === "juegos" && (path[1] === "mano-a-mano" || (path[1] === "aventura" && path[2] !== undefined && path[2] !== "final"));
   return (
     <>
       {!saved && <p className="warn" role="alert">Este navegador no está guardando nada. Instala la app en la pantalla de inicio o usa otro navegador.</p>}

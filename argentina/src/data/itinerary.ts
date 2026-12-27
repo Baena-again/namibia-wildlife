@@ -56,8 +56,8 @@ export const days: Day[] = [
   {
     id: "2027-03-14", dayNumber: 4, label: "domingo 14 de marzo", title: "Dentro de la selva", zone: "iguazu",
     summary: "Lado argentino: circuitos Superior e Inferior y, si os quedan piernas, el sendero Macuco.",
-    warn: "Pasarela argentina de la Garganta del Diablo cerrada y sin fecha (consultado en diciembre). Miradlo antes de ir.",
-    plan: [{ time: "08:00", text: "Abre el parque. Primero el Inferior, antes del calor." }, { time: "15:00", text: "Último acceso al sendero Macuco: 7,6 km ida y vuelta, unas 3 horas. Puede cerrar si ha llovido." }, { time: "Al caer el sol", text: "Idea: la visita guiada «Atardecer en Cataratas» figura en el calendario de hoy. Plazas limitadas y entrada aparte." }],
+    warn: "La pasarela argentina de la Garganta del Diablo está cerrada, sin fecha de reapertura. Miradlo antes de ir.",
+    plan: [{ time: "08:00", text: "Abre el parque. Primero el Inferior, antes del calor." }, { time: "15:00", text: "Último acceso al sendero Macuco: 7,6 km ida y vuelta, unas 3 horas. Puede cerrar si ha llovido." }, { time: "Al caer el sol", text: "Idea: hoy está prevista la visita guiada «Atardecer en Cataratas». Plazas limitadas y entrada aparte." }],
     sunrise: "06:38", sunset: "18:55", moon: 41,
     animalIds: ["black-horned-capuchin", "azaras-agouti", "ingrams-squirrel", "broad-snouted-caiman", "great-dusky-swift", "red-brocket"],
   },
@@ -73,7 +73,7 @@ export const days: Day[] = [
   {
     id: "2027-03-16", dayNumber: 6, label: "martes 16 de marzo", title: "Horneros en el césped", zone: "buenos-aires",
     summary: "Día de trabajo con escapada a los lagos de Palermo y la Floralis. El MALBA cierra los martes.",
-    plan: [{ time: "Mañana", text: "Trabajo." }, { time: "16:30", text: "Lagos y Rosedal, de martes a domingo. Las webs municipales dan dos cierres, 18:00 y 19:30: id antes de las 17:00. Cierra con lluvia." }, { time: "18:30", text: "Floralis Genérica, con la última luz." }],
+    plan: [{ time: "Mañana", text: "Trabajo." }, { time: "16:30", text: "Lagos y Rosedal, de martes a domingo. Pueden cerrar a las 18:00 o a las 19:30: id antes de las 17:00. Cierra con lluvia." }, { time: "18:30", text: "Floralis Genérica, con la última luz." }],
     lodging: { name: "Apartamento en Palermo Soho" },
     sunrise: "06:54", sunset: "19:11", moon: 64,
     lead: "rufous-hornero",

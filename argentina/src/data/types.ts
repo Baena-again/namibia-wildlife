@@ -12,6 +12,8 @@ export type Animal = BaseAnimal & {
   scientificName: string;
   description: string;
   distinguish: string;
+  /** Look-alikes with no card of their own: every trait in `text` belongs to `name`, not to this animal. */
+  others: { name: string; text: string }[];
   spottingTips: string;
   category: string;
   /** Sticker number in the album. */

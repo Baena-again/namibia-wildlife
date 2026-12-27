@@ -13,18 +13,43 @@ import { go, today } from "../lib/route";
 import { useStore } from "../lib/store";
 import { sharePostal } from "../lib/postal";
 import { Scene } from "../Scene";
-import { Bar, Icon, Page, Sticker, stateOf, Search } from "../ui";
+import { PhotoStrip } from "../Fotos";
+import { Icon, Page, Sticker, Search } from "../ui";
 import { VideoCard } from "./Viaje";
 
+const count = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
+
+/** How far a stage has got: cards recognised (light) and seen (solid), or just what the filter asks for. */
+function Tally({ name, total, learned, seen, either, only }: { name: string; total: number; learned: number; seen: number; either: number; only: Filter }) {
+  const [value, text] = only === "learned" ? [learned, count(learned, "reconocida")]
+    : only === "seen" ? [seen, count(seen, "vista")]
+    : only === "new" ? [total - either, count(total - either, "nueva")]
+    : [either, `${count(learned, "reconocida")} y ${count(seen, "vista")}`];
+  const label = `${text}, de ${total}`;
+  return (
+    <>
+      <div className="progress two-tone" role="progressbar" aria-label={name} aria-valuenow={value} aria-valuemin={0} aria-valuemax={total} aria-valuetext={label}>
+        <i className={only === "todas" ? "either" : undefined} style={{ width: `${(value / total) * 100}%` }} />
+        {only === "todas" && <i style={{ width: `${(seen / total) * 100}%` }} />}
+      </div>
+      <small>{label}</small>
+    </>
+  );
+}
+
+type Filter = "todas" | "new" | "learned" | "seen";
 export function Album() {
   const s = useStore();
   const [q, setQ] = useState("");
-  const [only, setOnly] = useState<"todas" | "new" | "learned" | "seen">("todas");
-  const st = (id: string) => stateOf(s.seen[id]?.seen ?? false, isLearned(s.learned, id));
-  const list = useMemo(() => search(cards, q), [q]).filter((a) => only === "todas" || st(a.id) === only);
+  const [only, setOnly] = useState<Filter>("todas");
+  const seen = (a: { id: string }) => s.seen[a.id]?.seen ?? false;
+  const learned = (a: { id: string }) => isLearned(s.learned, a.id);
+  // A card both recognised and seen belongs to the two filters.
+  const shown = { todas: () => true, new: (a: { id: string }) => !seen(a) && !learned(a), learned, seen }[only];
+  const list = useMemo(() => search(cards, q), [q]).filter(shown);
   return (
     <main className="page album">
-      <header className="bar"><h1>Guía de campo</h1><span className="spacer" /><button className="what" onClick={() => go("identificar")}><Icon name="eye" />¿Qué es?</button></header>
+      <header className="bar"><h1>Guía de campo</h1><button className="what" onClick={() => go("identificar")}><Icon name="eye" />¿Qué es?</button></header>
       <div className="tools">
         <Search id="q" label="Buscar animal o lugar" value={q} onChange={setQ} />
         <div className="chips" role="group" aria-label="Mostrar">
@@ -35,11 +60,10 @@ export function Album() {
       {zones.map((z) => {
         const mine = list.filter((a) => a.home === z.id);
         const all = cards.filter((a) => a.home === z.id);
-        const n = all.filter((a) => s.seen[a.id]?.seen).length;
         return mine.length > 0 && (
           <section key={z.id} className="sheet" data-zone={z.id}>
             <Scene zone={z.id} />
-            <div className="sheet-head"><h2>{z.name}</h2><p>{z.blurb}</p><Bar value={n} max={all.length} label={`Vistas en ${z.name}`} /><small>{n} de {all.length} vistas</small></div>
+            <div className="sheet-head"><h2>{z.name}</h2><p>{z.blurb}</p><Tally name={z.name} only={only} total={all.length} learned={all.filter(learned).length} seen={all.filter(seen).length} either={all.filter((a) => learned(a) || seen(a)).length} /></div>
             {[mine.filter((a) => a.kind === "lugar"), mine.filter((a) => a.kind !== "lugar")].map((group, i) => group.length > 0 && (
               <div key={i}>
                 {z.id === "buenos-aires" && <h3>{i ? "Animales" : "Lugares"}</h3>}
@@ -87,6 +111,8 @@ export function AnimalPage({ id }: { id: string }) {
   const rec = s.seen[id];
   const seen = rec?.seen ?? false;
   const twins = confusables.filter((c) => c.a === id || c.b === id);
+  // Similar species that have no page of their own: their traits must never read as this animal's.
+  const others = a.others ?? [];
   const i = animals.indexOf(a);
   const near = (d: number) => animals[(i + d + animals.length) % animals.length];
   return (
@@ -104,14 +130,18 @@ export function AnimalPage({ id }: { id: string }) {
         <p role="status">{msg}</p>
         <p className="lead">{a.description}</p>
         <section><h2>Cómo reconocerlo</h2><p>{a.distinguish}</p></section>
+        <PhotoStrip id={id} name={a.commonName} />
         <section className="field-tip"><h2>Dónde y cuándo buscarlo</h2><p>{a.spottingTips}</p>{a.march && <p>{a.march}</p>}
           <ul>{a.whereToSee.map((w) => <li key={w}>{w}</li>)}</ul></section>
         <dl className="facts"><div><dt>Tamaño</dt><dd>{a.size?.measure}</dd></div>{a.size?.weight && <div><dt>Peso</dt><dd>{a.size.weight}</dd></div>}<div><dt>Verlo</dt><dd>{DIFF[a.difficulty]}</dd></div><div><dt>Etapa</dt><dd>{a.zones.map((z) => zoneById[z].short).join(", ")}</dd></div></dl>
         <Scale id={id} />
-        {twins.length > 0 && <section><h2>No lo confundas con</h2>{twins.map((c) => {
+        {twins.length + others.length > 0 && <section><h2>No lo confundas con</h2>{twins.map((c) => {
           const o = animalById[c.a === id ? c.b : c.a];
           return <button key={o.id} className="twin" onClick={() => go(`animal/${o.id}`)}><img src={art[o.id]} alt="" /><span><b>{o.commonName}</b>{c.diff}</span></button>;
-        })}</section>}
+        })}
+          {others.length > 0 && <div className="others"><h3>{twins.length > 0 ? "Otras especies, sin ficha en la guía" : "Especies sin ficha en la guía"}</h3>
+            <dl>{others.map((o) => <div key={o.name}><dt>{o.name}</dt><dd>{o.text}</dd></div>)}</dl></div>}
+        </section>}
         <section><h2>Curiosidades</h2><ul>{a.funFacts.map((f) => <li key={f}>{f}</li>)}</ul></section>
         {videos.filter((v) => v.animalIds.includes(id)).map((v) => <VideoCard key={v.id} v={v} />)}
         <nav className="two" aria-label="Más especies">
@@ -139,6 +169,7 @@ export function PlacePage({ id }: { id: string }) {
         <button className={`big stick ${seen ? "on" : ""}`} aria-pressed={seen} onClick={() => s.toggleSeen(id)}><Icon name="check" />{seen ? "Visitado" : "Marcar como visitado"}</button>
         <p className="lead">{p.description}</p>
         <section className="field-tip"><h2>En qué fijarse</h2><p>{p.look}</p></section>
+        <PhotoStrip id={id} name={p.name} />
         <section><h2>Visita</h2><p>{p.visit}</p><p>{p.when}</p>
           <p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name}, Buenos Aires`)}`} target="_blank" rel="noreferrer">Abrir en Maps</a></p></section>
         <section><h2>Lo que no se ve</h2><ul>{p.facts.map((f) => <li key={f}>{f}</li>)}</ul></section>
