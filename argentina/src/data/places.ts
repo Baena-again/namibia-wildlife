@@ -122,7 +122,7 @@ export const places: Place[] = [
     "year": "2002",
     "author": "Eduardo Catalano",
     "description": "Flor metálica de seis pétalos que el arquitecto Eduardo Catalano donó a la ciudad, inaugurada el 13 de abril de 2002. Vuelve a estar completa desde diciembre de 2025, tras dos años de restauración.",
-    "look": "Rodeadla despacio y comparad los pétalos: los seis son distintos, aunque en el dibujo solo se distinguen bien cuatro. Dos de ellos cayeron con el temporal de diciembre de 2023 y se han reconstruido.",
+    "look": "Rodeadla despacio y comparad los pétalos: los seis son distintos. Dos de ellos cayeron con el temporal de diciembre de 2023 y se han reconstruido.",
     "facts": [
       "Los pétalos restaurados volvieron en barcaza, tras más de 150 kilómetros por los ríos Paraná y de la Plata.",
       "Las piezas las fabricó la planta cordobesa de Lockheed Martin, dedicada a los aviones.",
