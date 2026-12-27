@@ -611,7 +611,7 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Pesa más o menos como una persona adulta, y es el mayor felino de América"
     },
     "description": "Felino robusto y poderoso, de pelaje ocre dorado cubierto de rosetas negras. Es solitario y está en peligro crítico en Argentina, donde es Monumento Natural.",
-    "distinguish": "Rosetas negras por todo el cuerpo, sobre un pelaje ocre dorado, y una complexión muy robusta. De cerca, muchas rosetas llevan puntitos negros dentro, un detalle que en el dibujo no se aprecia.",
+    "distinguish": "Rosetas negras por todo el cuerpo, sobre un pelaje ocre dorado, y una complexión muy robusta. De cerca, muchas rosetas de los flancos llevan puntitos negros dentro, y las del leopardo no.",
     "others": [],
     "spottingTips": "Casi nadie lo ve: buscad más bien sus huellas en los caminos de tierra. Si apareciera, no os acerquéis ni corráis; mantened la calma y el grupo unido, alejaos despacio dejándole una salida y avisad a los guardaparques.",
     "march": "",
@@ -1605,7 +1605,7 @@ const cards: Omit<Animal, "image">[] = [
       "compare": "Más pequeño que un pato doméstico: pesa menos de medio kilo"
     },
     "description": "Pato esbelto de pico rojo que vive en los rápidos de los ríos de montaña. El macho tiene la cabeza blanca con líneas negras, el pecho negro y el vientre rojizo; la hembra es gris por encima y canela por debajo.",
-    "distinguish": "Pico rojo y cuerpo esbelto, sobre una roca en plena corriente. El macho, que es el del dibujo, tiene la cabeza blanca con líneas negras, el pecho negro y el vientre rojizo. La hembra, que no sale en el dibujo, es gris por encima y de color canela desde la garganta hasta el vientre.",
+    "distinguish": "Pico y patas rojos y cuerpo esbelto, sobre una roca en plena corriente. El macho, que es el del dibujo, tiene la cabeza blanca con líneas negras, el pecho negro y el vientre rojizo. La hembra, que no sale en el dibujo, es gris por encima y de color canela desde la garganta hasta el vientre.",
     "others": [],
     "spottingTips": "En El Chaltén, revisad con prismáticos las rocas que asoman en los rápidos del río Fitz Roy y otros ríos torrentosos. Defiende siempre el mismo tramo, así que preguntad a los guardaparques. Miradlo desde el sendero, sin acercaros a la orilla.",
     "march": "Está en marzo: entre el 13 y el 27 de marzo de 2017 se anillaron cinco en ríos de la zona de El Chaltén.",
